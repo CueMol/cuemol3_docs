@@ -31,12 +31,12 @@ AI が何をしたかは、CueMol3 の画面で確かめることができます
 
 ## 2. AI クライアントを登録する
 
-使う AI クライアントのタブを選んでください。**Set up...** で開くダイアログは、ステータスバーの
-**MCP** をクリックして開くポップオーバーの **Clients** にあります。
+使う AI クライアントのタブを選んでください。**Connect a client...** は、ステータスバーの
+**MCP** をクリックして開くポップオーバーにあります。
 
 === "Claude Code"
 
-    1. **Set up...** で **Connect a client** ダイアログを開き、**Claude Code** を選んで **Copy** を押します。
+    1. **Connect a client...** で **Connect a client** ダイアログを開き、**Claude Code** を選んで **Copy command** を押します。
     2. コピーしたコマンド (`claude mcp add --transport http cuemol ...`) を、Claude Code を使うディレクトリで
        ターミナルに貼り付けて実行します。
     3. `claude mcp list` を実行し、`cuemol` の行が **Connected** になっていることを確かめます。
@@ -83,7 +83,7 @@ AI が何をしたかは、CueMol3 の画面で確かめることができます
 
 === "Codex"
 
-    1. **Set up...** で **Connect a client** ダイアログを開き、**Codex** を選んで **Copy** を押します。
+    1. **Connect a client...** で **Connect a client** ダイアログを開き、**Codex** を選んで **Copy settings** を押します。
     2. コピーした内容を `~/.codex/config.toml` の末尾に貼り付けて保存します。
     3. `codex mcp list` を実行し、`cuemol` が表示されることを確かめます。
 
@@ -92,7 +92,7 @@ AI が何をしたかは、CueMol3 の画面で確かめることができます
 
 === "Antigravity CLI"
 
-    1. **Set up...** で **Connect a client** ダイアログを開き、**Antigravity** を選んで **Copy** を押します。
+    1. **Connect a client...** で **Connect a client** ダイアログを開き、**Antigravity** を選んで **Copy settings** を押します。
     2. コピーした内容を `~/.gemini/config/mcp_config.json` に貼り付けて保存します。ファイルにほかのサーバーが
        登録されている場合は、`"cuemol"` の項目だけを `"mcpServers"` の中に足します。
     3. `agy mcp list` を実行し、`cuemol` が `enabled` になっていることを確かめます。
@@ -183,7 +183,7 @@ AI は、頼まれたときにだけファイルを書き出します。保存�
     (→ [MCP Server](../../reference/plugins/mcp-server.md#有効にする))。
 
 トークンやポートを変えた後につながらない
-:   **Set up...** で表示された内容で登録したクライアント (Claude Code / Codex / Antigravity CLI) は、
+:   **Connect a client** ダイアログに表示された内容で登録したクライアント (Claude Code / Codex / Antigravity CLI) は、
     登録し直してください。tritium_cli で登録したもの (Claude Desktop と、Claude Code の tip の方法) は、
     登録し直す必要はありません。
 
@@ -196,4 +196,4 @@ AI は、頼まれたときにだけファイルを書き出します。保存�
 
 ---
 
-*確認対象: CueMol3 3.0.6.577*
+*確認対象: CueMol3 3.0.8.583*

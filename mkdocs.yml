@@ -381,6 +381,7 @@ nav:
       - キーボードショートカット: reference/shortcuts.md
       - シーンの保存 (Save Scene): reference/save-scene.md
       - シーンファイル (.qsc): reference/qsc-format.md
+      - PyMOL セッションの読み込み (.pse): reference/pymol-session.md
 
 extra_css:
   - stylesheets/extra.css

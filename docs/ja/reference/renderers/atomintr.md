@@ -35,6 +35,12 @@ Renderer です。対象 Object: 分子 (MolCoord)。
 
 **Label on top** を ON にすると、手前にある形状に隠されず、常にラベルが見えます (既定は OFF)。
 
+### Outline / Shadow / Background
+
+計測値のラベルの縁取り・影・背景の箱です。項目と既定値は名前ラベルと同じです
+(→ [namelabel の Outline / Shadow / Background](namelabel.md#outline--shadow--background))。
+**Show label** が OFF のときは変更できません。
+
 <!-- TODO(content): プロパティ表 (インスペクタ表記 / プロパティ名 / 既定値 /
      説明) を atomintr のインスペクタセクションと C++ 定義から起こす -->
 
@@ -45,4 +51,4 @@ Renderer です。対象 Object: 分子 (MolCoord)。
 
 ---
 
-*確認対象: CueMol3 2.4.0.546*
+*確認対象: CueMol3 3.0.8.583*
