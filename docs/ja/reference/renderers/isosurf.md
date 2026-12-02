@@ -49,6 +49,20 @@ Cap mode
     **Region** が *Full map* のときと生成した表面 Object では閉じ、*Box around center* の
     ときは開いたままにします。*On* で常に閉じ、*Off* で常に開いたままにします。
 
+Hide dust
+:   ON にすると、等値面のうち本体から離れた小さな破片 (dust) を隠します (既定は OFF)。
+    ON にしたときの **Dust size** は 5 です。OFF に戻すと、すべての破片が表示されます。
+
+Dust size / Dust metric
+:   隠す破片の大きさと、その測り方。**Hide dust** が ON のときだけ変更できます。
+    **Dust metric** が *Size* (既定。破片を囲む箱のいちばん長い辺、Å)・*Area* (面積、Å²)・
+    *Volume* (体積、Å³) のときは、値が **Dust size** 以下の破片を隠します。
+    *Largest N by size* / *Largest N by area* / *Largest N by volume* のときは、
+    大きい順に **Dust size** 個の破片だけを残します。
+    大きさは、表示範囲 (**Region**) と **Level of detail** で切り出した後の等値面で測ります。
+    このため *Box around center* では、範囲の端で切れた大きな密度が小さな破片として
+    隠れることがあります。
+
 **Max grid size** と **Use periodic boundary** は、**Region** が
 *Box around center* のときだけ表示されます。
 
@@ -62,4 +76,4 @@ Cap mode
 
 ---
 
-*確認対象: CueMol3 2.3.13.523*
+*確認対象: CueMol3 3.0.8.583*

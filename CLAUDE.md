@@ -630,6 +630,27 @@ Version 表示と同じ値なので、ユーザーは手元のビルドと直接
   density-map の spec を流して `2-loaded` などを撮り直した (4 件 pass)。既定の向きでは格子軸と視線が揃い
   立体感が出ないので、spec の手順 2 の撮影前に View パネルで RotY 30・RotX 20 だけ回してから撮る
   (ユーザー指示。本文には回す手順を書かない)。
+- 前回同期: 2026-12-02 / cuemol2 `122a6506` (tag `v3.0.8.583`, branch: develop) / CueMol3 `3.0.8.583`。
+  `9ee46d29..122a6506` の差分を確認した (リリースノート `docs/release_notes/v3.0.8.583.md` を含む)。
+  次回はこの hash から差分確認を行う。更新履歴は 6 本目になったので、3.0.2.560 を
+  `releases-archive.md` へ移した。cuemol2 のローカル作業ツリーは別ブランチだったので、根拠は
+  `git show v3.0.8.583:<path>` で取った (zsh では `$R:t...` が修飾子になるので `${R}:` と書く)。
+  今回の主題は **PyMOL セッション (.pse) の読み込み**・**PyM console の拡張** (`.pml` は無いコマンドを飛ばす、
+  原子ごとの色、新コマンド・設定・選択式)・**ラベルの Outline / Shadow / Background**・**isosurf の Hide dust**
+  (ChX `surface dust`)・**AI Agent が MCP の操作をすべて使う**・**MCP の Connect a client...**。
+  **ユーザー指示により `reference/pymol-session.md` (PyMOL セッションの読み込み (.pse)) を新設した**
+  (ja の nav のリファレンス、qsc-format の次。英訳は未着手)。根拠は C++ の `PSEFileReader.cpp` と
+  cuemol2 の `docs/architecture/pymol-state-mapping.md`。**AI Agent の「できること」はユーザー指示により書いた**
+  (ツールセットを日本語の分類名で表にした。`TODO(content)` は解消)。更新履歴は 5 節 + warning (ユーザー判断)。
+  `reference/selection.md` の NEIGHBOR / EXTEND の「常に空の選択」は obsolete (`906d4ef0`) なので直した。
+  **書かなかったもの**: 自己参照の名前付き選択での異常終了、粗い LoD の等値面の隙間、MCP の `list_scenes` が
+  空のシーンを作る件、Claude のモデルでの失敗、console からの `load` 失敗のアラート、pseudoatom で固まる件
+  (いずれも不具合修正)、選択のキャッシュの件数。
+  **開発側への指摘**: native の `load_file x.pse` は `SCENE_FILE_RE = /\.qsc$/i` (`catalog/fileLoad.ts:37`) のため
+  txn の外で開く扱いにならない。MCP の `load_file` の結果に PSE の警告が載らない (`McpRoot.tsx:52-53`)。
+  **未着手の残件**: スクリーンショット (MCP のポップオーバー `mcp-server/popover.webp` と Connect a client
+  ダイアログ `connect-a-client.webp` は古い。ラベルの縁取り、Hide dust)、英語版の追随 (`pymol-session.md` を含む)、
+  docs-verify の spec 追加と既存 spec の修正 (今回も e2e は実行していない)。
 
 ## E2E 検証と画像生成 (docs-verify/)
 

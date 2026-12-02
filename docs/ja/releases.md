@@ -13,6 +13,67 @@
 このページには直近の 5 リリースを載せています。それより前は
 [過去のリリース](releases-archive.md)を参照してください。
 
+## 3.0.8.583 (2026-12-02)
+
+### PyMOL セッション (.pse)
+
+- **PyMOL のセッションが、PyMOL での見た目にずっと近い形で開くようになりました。** 視点・背景・原子ごとの色・
+  sticks / lines / cartoon / ribbon / surface / dots などの表示・計測・ラベル・名前付き選択・結合次数を
+  引き継ぎます。核酸の cartoon も PyMOL と同じ梯子で描きます。
+- **セッションに保存されたマップも読み込みます** (元のマップのファイルは要りません)。PyMOL のメッシュと表面は、
+  contour と isosurf の Renderer になり、レベル・色・範囲・切り出しを引き継ぎます。
+- 引き継げなかったもの (読み込まない Object の種類、ほかの状態、カラーランプ、原子ごとの設定など) は、
+  読み込みの後に一覧で知らされます。
+  → [PyMOL セッションの読み込み](reference/pymol-session.md)
+
+### PyM console
+
+- **`.pml` スクリプトが、PyM console に無い PyMOL のコマンドや設定の行で止まらなくなりました。**
+  警告を出してその行を飛ばし、次の行へ進みます。綴りの誤りと Python の文は、今までどおりエラーになります。
+- **色を原子ごとに持つようになりました。** どの表示も同じ色で描かれ、`spectrum` の後に一部へ `color` すると、
+  その部分だけが変わります。`cartoon_color` などの表示ごとの色も使うことができます。
+- `create` / `extract` / `remove` / `symexp` / `split_states` (`load` / `fetch` の `multiplex=1`) / `scene` /
+  `pseudoatom` / `cealign` / `set_bond` / `cartoon tube` / `show dots` / `util.cba*` / `preset.pretty` などの
+  コマンドと、多くの設定を使えるようになりました。
+- 選択式で、スラッシュ記法 (`A/25/CA`)、値の `*`、`neighbor` / `bound_to` / `extend` / `byobject` /
+  `organic` / `metals` / `rep`、`<=` / `>=` / `!=` などを使えるようになりました。選択と計測は Object を
+  またいで働き、`zoom` / `center` / `orient` は選択の当たるすべての Object に合わせます。
+  → [PyM console](reference/plugins/console/pymconsole.md)
+
+### ラベルの縁取り・影・背景
+
+- **名前ラベルと計測のラベルに、縁取り (Outline)・影 (Shadow)・背景の箱 (Background) を付けることができるように
+  なりました** (インスペクタのセクション)。どれも既定では OFF なので、既存のシーンの見え方は変わりません。
+- ラベルの色付きの絵文字が、本来の色で表示されるようになりました (例: `Lys42 🔥`)。
+- 名前ラベルの **Format** の既定値が、ラベルの既定の文字そのもの (`{chain} {resn}{resi} {name}{altsfx}`) に
+  なり、書き換えて使うことができます。
+  → [namelabel](reference/renderers/namelabel.md#outline--shadow--background)
+
+### 密度マップの小さな破片 (dust)
+
+- **密度マップの等値面で、本体から離れた小さな破片を隠すことができるようになりました。** isosurf の
+  インスペクタの **Hide dust** と、Density map パネルの **Dust** の行 (ドラッグで調整) で操作します。
+  → [isosurf](reference/renderers/isosurf.md#isosurf)
+- ChX console の `surface dust` (例: `surf dust #1 size 20`) / `surface undust` でも操作できます。
+
+### AI Agent と MCP Server
+
+- **AI Agent が、MCP Server のクライアントと同じ操作をすべて使えるようになりました** (約 70 の操作が増えました)。
+  シーンのタブの作成・切り替え・閉じる、`.qsc` を開く、シーンの保存ができます。ファイルは、指示の文に書いた
+  パス (例:「~/work/fig1 に保存して」) に保存されます。
+- AI Agent のモデルの一覧に、各プロバイダのほかの新しいモデルも並ぶようになりました。既定のモデルは
+  `openai:gpt-6.2-sol` です。
+  → [AI Agent](reference/plugins/ai-agent.md)
+- **MCP Server のクライアントの登録が簡単になりました。** ステータスバーの MCP の **Connect a client...** で開く
+  ダイアログに、実際のトークンを入れたコマンドや設定が表示され、**Copy command** / **Copy settings** で
+  そのままコピーできます。トークンの作り直しは **Settings &gt; Plugins &gt; MCP Server** の **New token...** です。
+  → [MCP Server](reference/plugins/mcp-server.md#クライアントの登録)
+
+!!! warning "以前のバージョンから変わる点"
+    - **PyM console の `distance` は、2 つの選択の原子のすべての組を測るようになりました** (PyMOL と同じ)。
+      重心どうしの 1 本を測るには `mode=4` を付けます。
+    - **PyM console の `turn` は、PyMOL と同じくカメラを回すようになり、回る向きが逆になりました。**
+
 ## 3.0.7.578 (2026-11-28)
 
 ### MD トラジェクトリをコマンドで扱う
@@ -192,76 +253,17 @@
       古い CueMol2 で開く必要があるときは、保存オプションで **Ver 2.3 or later** を選んでください。
       また、このシーンを CueMol2 で保存し直すと、Ver 3.0 の形式のまま保存されることがあります。
 
-## 3.0.2.560 (2026-11-14)
-
-### アニメーション
-
-- **アニメーションの要素に Rock が追加されました。** 視点を振動させるアニメーションです。
-  **Pattern** で Rock (1 軸の往復) / Nutate (視線が円を描く) / Wobble (8 の字) を選択し、振れ幅・回数・
-  位相・振れ幅の時間変化 (Grow / Shrink) 等を設定することが可能です。
-  → [RockSpin](reference/animation/rockspin.md)
-- **Animation パネルで、要素を Cut / Copy / Paste できるようになりました** (**Edit** メニューと
-  ++cmd+x++ / ++cmd+c++ / ++cmd+v++)。貼り付けた要素は、選んでいる要素の直後に
-  挿入されます (長さはコピー元と同じです)。別のシーンへの貼り付けも可能です。→ [Animation パネル](ui/bottom-panels/animation.md)
-- **Simple spin の Rotation angle に範囲が無くなりました。** 負の値で逆向きに回り、360° で 1 周します。
-
-### Console からの視点の動き
-
-- **ChX console の `turn` に `frames` を付けると、その回転をアニメーションの要素として追加し、
-  1 回再生するようになりました。** `roll` / `rock` / `wobble` は `stop` までループで再生します
-  (`stop` でループの設定は元に戻ります)。
-- **PyM console の `movie.add_roll` / `movie.add_rock` / `movie.add_nutate` / `movie.roll` /
-  `movie.rock` / `movie.nutate` / `movie.tdroll` が、アニメーションに要素を追加するようになりました**
-  (`mplay` で再生します)。`rock` で揺れを開始・停止できます。
-- 速さや位相は ChimeraX / PyMOL とおおよそ合わせてあるだけで、同じではありません。
-  → [ChX console](reference/plugins/console/chx_console.md) /
-  [PyM console](reference/plugins/console/pymconsole.md)
-
-### Styles ビュー
-
-- **アクティビティバーに Styles ビューが加わりました。** シーンから見えるスタイルセットを名前を探す順に
-  並べ、選んだスタイルセットの名前付きの色 (**Colors**) と名前付き選択 (**Selections**) をその場で
-  編集できます。スタイルセットはシーンツリーに表示されなくなりました。
-  → [サイドパネル](ui/side-panels.md#styles)
-
-### MD トラジェクトリ (MD Tools)
-
-- **トラジェクトリのファイル (`.xtc` / `.dcd` / `.trr` / `.nc`) をドロップすると、開いている分子に
-  付けられるようになりました。** 原子数の合う分子から付け先を選ぶと、その分子はトラジェクトリになり、
-  元の座標が最初のフレームになります。
-- **トポロジーだけのファイル (prmtop / PSF) を、座標の無い分子として開けるようになりました。**
-  座標 (AMBER の restart、NAMD の `.coor`) やトラジェクトリは、あとからドロップして付けます。
-  **File &gt; Open MD Trajectory...** でもトポロジーに prmtop / PSF を選択できます。
-  → [Trajectory パネル](ui/bottom-panels/trajectory.md)
-
-### 画面と操作
-
-- **Get PDB で、リガンドを CCD コードで取得できるようになりました** (**CCD (ligand)**、RCSB の理想座標)。
-  ChX console では `open ccd:ATP` で取得できます。→ [PDB からの取得](reference/get-pdb.md#ccd-ligand)
-- nucl の **Base type** に、塩基を表示せずチューブだけを残す **None** が加わりました。
-  → [nucl](reference/renderers/nucl.md)
-- **履歴が 20 ステップを超えると、GUI で同じ値を続けて編集したステップが 1 つにまとめられるように
-  なりました** (History パネルでは `×N` と表示されます)。
-  → [操作の記録と再生](reference/actions.md#history-パネル)
-- ChX console で、`alphafold` / `pae` などの AlphaFold のパレットを使えるようになりました。
-
-!!! warning "以前のバージョンから変わる点"
-    - **NAMD の `.coor` を PSF と一緒に開いたシーン (`srctype="namdcoor"`) は読み込めなくなりました。**
-      PSF を開き、`.coor` をドロップして付け直してください。
-    - **Console の native モードの `load_namd` は `load_psf` になりました** (PSF を開き、`coordFile` で
-      `.coor` を指定します)。
-
 ---
 
-3.0.1.555 以前のリリースは[過去のリリース](releases-archive.md)にまとめてあります。
+3.0.2.560 以前のリリースは[過去のリリース](releases-archive.md)にまとめてあります。
 
 ## 関連項目
 
-- [過去のリリース](releases-archive.md) — 3.0.1.555 以前の更新履歴
+- [過去のリリース](releases-archive.md) — 3.0.2.560 以前の更新履歴
 - [CueMol2 からの変更点](changes/index.md) — CueMol2 と CueMol3 の違い
 - [開発状況と未実装機能](changes/status.md) — 現時点で残っている制限
 - [ダウンロード](install/index.md#ダウンロード) — 配布物の入手方法
 
 ---
 
-*確認対象: CueMol3 3.0.7.578*
+*確認対象: CueMol3 3.0.8.583*

@@ -51,7 +51,7 @@ ChimeraX との完全な互換は目指しておらず、**すでに知ってい
 | 分類 | コマンド |
 |---|---|
 | 開く・閉じる・保存 | `open` / `alphafold fetch` / `close` (`close session`) / `delete` / `save` |
-| 表示 | `show` / `hide` (`display` / `~show` / `~display`) / `cartoon` (`cartoon hide` / `cartoon style`) / `ribbon` / `~ribbon` / `nucleotides` / `style` / `size` / `surface` (`surface hidePatches` / `surface close` / `surface zone` / `surface unzone` / `~surface`) / `transparency` / `label` (`label delete` / `~label`) / `volume` (`volume zone` / `volume unzone`) / `unitcell` (`unitcell outline` / `unitcell delete`) |
+| 表示 | `show` / `hide` (`display` / `~show` / `~display`) / `cartoon` (`cartoon hide` / `cartoon style`) / `ribbon` / `~ribbon` / `nucleotides` / `style` / `size` / `surface` (`surface hidePatches` / `surface close` / `surface zone` / `surface unzone` / `surface dust` / `surface undust` / `~surface`) / `transparency` / `label` (`label delete` / `~label`) / `volume` (`volume zone` / `volume unzone`) / `unitcell` (`unitcell outline` / `unitcell delete`) |
 | 色 | `color` (`colour`) / `color byattribute` / `color bfactor` / `color modify` / `color list` / `rainbow` |
 | ビュー | `view` (`view name` / `view list` / `view delete` / `view matrix` / `view initial`) / `turn` / `move` / `zoom` / `cofr` / `camera` / `lighting` / `graphics` (`graphics silhouettes`) / `set` / `preset` / `wait` |
 | 動き (アニメーション) | `turn` (`frames` 付き) / `roll` / `rock` / `wobble` / `stop` |
@@ -80,6 +80,11 @@ ChimeraX との完全な互換は目指しておらず、**すでに知ってい
   (ColorBrewer のパレット名も使えます)。`alphafold` / `esmfold` / `pae` / `paegreen` / `paecontacts` の
   パレットは、ChimeraX と同じく決まった値 (pLDDT の 0〜100 など) に色を置きます。
 - `surface` は ChimeraX と同じくチェーンごとに分子表面 (dsurface) を作ります。
+- `surface dust` (例: `surf dust #1 size 20`) は、密度マップの等値面 (isosurf) の小さな破片を隠します
+  (→ [isosurf の Hide dust](../../renderers/isosurf.md#isosurf))。`metric` には `size` / `area` / `volume` /
+  `size rank` / `area rank` / `volume rank` を指定できます。`surface undust` で元に戻ります。
+  メッシュで描いたマップと分子表面は対象外で、警告して飛ばします。
+  `surface zone` の `maxComponents` も、マップの等値面に対して使うことができます。
 - `turn` に `frames` を付けると、その回転をアニメーションの要素としてタイムラインの末尾に追加し、
   1 回再生します。`roll` / `rock` / `wobble` (と `turn ... rock N` / `turn ... wobble N`) は、
   `frames` を指定しなければ 1 周期分の要素を追加し、`stop` までループで再生します (`stop` で
@@ -142,4 +147,4 @@ ChimeraX の原子の指定は、CueMol の[選択式](../../selection.md)に**�
 
 ---
 
-*確認対象: CueMol3 3.0.2.560*
+*確認対象: CueMol3 3.0.8.583*
