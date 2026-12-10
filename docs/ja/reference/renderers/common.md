@@ -49,9 +49,13 @@ Opacity を 1 より小さくした Renderer は、分子ビューでも、レ�
 スラブの手前の面で分子が切れたとき、切り口を平らな面 (ふた) で閉じることができます。
 中が空洞に見えず、中身の詰まった立体の断面のように見えます。
 
+![ヘモグロビン (4HHB) の分子表面をスラブで切った例。左から Slab caps が OFF、Clip cap が Solid color (Cap color は灰色)、Same as surface](../../../assets/images/reference/renderers/common/slab-caps.webp){ .on-glb }
+
 ふたを付けるかどうかは、シーンに 1 つのスイッチで切り替えます。Explorer の
 [View パネル](../../ui/side-panels.md#view-パネル)の **Slab caps** を ON にします (既定は OFF)。
 ふたの塗り方は Renderer ごとに設定します。
+
+![Explorer の View パネルの Slab caps のスイッチ](../../../assets/images/reference/renderers/common/view-slab-caps.webp){ width="304" .on-glb }
 
 ふたが付く Renderer は次のとおりです。各 Renderer の固有のセクション (cpk では **Detail**、
 nucl では **Nucleic acid**、ほかは Renderer の名前のセクション) に、**Clip cap** と **Cap color** の行があります。
