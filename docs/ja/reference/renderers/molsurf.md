@@ -19,6 +19,11 @@
 
 ### MolSurf
 
+Clip cap / Cap color / Cap grid
+:   スラブの手前の面で切れた断面のふたの塗り方 (*Solid color* / *Same as surface* / *Off*)、
+    *Solid color* のときの色、*Same as surface* のときに色を求める格子の間隔。既定は *Solid color* で、
+    色は表面の色です (→ [Slab caps](common.md#スラブの断面のふた-slab-caps))。
+
 <!-- TODO(content): プロパティ表 (インスペクタ表記 / プロパティ名 / 既定値 /
      説明) を molsurf のインスペクタセクションと C++ 定義から起こす -->
 
@@ -31,4 +36,4 @@
 
 ---
 
-*確認対象: CueMol3 2.4.0.546*
+*確認対象: CueMol3 3.0.9.585*

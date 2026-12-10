@@ -165,7 +165,7 @@ Paint の Cut は 1 回の Undo でまとめて戻せます。Paste はクリッ
 |---|---|
 | Rotation | X / Y / Z の回転。ドラッグで相対的に回します。 |
 | Translation | 平行移動 |
-| Zoom / Slab | ズーム、スラブ (表示する奥行きの幅)、距離 |
+| Zoom / Slab | ズーム、スラブ (表示する奥行きの幅)、**Slab caps** (スラブの手前の面で切れた断面にふたをする。→ [Slab caps](../reference/renderers/common.md#スラブの断面のふた-slab-caps))、距離 |
 | Projection | 投影方式 (Perspective / Orthographic) と中心マーク |
 
 !!! note
@@ -268,7 +268,7 @@ Style Sets パネルで選んだスタイルセットの、名前付きの色 (C
   格子点の値の上位 %) と絶対値のどちらでも指定できます (▼ メニューで切り替え)。
   入力欄はこの単位で表示され、もう一方の単位での値がその下に表示されます。
   クライオ電子顕微鏡マップは、読み込んだ時点で絶対値になっています。
-- isosurface の Renderer を選んでいるときは、**Level** の下に **Dust** が表示されます。
+- isosurface か contour の Renderer を選んでいるときは、**Level** の下に **Dust** が表示されます。
   スイッチを ON にすると小さな破片を隠し、隠す大きさをドラッグで調整できます
   (→ [isosurf の Hide dust](../reference/renderers/isosurf.md#isosurf))。測り方 (**Dust metric**) は
   インスペクタで切り替えます。
@@ -299,4 +299,4 @@ Style Sets パネルで選んだスタイルセットの、名前付きの色 (C
 
 ---
 
-*確認対象: CueMol3 3.0.8.583*
+*確認対象: CueMol3 3.0.9.585*

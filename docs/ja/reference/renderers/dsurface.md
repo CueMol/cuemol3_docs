@@ -25,6 +25,9 @@ Multi-gradient も選べます (→ [Coloring](../coloring.md))。
 | Algorithm | MeshMS (analytic SES) | メッシュの作り方 (下記) |
 | Surface type | Solvent excluded | 表面の種類。**van der Waals** (ファンデルワールス面) / **Solvent accessible** (溶媒接触表面) / **Solvent excluded** (溶媒排除表面) |
 | Detail | 6 | メッシュの細かさ。段階から選びます (`1` / `2` / `4` / `6` / `8` / `16` / `24` / `32`) |
+| Clip cap | Solid color | スラブの手前の面で切れた断面のふたの塗り方 (*Solid color* / *Same as surface* / *Off*。→ [Slab caps](common.md#スラブの断面のふた-slab-caps)) |
+| Cap color | (表面の色) | *Solid color* のときのふたの色 |
+| Cap grid | 1 Å | *Same as surface* のときに、ふたの色を求める格子の間隔 (0.1〜10 Å) |
 
 #### Algorithm
 
@@ -78,4 +81,4 @@ Algorithm を設定せずに保存したシーンの dsurface も、MeshMS (anal
 
 ---
 
-*確認対象: CueMol3 3.0.6.577*
+*確認対象: CueMol3 3.0.9.585*

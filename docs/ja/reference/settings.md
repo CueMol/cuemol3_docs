@@ -91,7 +91,7 @@
 
 | 項目 | 既定値 | 説明 |
 |---|---|---|
-| Check for Updates at Startup | ON | 起動後に新しいリリースを確認し、あれば通知します。OFF でも手動の確認はできます。 |
+| Check for Updates Automatically | ON | 起動後と、その後 1 日ごと、この画面を開いたときに新しいリリースを確認し、あれば通知します。OFF でも手動の確認はできます。 |
 | Check for Updates | — | 今の版と状態を表示します。**Check Now** / **Release Page** / **Update** のボタンがあります。 |
 
 詳しくは [アップデート](../install/update.md) を参照してください。
@@ -171,4 +171,4 @@
 
 ---
 
-*確認対象: CueMol3 3.0.8.583*
+*確認対象: CueMol3 3.0.9.585*

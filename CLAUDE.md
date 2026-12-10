@@ -651,6 +651,25 @@ Version 表示と同じ値なので、ユーザーは手元のビルドと直接
   **未着手の残件**: スクリーンショット (MCP のポップオーバー `mcp-server/popover.webp` と Connect a client
   ダイアログ `connect-a-client.webp` は古い。ラベルの縁取り、Hide dust)、英語版の追随 (`pymol-session.md` を含む)、
   docs-verify の spec 追加と既存 spec の修正 (今回も e2e は実行していない)。
+- 前回同期: 2026-12-10 / cuemol2 `117edb58` (tag `v3.0.9.585`, branch: develop) / CueMol3 `3.0.9.585`。
+  `122a6506..117edb58` の差分を確認した (リリースノート `docs/release_notes/v3.0.9.585.md` を含む)。
+  次回はこの hash から差分確認を行う。更新履歴は 6 本目になったので、3.0.3.565 を
+  `releases-archive.md` へ移した (`releases.md` の版番号はアーカイブへの案内の 2 か所だけ。冒頭の案内には版番号が無い)。
+  今回の主題は **Slab caps** (スラブの手前の面で切れた断面のふた)・**アップデートの確認** (起動中の 1 日ごとと
+  Settings を開いたとき、設定名 **Check for Updates Automatically**、理由の表示と **Show Log**)・**contour の
+  Hide dust**・**名前の引用符と Console のエスケープ**。
+  **ユーザー判断により Slab caps は `reference/renderers/common.md` に節を新設した** (`## スラブの断面のふた (Slab caps)`)。
+  ふたの付く 10 の Renderer のページには Clip cap / Cap color (/ Cap grid) を短く書いて common.md へリンクし、
+  旧書式のフッタを移行した (cpk / ballstick / tube / cartoon)。根拠は `schema/shared/clipCap.ts`、各 `*.qif`、
+  `docs/architecture/slab-{surface,atom,tube}-cap.md`。Scene インスペクタには `clip_cap` の行が無い (View パネルのみ) ので
+  `scene.md` は触っていない。更新履歴は 4 節 (warning なし)。
+  **ユーザー判断により書かなかったもの**: `$molcol` で塗った等値面が保存・再読み込みで灰色になる件 (修正前のシーンは
+  灰色のまま開く)、Reset to default style で `$molcol` が solid のまま残る既知の制限。
+  **書かなかったもの**: グループが無い Renderer が Scene ツリーから消える件、起動中の MCP 呼び出しの失敗、Settings で
+  ボタンを使った後に更新が通知されなくなる件、制御文字を含む名前の `.qsc`、Coloring の「Coloring mol」→「Mol」
+  (docs に記述なし)、プロパティの書き込みエラーの理由、中断した更新の報告、nucl の ring plate、CI。
+  **未着手の残件**: スクリーンショット (View パネルの Slab caps、ふたの図。`install/update/settings-updates.webp` は
+  設定名が古い)、英語版の追随、docs-verify の spec 追加と既存 spec の修正 (今回も e2e は実行していない)。
 
 ## E2E 検証と画像生成 (docs-verify/)
 

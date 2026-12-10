@@ -72,6 +72,10 @@ Cap type
 Segment-end fade out
 :   セグメント末端をフェードアウトさせるかどうか
 
+Clip cap / Cap color
+:   スラブの手前の面で切れた断面のふたの塗り方 (*Solid color* / *Off*) と色。既定は *Solid color* で白です
+    (→ [Slab caps](common.md#スラブの断面のふた-slab-caps))。
+
 ### Helix
 
 ヘリックス部分の断面形状と、開始 (Tail) / 終了 (Head) 部分の接続形状の設定です。
@@ -176,4 +180,4 @@ Head arrow height
 
 ---
 
-*確認対象: CueMol3 2.4.2.550*
+*確認対象: CueMol3 3.0.9.585*
