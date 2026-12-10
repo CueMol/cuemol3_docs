@@ -1,4 +1,4 @@
-<!-- source: ja/reference/plugins/console/pymconsole.md @ 976a0af -->
+<!-- source: ja/reference/plugins/console/pymconsole.md @ b3d1d18 -->
 
 # PyM console
 

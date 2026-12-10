@@ -1,4 +1,4 @@
-<!-- source: ja/install/update.md @ 976a0af -->
+<!-- source: ja/install/update.md @ b3d1d18 -->
 
 # Updating
 
