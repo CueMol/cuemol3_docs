@@ -412,8 +412,12 @@ spec があるのは `getting-started/quick-tour.md`、`tutorials/basic/` の 6 
 
 1. `ui/` の画面構成ページ (撮影のみで spec 化しない選択肢もある)。
 
-packaged (.app) ターゲットは `support/env.ts` の `resolveTarget` に差し込む口だけ用意してある
-(現状は未実装で例外を投げる)。
+packaged (.app) ターゲット: `CUEMOL_E2E_TARGET=packaged` でインストール版を起動する (`support/env.ts` の
+`packagedTarget`。2026-12-10)。インストール版の Electron の fuse は `EnableNodeCliInspectArguments` が有効なので
+Playwright から操作できる。開発ビルドと同じく `CUEMOL_FRESH_PREFS` で専用のプロファイルを使うので、ユーザーが
+開いている CueMol3 と並べて動かせる。起動の完了はログではなくキャンバスで待つ。開発ビルドには無い画面
+(Settings &gt; Updates の版と「This is the latest version.」、アップデートの通知) を撮るときに使う。
+smoke.spec.ts は両方で通る。ほかの spec はインストール版では確かめていない。
 
 ## upstream (cuemol2) への要望リスト
 

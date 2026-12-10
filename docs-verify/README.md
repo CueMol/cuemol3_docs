@@ -40,6 +40,8 @@ task e2e:report   # 直近の HTML レポートを開く
 | `CUEMOL2_REPO` | `~/proj64/cuemol2` | アプリ側リポジトリの場所 |
 | `LIBCUEMOL2_ROOT` | `$CUEMOL2_REPO/.build_out/cuemol2` | libcuemol2 のインストール先 |
 | `BUNDLE_APPS` | `~/tmp/proj64_deplibs` | 同梱外部バイナリ群 |
+| `CUEMOL_E2E_TARGET` | (未設定 = 開発ビルド) | `packaged` でインストール版 (`/Applications/CueMol3.app`) を起動する |
+| `CUEMOL3_APP` | `/Applications/CueMol3.app` | `packaged` のときに起動するアプリ |
 | `E2E_SLOW` | (未設定) | 1 でレイトレース実行などの重いステップを有効化 |
 | `DOCSHOT` | (未設定) | 1 で docShot がスクリーンショットを docs/assets/images に書き出す |
 | `DOCSHOT_FORCE` | (未設定) | 1 で手作り・手加工の図も上書きする (既定は残す) |
