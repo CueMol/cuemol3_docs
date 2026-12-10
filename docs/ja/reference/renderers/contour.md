@@ -45,6 +45,16 @@ Refine on zoom
     引いて見ているときはマップ全体が粗く、拡大した部分は細かくなります。
     **Region** が *Full map* のときだけ表示されます。
 
+Hide dust
+:   ON にすると、メッシュのうち本体から離れた小さな破片 (dust) を隠します (既定は OFF)。
+    ON にしたときの **Dust size** は 5 です。OFF に戻すと、すべての破片が表示されます。
+
+Dust size / Dust metric
+:   隠す破片の大きさと、その測り方。**Hide dust** が ON のときだけ変更できます。
+    **Dust metric** は *Size* (既定。破片を囲む箱のいちばん長い辺、Å) と *Largest N by size* の 2 つで、
+    *Size* では値が **Dust size** 以下の破片を隠し、*Largest N by size* では大きい順に **Dust size** 個の
+    破片だけを残します (→ [isosurf の Hide dust](isosurf.md#isosurf))。
+
 **Buffer size** と **Use periodic boundary** は、**Region** が
 *Box around center* のときだけ表示されます。
 
@@ -57,4 +67,4 @@ Refine on zoom
 
 ---
 
-*確認対象: CueMol3 2.3.13.523*
+*確認対象: CueMol3 3.0.9.585*

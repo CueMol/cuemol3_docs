@@ -29,6 +29,10 @@ Pivot atom name
 Start / End type
 :   末端の形状 (sphere / flat / none)
 
+Clip cap / Cap color
+:   スラブの手前の面で切れた断面のふたの塗り方 (*Solid color* / *Off*) と色。既定は *Solid color* で白です
+    (→ [Slab caps](common.md#スラブの断面のふた-slab-caps))。
+
 ### Section
 
 チューブの断面形状に関する設定です。
@@ -99,4 +103,4 @@ High scale
 
 ---
 
-*最終確認: 2026-08-11 / 確認対象: 開発版 (tritium)*
+*確認対象: CueMol3 3.0.9.585*

@@ -13,6 +13,50 @@
 このページには直近の 5 リリースを載せています。それより前は
 [過去のリリース](releases-archive.md)を参照してください。
 
+## 3.0.9.585 (2026-12-10)
+
+### スラブの断面のふた (Slab caps)
+
+- **スラブの手前の面で分子が切れたところを、平らなふたで閉じることができるようになりました。**
+  中が空洞に見えず、立体の断面のように見えます。Explorer の View パネルの **Slab caps** で切り替えます
+  (既定は OFF なので、既存のシーンの見え方は変わりません)。
+- 分子表面・マップの等値面 (dsurface / molsurf / isosurf)、球と棒 (cpk / ballstick / tracestick)、
+  チューブ・リボン・cartoon・核酸 (tube / ribbon / cartoon / nucl) にふたが付きます。レンダリングウィンドウ
+  (Umbreon) の画像にも、分子ビューと同じふたが付きます。
+- ふたの塗り方は Renderer ごとにインスペクタの **Clip cap** / **Cap color** で選びます。表面は 1 色か
+  表面と同じ塗り方、球と棒は原子の色か 1 色、チューブなどは 1 色 (既定は白) です。
+- ChX console の `surface cap true` / `surface cap false` でも切り替えられます。
+  → [Slab caps](reference/renderers/common.md#スラブの断面のふた-slab-caps)
+
+### アップデートの確認
+
+- **起動したままにしている間も、新しいリリースを確認するようになりました。** 前回の確認から 1 日たったときと、
+  **Settings &gt; General &gt; Updates** を開いたときに確認します。設定の名前は
+  **Check for Updates Automatically** になりました。
+- ダウンロード済みでまだインストールしていない版があるときに、さらに新しいリリースが見つかると、
+  新しい方に置き換わります。
+- アプリの中から更新できないときや、更新が完了しなかったときは、理由とログファイルの場所が表示され、
+  **Show Log** でログファイルを開くことができます。問題を報告するときに添付してください。
+  → [アップデート](install/update.md)
+
+### 密度マップのメッシュの小さな破片 (dust)
+
+- **メッシュ (contour) でも、本体から離れた小さな破片を隠すことができるようになりました。** インスペクタの
+  **Hide dust** と、Density map パネルの **Dust** の行で操作します。ChX console の `surface dust` /
+  `surface undust` も、メッシュに使うことができます。測り方は大きさ (*Size* / *Largest N by size*) だけです。
+  → [contour](reference/renderers/contour.md#contour)
+
+### 名前の引用符と Console
+
+- **シーン・Object・Renderer の名前に引用符 (`"`) やバックスラッシュを含めても、正しく扱われるようになりました。**
+  Console からもそのような名前を指定できます。名前に制御文字は使えません。
+- native モードでは、引用符の中で `\"` / `\'` / `\\` がエスケープになりました
+  (例: `rename 1CRN, "it\'s \"B\""`)。それ以外の `\` は書いたとおりに読まれるので、Windows のパスは今までどおり
+  書けます。→ [Console](reference/plugins/console/index.md#複数の対象とワイルドカード)
+- PyM console では、空白や引用符を含む名前を、PyMOL が読み込み時に付ける名前 (`lig "A"` は `lig_A`) で
+  指定できます。`get_names` と ++tab++ 補完もこの名前を返します。
+  → [PyM console](reference/plugins/console/pymconsole.md#object-名と名前付き選択)
+
 ## 3.0.8.583 (2026-12-02)
 
 ### PyMOL セッション (.pse)
@@ -208,62 +252,17 @@
     - **マテリアルを指定していない Renderer も、レンダリングウィンドウでの見え方が変わります。**
       既定のマテリアルが、つや消しのプラスチックになったためです。
 
-## 3.0.3.565 (2026-11-18)
-
-### シーンの見た目 (CueMol3 / Legacy mode)
-
-- **シーンごとに、CueMol3 の見た目と CueMol2 の見た目 (Legacy mode) を持つようになりました。**
-  CueMol2 で作ったシーンファイルは、CueMol2 で表示したときと同じ見た目 (ribbon と nucl の形、
-  既定の色) で開きます。新しいシーンは CueMol3 の見た目で作られます。
-- 開いているシーンは、Scene のプロパティの **Compatibility &gt; Legacy mode (CueMol2 look)** で
-  切り替えることができます (1 回の Undo で戻せます)。既にある Renderer の形もすぐに変わり、以後に
-  読み込む分子の色も見た目に従います。→ [Scene](reference/scene.md#compatibility)
-- New Tab ダイアログと **Settings &gt; Display &gt; Compatibility** で、新しいシーンを Legacy mode で
-  作るように設定できます。→ [設定項目](reference/settings.md#compatibility)
-- シーンの保存オプションの **Compatibility** に **Ver 3.0 or later** (既定) が加わりました。
-  → [シーンの保存](reference/save-scene.md#互換性-compatibility)
-
-### カメラ
-
-- **カメラをインスペクタに表示できるようになりました。** Camera パネルの **Property** ボタンか、
-  右クリックメニューの **Properties...** で開き、名前・読み込み元・保存した視点・表示フラグを
-  確認できます。行のダブルクリックは今までどおり適用です。
-- **表示フラグはインスペクタの Visibility で編集するようになりました** (専用のダイアログは
-  無くなりました)。1 回の変更が 1 回の Undo になり、**Capture** でシーンの現在の表示状態を
-  記録できます。→ [カメラ](reference/camera.md#表示フラグ)
-- **`__current` カメラは、どのシーンにも作成時からあるようになりました。** 現在の視点を表し、
-  削除・名前の変更・上書き・適用はできません。Undo の対象ではなく、**Save current view...** で
-  シーンが変更ありになることも無くなりました。→ [カメラ](reference/camera.md#__current)
-
-### 画面と操作
-
-- **時間のかかる処理 (シーンの保存・読み込み、ファイルの読み込み、分子表面の生成、書き出し、
-  MD トラジェクトリの読み込み) の間、処理の名前と経過秒数が表示されるようになりました。**
-  ステータスバーには「Busy」の代わりに同じ内容が表示され、5 秒以上かかった処理はかかった時間が残ります。
-  → [画面構成](ui/index.md#時間のかかる処理)
-- Animation パネルで帯をドラッグすると、長さと開始・終了の時刻が表示され、端が目盛りの 1/10 に
-  揃うようになりました (++alt++ / ++option++ で自由に動かせます)。
-  → [Animation パネル](ui/bottom-panels/animation.md#要素を編集する)
-- ツールバーの **Save As** ボタンは **Save File As** になりました。
-
-!!! warning "以前のバージョンから変わる点"
-    - **3.0.2.560 以前の CueMol3 で保存したシーンは、Legacy mode (CueMol2 の見た目) で開きます。**
-      CueMol3 の見た目に戻すには、Scene のプロパティで **Legacy mode** を OFF にしてください。
-    - **Ver 3.0 or later で保存したシーンファイルは、3.0.3.565 より前の CueMol2 では開けません。**
-      古い CueMol2 で開く必要があるときは、保存オプションで **Ver 2.3 or later** を選んでください。
-      また、このシーンを CueMol2 で保存し直すと、Ver 3.0 の形式のまま保存されることがあります。
-
 ---
 
-3.0.2.560 以前のリリースは[過去のリリース](releases-archive.md)にまとめてあります。
+3.0.3.565 以前のリリースは[過去のリリース](releases-archive.md)にまとめてあります。
 
 ## 関連項目
 
-- [過去のリリース](releases-archive.md) — 3.0.2.560 以前の更新履歴
+- [過去のリリース](releases-archive.md) — 3.0.3.565 以前の更新履歴
 - [CueMol2 からの変更点](changes/index.md) — CueMol2 と CueMol3 の違い
 - [開発状況と未実装機能](changes/status.md) — 現時点で残っている制限
 - [ダウンロード](install/index.md#ダウンロード) — 配布物の入手方法
 
 ---
 
-*確認対象: CueMol3 3.0.8.583*
+*確認対象: CueMol3 3.0.9.585*

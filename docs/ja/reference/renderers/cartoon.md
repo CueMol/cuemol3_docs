@@ -48,6 +48,10 @@ Anchor selection
 Anchor weight
 :   Anchor selection で指定した残基を Cα に引き寄せる強さ
 
+Clip cap / Cap color
+:   スラブの手前の面で切れた断面のふたの塗り方 (*Solid color* / *Off*) と色。既定は *Solid color* で白です
+    (→ [Slab caps](common.md#スラブの断面のふた-slab-caps))。
+
 ### Helix
 
 Smoothing
@@ -135,4 +139,4 @@ Smoothing
 
 ---
 
-*最終確認: 2026-08-11 / 確認対象: 開発版 (tritium)*
+*確認対象: CueMol3 3.0.9.585*

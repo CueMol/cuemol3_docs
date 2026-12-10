@@ -18,6 +18,11 @@
 
 ### Detail
 
+Clip cap / Cap color
+:   スラブの手前の面で切れた断面のふたの塗り方 (*Atom colors* / *Solid color* / *Off*) と、
+    *Solid color* のときの色。既定は *Atom colors* で、原子の球と結合の棒がそれぞれ自分の色でふたをします
+    (→ [Slab caps](common.md#スラブの断面のふた-slab-caps))。
+
 <!-- TODO(content): プロパティ表 (インスペクタ表記 / プロパティ名 / 既定値 /
      説明) を cpk のインスペクタセクションと C++ 定義から起こす -->
 
@@ -30,4 +35,4 @@
 
 ---
 
-*最終確認: 2026-08-11 / 確認対象: 開発版 (tritium)*
+*確認対象: CueMol3 3.0.9.585*
