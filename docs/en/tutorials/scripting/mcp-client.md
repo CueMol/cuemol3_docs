@@ -1,4 +1,4 @@
-<!-- source: ja/tutorials/scripting/mcp-client.md @ 5008883 -->
+<!-- source: ja/tutorials/scripting/mcp-client.md @ 976a0af -->
 
 # Driving CueMol3 from AI clients (MCP)
 
@@ -34,12 +34,12 @@ Clicking **MCP** lets you check that the state is **Ready** (waiting for connect
 
 ## 2. Registering the AI client
 
-Choose the tab of the AI client you use. The dialog opened with **Set up...** is under **Clients**
-in the popover that opens when you click **MCP** in the status bar.
+Choose the tab of the AI client you use. **Connect a client...** is in the popover
+that opens when you click **MCP** in the status bar.
 
 === "Claude Code"
 
-    1. Open the **Connect a client** dialog with **Set up...**, choose **Claude Code** and press **Copy**.
+    1. Open the **Connect a client** dialog with **Connect a client...**, choose **Claude Code** and press **Copy command**.
     2. Paste the copied command (`claude mcp add --transport http cuemol ...`) into a terminal in the directory
        where you use Claude Code, and run it.
     3. Run `claude mcp list` and check that the `cuemol` line shows **Connected**.
@@ -86,7 +86,7 @@ in the popover that opens when you click **MCP** in the status bar.
 
 === "Codex"
 
-    1. Open the **Connect a client** dialog with **Set up...**, choose **Codex** and press **Copy**.
+    1. Open the **Connect a client** dialog with **Connect a client...**, choose **Codex** and press **Copy settings**.
     2. Paste the copied text at the end of `~/.codex/config.toml` and save.
     3. Run `codex mcp list` and check that `cuemol` is listed.
 
@@ -95,7 +95,7 @@ in the popover that opens when you click **MCP** in the status bar.
 
 === "Antigravity CLI"
 
-    1. Open the **Connect a client** dialog with **Set up...**, choose **Antigravity** and press **Copy**.
+    1. Open the **Connect a client** dialog with **Connect a client...**, choose **Antigravity** and press **Copy settings**.
     2. Paste the copied text into `~/.gemini/config/mcp_config.json` and save. If other servers are
        registered in the file, add only the `"cuemol"` entry inside `"mcpServers"`.
     3. Run `agy mcp list` and check that `cuemol` is `enabled`.
@@ -187,7 +187,7 @@ MCP in the status bar shows **Error**
     (→ [MCP Server](../../reference/plugins/mcp-server.md#enabling-it)).
 
 It no longer connects after the token or port changed
-:   Register again the clients registered with what **Set up...** showed (Claude Code / Codex / Antigravity CLI).
+:   Register again the clients registered with what the **Connect a client** dialog showed (Claude Code / Codex / Antigravity CLI).
     Those registered with tritium_cli (Claude Desktop, and the method in the Claude Code tip)
     do not need to be registered again.
 
@@ -200,4 +200,4 @@ It no longer connects after the token or port changed
 
 ---
 
-*Verified against: CueMol3 3.0.6.577*
+*Verified against: CueMol3 3.0.8.583*

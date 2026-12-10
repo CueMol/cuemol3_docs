@@ -1,4 +1,4 @@
-<!-- source: ja/reference/renderers/atomintr.md @ e4bd8cd -->
+<!-- source: ja/reference/renderers/atomintr.md @ 976a0af -->
 
 # atomintr (measurement display)
 
@@ -37,6 +37,12 @@ For the common properties, see [Common Renderer properties](common.md).
 
 When **Label on top** is ON, the label is always visible and is not hidden by shapes in front of it (default: OFF).
 
+### Outline / Shadow / Background
+
+Outline, shadow, and background box of the measured-value labels. The items and defaults are the same as for name labels
+(→ [Outline / Shadow / Background of namelabel](namelabel.md#outline--shadow--background)).
+They cannot be changed when **Show label** is OFF.
+
 <!-- TODO(content): build the property table (inspector label / property name / default /
      description) from the atomintr inspector section and the C++ definition -->
 
@@ -47,4 +53,4 @@ When **Label on top** is ON, the label is always visible and is not hidden by sh
 
 ---
 
-*Verified against: CueMol3 2.4.0.546*
+*Verified against: CueMol3 3.0.8.583*

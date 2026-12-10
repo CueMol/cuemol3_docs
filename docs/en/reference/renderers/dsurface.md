@@ -1,4 +1,4 @@
-<!-- source: ja/reference/renderers/dsurface.md @ d6bebaf -->
+<!-- source: ja/reference/renderers/dsurface.md @ 976a0af -->
 
 # dsurface (molecular surface, direct calculation)
 
@@ -27,6 +27,9 @@ For the common properties, see [Common Renderer properties](common.md).
 | Algorithm | MeshMS (analytic SES) | How the mesh is built (see below) |
 | Surface type | Solvent excluded | Type of surface. **van der Waals** (van der Waals surface) / **Solvent accessible** (solvent-accessible surface) / **Solvent excluded** (solvent-excluded surface) |
 | Detail | 6 | Fineness of the mesh. Chosen from fixed steps (`1` / `2` / `4` / `6` / `8` / `16` / `24` / `32`) |
+| Clip cap | Solid color | How the cap on the cross-section cut by the front plane of the slab is filled (*Solid color* / *Same as surface* / *Off*. → [Slab caps](common.md#slab-caps)) |
+| Cap color | (surface color) | Color of the cap with *Solid color* |
+| Cap grid | 1 Å | Spacing of the grid used to compute the cap color with *Same as surface* (0.1-10 Å) |
 
 #### Algorithm
 
@@ -80,4 +83,4 @@ target the surface (→ [Picking and hover display](../../ui/mouse-input.md#pick
 
 ---
 
-*Verified against: CueMol3 3.0.6.577*
+*Verified against: CueMol3 3.0.9.585*

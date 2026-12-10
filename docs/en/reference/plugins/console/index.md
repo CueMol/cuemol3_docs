@@ -1,4 +1,4 @@
-<!-- source: ja/reference/plugins/console/index.md @ 53a8286 -->
+<!-- source: ja/reference/plugins/console/index.md @ 976a0af -->
 
 # Console
 
@@ -88,6 +88,7 @@ get_prop *.visible
 - The command is run once for each target. A target that fails produces a warning, and the remaining targets are still run. A pattern that matches nothing produces a `no matches found: <pattern>` warning.
 - Even when multiple targets are listed, the whole line is grouped into one Undo.
 - A name containing a space is enclosed in quotation marks (`"my mol"`), or the space is preceded by `\` (`my\ mol`). A literal `*` is written `\*`.
+- Inside quotation marks, `\"` / `\'` / `\\` are escapes. A name containing both kinds of quotation marks is written as `rename 1CRN, "it\'s \"B\""`. Any other `\` is read as written, so Windows paths can be written as they are.
 - `props` (`list_node_props`) and `get` (`get_prop`) display their results in a table. With multiple targets, the results are combined into one table.
 
 !!! warning "Names containing spaces need quotation marks"
@@ -129,4 +130,4 @@ The native-mode commands are collected by `help` topic in the [Console command l
 
 ---
 
-*Verified against: CueMol3 3.0.7.578*
+*Verified against: CueMol3 3.0.9.585*

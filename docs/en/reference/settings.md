@@ -1,4 +1,4 @@
-<!-- source: ja/reference/settings.md @ d6bebaf -->
+<!-- source: ja/reference/settings.md @ 976a0af -->
 
 # Settings reference
 
@@ -91,7 +91,7 @@ Checking for new releases and in-app updates. The macOS (Apple Silicon) and Wind
 
 | Item | Default | Description |
 |---|---|---|
-| Check for Updates at Startup | ON | Checks for a new release after startup and notifies you if there is one. Manual checks are still possible when OFF. |
+| Check for Updates Automatically | ON | Checks for a new release after startup, once a day after that, and when this screen is opened, and notifies you if there is one. Manual checks are still possible when OFF. |
 | Check for Updates | — | Shows the current version and status. It has **Check Now** / **Release Page** / **Update** buttons. |
 
 For details, see [Updating](../install/update.md).
@@ -156,7 +156,9 @@ This page appears when **MCP Server** is enabled.
 | Item | Default | Description |
 |---|---|---|
 | Accept connections | ON | Accepts connections from MCP clients. |
+| Clients | — | **Connect a client...** opens the dialog for registering a client. |
 | Port | 27182 | Port to listen on (1024 to 65535). Applied when ++enter++ is pressed or the field loses focus. Values outside the range are not applied. |
+| Token | — | **New token...** regenerates the token used for connections. After regeneration, the clients must be registered again. |
 
 For details, see [MCP Server](plugins/mcp-server.md).
 
@@ -169,4 +171,4 @@ For details, see [MCP Server](plugins/mcp-server.md).
 
 ---
 
-*Verified against: CueMol3 3.0.3.565*
+*Verified against: CueMol3 3.0.9.585*

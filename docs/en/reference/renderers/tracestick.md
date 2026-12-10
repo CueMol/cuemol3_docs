@@ -1,4 +1,4 @@
-<!-- source: ja/reference/renderers/tracestick.md @ e4bd8cd -->
+<!-- source: ja/reference/renderers/tracestick.md @ 976a0af -->
 
 # tracestick
 
@@ -25,6 +25,8 @@ For the common properties, see [Common Renderer properties](common.md).
 | Detail | 10 | Subdivision level of the spheres and cylinders |
 | Bond width | 0.25 Å | Radius of the cylinders (0-3 Å) |
 | Atom radius | 0.25 Å | Radius of the spheres at the pivot atoms (0-3 Å) |
+| Clip cap | Atom colors | How the cap on the cross-section cut by the front plane of the slab is filled (*Atom colors* / *Solid color* / *Off*. → [Slab caps](common.md#slab-caps)) |
+| Cap color | White | Color of the cap with *Solid color* |
 
 The defaults are the values of the style **Default**, which is applied when the Renderer is created.
 
@@ -51,4 +53,4 @@ Thick ball &amp; stick show thicker spheres.
 
 ---
 
-*Verified against: CueMol3 2.3.20.539*
+*Verified against: CueMol3 3.0.9.585*

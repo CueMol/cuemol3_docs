@@ -1,4 +1,4 @@
-<!-- source: ja/reference/renderers/isosurf.md @ 8d54764 -->
+<!-- source: ja/reference/renderers/isosurf.md @ 976a0af -->
 
 # isosurf (isosurface)
 
@@ -52,6 +52,25 @@ Cap mode
     the surface is closed when **Region** is *Full map* and for generated surface Objects, and is left open when
     **Region** is *Box around center*. *On* always closes it, and *Off* always leaves it open
 
+Hide dust
+:   When ON, small fragments (dust) of the isosurface that are separated from the main body are hidden (default: OFF).
+    When turned ON, **Dust size** is 5. Turning it OFF again shows all fragments.
+
+Dust size / Dust metric
+:   The size of the fragments to hide, and how it is measured. Can be changed only when **Hide dust** is ON.
+    When **Dust metric** is *Size* (default; the longest side of the box enclosing the fragment, in Å), *Area* (area, Å²),
+    or *Volume* (volume, Å³), fragments whose value is **Dust size** or less are hidden.
+    With *Largest N by size* / *Largest N by area* / *Largest N by volume*,
+    only the **Dust size** largest fragments are kept.
+    The size is measured on the isosurface after it is cut out by the displayed range (**Region**) and **Level of detail**.
+    For this reason, with *Box around center*, a large density cut off at the edge of the range may be hidden
+    as a small fragment.
+
+Clip cap / Cap color / Cap grid
+:   How the cap on the cross-section cut by the front plane of the slab is filled (*Solid color* / *Same as surface* / *Off*),
+    the color used with *Solid color*, and the spacing of the grid used to compute the color with *Same as surface*. The default is *Solid color*, and
+    the color is the surface color. (→ [Slab caps](common.md#slab-caps))
+
 **Max grid size** and **Use periodic boundary** are shown only when **Region** is
 *Box around center*.
 
@@ -65,4 +84,4 @@ The default color is light gray ([contour](contour.md), the contour mesh, is blu
 
 ---
 
-*Verified against: CueMol3 2.3.13.523*
+*Verified against: CueMol3 3.0.9.585*

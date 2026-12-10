@@ -1,4 +1,4 @@
-<!-- source: ja/install/update.md @ c730ead -->
+<!-- source: ja/install/update.md @ 976a0af -->
 
 # Updating
 
@@ -15,8 +15,11 @@ The **macOS (Apple Silicon)** and **Windows (x64)** versions of CueMol3 can chec
 
 ## Checking for new releases
 
-- **Check at startup**: Shortly after launch, CueMol3 checks GitHub for a new release. If one exists, a notification is shown. If the check fails (for example, when offline), nothing is shown. The check can be turned off with **Check for Updates at Startup** in **Settings &gt; General &gt; Updates** (ON by default).
+- **Automatic check**: Shortly after launch, CueMol3 checks GitHub for a new release. If one exists, a notification is shown. While the app stays open, it checks again once a day has passed since the last check. It also checks when **Settings &gt; General &gt; Updates** is opened. If the check fails (for example, when offline), nothing is shown. The check can be turned off with **Check for Updates Automatically** in **Settings &gt; General &gt; Updates** (ON by default).
 - **Manual check**: Use **Check for Updates...** in the application menu (the **Help** menu on Windows), or **Check Now** in **Settings &gt; General &gt; Updates**, to check at any time. If you are already running the latest version, this is indicated.
+  An update hidden by closing its notification is shown again by **Check for Updates...**.
+
+If a newer release is found while a downloaded version has not yet been installed, the newer one replaces it.
 
 On Linux, **Help &gt; Check for Updates...** is also present, but it only displays "Updates are not available in this build."
 
@@ -39,7 +42,7 @@ On Linux, **Help &gt; Check for Updates...** is also present, but it only displa
 
     ![The notification shown at startup after the update](../../assets/images/install/update/updated.webp){ width="352" .on-glb }
 
-If the new version fails to start, the original version is restored and restarted, and a notification reports this. The restored version is not offered again by the startup check.
+If the new version fails to start, the original version is restored and restarted, and a notification reports this. The restored version is not offered again by the automatic check.
 
 Release assets fetched by the app do not get the quarantine attribute, so the [first-launch warning](macos.md#working-around-the-first-launch-warning) does not appear.
 
@@ -57,7 +60,13 @@ In the following cases the app cannot be replaced in place, so **Update** is not
 - The app does not have write permission for the folder it resides in (macOS)
 - The app is running without having been moved from where it was downloaded (App Translocation, macOS).
   Move `CueMol3.app` to the `Applications` folder and launch it from there.
-- The app is running from a location other than where the installer installed it (Windows)
+- The app is running from a location other than where the installer installed it, or the installation record cannot be found or read (Windows)
+
+The reason the app cannot be replaced is shown on the spot.
+
+### If the update does not go well
+
+When the update cannot be offered or did not complete, the reason is followed by the location of the log file and **Show Log**. Clicking **Show Log** shows the log file (`updater/swap.log` in the app's data folder) in the file manager. When reporting a problem, attach this file.
 
 ## Notification center
 
@@ -69,7 +78,7 @@ Update notifications are collected in the notification center, opened from the *
 
 | Item | Default | Description |
 |---|---|---|
-| Check for Updates at Startup | ON | Checks for a new release after startup and notifies if there is one. Manual checks are still possible when OFF. |
+| Check for Updates Automatically | ON | Checks for a new release after startup, once a day after that, and when this screen is opened, and notifies if there is one. Manual checks are still possible when OFF. |
 | Check for Updates | — | Shows the current version and status. It has **Check Now** / **Release Page** / **Update** buttons, from which the update can be run. |
 
 ## See also
@@ -81,4 +90,4 @@ Update notifications are collected in the notification center, opened from the *
 
 ---
 
-*Verified against: CueMol3 2.4.2.550*
+*Verified against: CueMol3 3.0.9.585*

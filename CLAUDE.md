@@ -131,6 +131,9 @@ Version 表示と同じ値なので、ユーザーは手元のビルドと直接
   追随させた。stale は 0 件。en の nav の表示名は 1 行に収まる名詞句にしている (`Ligand binding site` など)。
 - 2026-11-28 に、3.0.7.578 の同期 (日本語版 `53a8286`) の 14 ページに追随させた (stale 0 件)。density-map の
   `2-redrawn.webp` は参照が無くなったので削除した (manifest からも外した)。
+- 2026-12-10 に、3.0.8.583 と 3.0.9.585 の同期 (日本語版 `976a0af`) の 25 ページに追随させ、`reference/pymol-session.md` を
+  訳した (en の nav は qsc-format の次、`PyMOL sessions (.pse)`)。stale 0 件。日本語版の `## スラブの断面のふた (Slab caps)`
+  (`renderers/common.md`) は en では `## Slab caps` (`#slab-caps`) にした。
 - 新しい日本語ページを足したら、英語版も同じ PR か次の追随 PR で訳し、en の nav に載せる
   (`task i18n:status -- -v` の untranslated に出る)。
 

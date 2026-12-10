@@ -1,4 +1,4 @@
-<!-- source: ja/reference/plugins/console/chx_console.md @ f8502b6 -->
+<!-- source: ja/reference/plugins/console/chx_console.md @ 976a0af -->
 
 # ChX console
 
@@ -53,7 +53,7 @@ The arguments of each command can be checked with `usage <command>` or `help <co
 | Category | Commands |
 |---|---|
 | Open, close, save | `open` / `alphafold fetch` / `close` (`close session`) / `delete` / `save` |
-| Display | `show` / `hide` (`display` / `~show` / `~display`) / `cartoon` (`cartoon hide` / `cartoon style`) / `ribbon` / `~ribbon` / `nucleotides` / `style` / `size` / `surface` (`surface hidePatches` / `surface close` / `surface zone` / `surface unzone` / `~surface`) / `transparency` / `label` (`label delete` / `~label`) / `volume` (`volume zone` / `volume unzone`) / `unitcell` (`unitcell outline` / `unitcell delete`) |
+| Display | `show` / `hide` (`display` / `~show` / `~display`) / `cartoon` (`cartoon hide` / `cartoon style`) / `ribbon` / `~ribbon` / `nucleotides` / `style` / `size` / `surface` (`surface hidePatches` / `surface close` / `surface zone` / `surface unzone` / `surface dust` / `surface undust` / `surface cap` / `~surface`) / `transparency` / `label` (`label delete` / `~label`) / `volume` (`volume zone` / `volume unzone`) / `unitcell` (`unitcell outline` / `unitcell delete`) |
 | Color | `color` (`colour`) / `color byattribute` / `color bfactor` / `color modify` / `color list` / `rainbow` |
 | View | `view` (`view name` / `view list` / `view delete` / `view matrix` / `view initial`) / `turn` / `move` / `zoom` / `cofr` / `camera` / `lighting` / `graphics` (`graphics silhouettes`) / `set` / `preset` / `wait` |
 | Motion (animation) | `turn` (with `frames`) / `roll` / `rock` / `wobble` / `stop` |
@@ -81,6 +81,15 @@ The arguments of each command can be checked with `usage <command>` or `help <co
   (ColorBrewer palette names can also be used). The `alphafold` / `esmfold` / `pae` / `paegreen` / `paecontacts`
   palettes place colors at fixed values (such as pLDDT 0 to 100), as in ChimeraX.
 - `surface` creates a molecular surface (dsurface) per chain, as in ChimeraX.
+- `surface dust` (e.g. `surf dust #1 size 20`) hides small fragments of density map isosurfaces (isosurf) and
+  meshes (contour) (→ [Hide dust of isosurf](../../renderers/isosurf.md#isosurf)). `metric` can be
+  `size` / `area` / `volume` / `size rank` / `area rank` / `volume rank`
+  (meshes accept only `size` and `size rank`). `surface undust` restores them.
+  Molecular surfaces are not affected; they are skipped with a warning.
+  `maxComponents` of `surface zone` can also be used for map isosurfaces and meshes.
+- `surface cap true` / `surface cap false` toggles the caps on slab cross-sections (**Slab caps** in the View panel)
+  (→ [Slab caps](../../renderers/common.md#slab-caps)). How the caps are colored stays
+  as set for each Renderer. `offset` / `subdivision` and `mesh true` are ignored with a warning.
 - `turn` with `frames` appends that rotation as an animation element at the end of the timeline and
   plays it once. `roll` / `rock` / `wobble` (and `turn ... rock N` / `turn ... wobble N`) add an element for
   one cycle when `frames` is not specified, and play it in a loop until `stop` (`stop` restores the
@@ -143,4 +152,4 @@ ChimeraX atom specifications are **translated** into CueMol [selection expressio
 
 ---
 
-*Verified against: CueMol3 3.0.2.560*
+*Verified against: CueMol3 3.0.9.585*

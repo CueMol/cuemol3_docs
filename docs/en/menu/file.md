@@ -1,4 +1,4 @@
-<!-- source: ja/menu/file.md @ c730ead -->
+<!-- source: ja/menu/file.md @ 976a0af -->
 
 # File menu
 
@@ -50,7 +50,7 @@ For these two routes, **Drag and drop opens into** / **File manager opens into**
 
 | Item | Description | Shortcut |
 |---|---|---|
-| Open Scene... | Opens a CueMol scene file (`.qsc`). PyMOL sessions (`.pse`) can also be loaded from here. | ++cmd+shift+o++ |
+| Open Scene... | Opens a CueMol scene file (`.qsc`). PyMOL sessions (`.pse`) can also be loaded from here (→ [Loading PyMOL sessions](../reference/pymol-session.md)). | ++cmd+shift+o++ |
 | Reload Scene | Reloads the scene from its original file. If there are unsaved changes, you are asked first. | ++cmd+r++ |
 | Save Scene | Overwrites the scene file. If no save location is set, it behaves like Save Scene As.... A backup named `<file name>.bak` is created automatically before overwriting. | ++cmd+s++ |
 | Save Scene As... | Saves the scene to a specified location. Save options (data embedding / compatibility / compression / character encoding) can be specified. The default compatibility (**Compatibility**) is **Ver 3.0 or later** (→ [Saving the scene](../reference/save-scene.md)). | ++cmd+shift+s++ |
@@ -66,4 +66,4 @@ For these two routes, **Drag and drop opens into** / **File manager opens into**
 
 ---
 
-*Verified against: CueMol3 3.0.3.565*
+*Verified against: CueMol3 3.0.8.583*

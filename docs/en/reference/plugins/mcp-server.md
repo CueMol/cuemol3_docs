@@ -1,4 +1,4 @@
-<!-- source: ja/reference/plugins/mcp-server.md @ 5008883 -->
+<!-- source: ja/reference/plugins/mcp-server.md @ 976a0af -->
 
 # MCP Server
 
@@ -20,7 +20,9 @@ The settings are in **Settings &gt; Plugins &gt; MCP Server**.
 | Item | Default | Description |
 |---|---|---|
 | Accept connections | ON | Accepts connections. Turning it OFF closes the port (MCP stays in the status bar, and you can turn it back ON from there). |
+| Clients | — | **Connect a client...** opens the dialog for registering a client (see [Registering a client](#registering-a-client)). |
 | Port | 27182 | The port to listen on (1024-65535). The value is applied when you press ++enter++ or move focus away (++esc++ restores the original value). A value out of range shows an error and is not applied. The listening state is shown below the field, and when the value is not the default you can restore it with **Reset to 27182**. After changing it, register the client again. |
+| Token | — | **New token...** regenerates the token used for connections (see [Registering a client](#registering-a-client)). |
 
 ## MCP in the status bar
 
@@ -41,19 +43,19 @@ The popover that opens when you click it contains the following.
 
 - A toggle switch at the top (the same setting as **Accept connections**) and a gear button that opens the settings page
 - **Status** - the state, the address being listened on (`127.0.0.1:<port>`), and the name of the running tool
-- **Set up...** under **Clients** - opens the dialog for registering a client.
-- **Regenerate** under **Token** - regenerates the token used for connections. Clients registered with the old token
-  must be registered again.
+- **Connect a client...** - opens the dialog for registering a client.
 
 ## Registering a client
 
 ![The Connect a client dialog. With Claude Code selected, it shows the command to run in a terminal](../../../assets/images/reference/plugins/mcp-server/connect-a-client.webp){ width="485" .on-glb }
 
-In the **Connect a client** dialog opened with **Set up...**, choose the client type
+In the **Connect a client** dialog opened with **Connect a client...**, choose the client type
 (**Claude Code** / **Codex** / **Antigravity** / **Other**) to see the command or the
-configuration file entry used for registration. Use what you copy with **Copy**.
+configuration file entry used for registration, with the actual token filled in. Use what you copy with **Copy command**
+(Claude Code) or **Copy settings** (the others).
 
-- While displayed, the token is hidden as `<token>`; the actual value is filled in when you copy with **Copy**.
+- Below the dialog are **Token** and **Copy token**, which copy only the token.
+- When the server is not accepting connections, a warning is shown at the top of the dialog.
 - For Claude Code, run the displayed command (`claude mcp add --transport http cuemol ...`)
   in a terminal.
 - For Codex, add it to `~/.codex/config.toml`; for Antigravity, add it to `~/.gemini/config/mcp_config.json`
@@ -65,6 +67,11 @@ configuration file entry used for registration. Use what you copy with **Copy**.
   and can send headers will work.
 
 When you change the token or the port, register the client again.
+
+The token can be regenerated with **New token...** under **Token** in **Settings &gt; Plugins &gt; MCP Server**.
+After regeneration, clients registered with the old token can no longer be used. The
+**Connect a client** dialog opens after regeneration, so register each client again.
+There is no need to regenerate the token unless it has leaked.
 
 ### Registering with tritium_cli mcp
 
@@ -141,4 +148,4 @@ Claude Desktop. The `"command"` is a macOS example; the path of tritium_cli can 
 
 ---
 
-*Verified against: CueMol3 3.0.6.577*
+*Verified against: CueMol3 3.0.8.583*

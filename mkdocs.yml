@@ -201,6 +201,7 @@ plugins:
                 - Keyboard shortcuts: reference/shortcuts.md
                 - Saving the scene (Save Scene): reference/save-scene.md
                 - Scene file (.qsc): reference/qsc-format.md
+                - PyMOL sessions (.pse): reference/pymol-session.md
 
 markdown_extensions:
   - admonition

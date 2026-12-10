@@ -1,4 +1,4 @@
-<!-- source: ja/reference/renderers/ribbon.md @ d6bebaf -->
+<!-- source: ja/reference/renderers/ribbon.md @ 976a0af -->
 
 # ribbon
 
@@ -71,6 +71,10 @@ Cap type
 
 Segment-end fade out
 :   Whether to fade out the ends of segments
+
+Clip cap / Cap color
+:   How the cap on the cross-section cut by the front plane of the slab is filled (*Solid color* / *Off*), and its color. The default is *Solid color*, in white.
+    (→ [Slab caps](common.md#slab-caps))
 
 ### Helix
 
@@ -176,4 +180,4 @@ Each setting has the same meaning as the cross-section settings in [Helix](#heli
 
 ---
 
-*Verified against: CueMol3 2.4.2.550*
+*Verified against: CueMol3 3.0.9.585*
