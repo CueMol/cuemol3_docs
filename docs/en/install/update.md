@@ -42,7 +42,7 @@ On Linux, **Help &gt; Check for Updates...** is also present, but it only displa
 
     ![The notification shown at startup after the update](../../assets/images/install/update/updated.webp){ width="352" .on-glb }
 
-If the new version fails to start, the original version is restored and restarted, and a notification reports this. The restored version is not offered again by the startup check.
+If the new version fails to start, the original version is restored and restarted, and a notification reports this. The restored version is not offered again by the automatic check.
 
 Release assets fetched by the app do not get the quarantine attribute, so the [first-launch warning](macos.md#working-around-the-first-launch-warning) does not appear.
 

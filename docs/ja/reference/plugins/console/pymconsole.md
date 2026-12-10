@@ -169,7 +169,7 @@ PyMOL の選択式は、CueMol の[選択式](../../selection.md)に**翻訳**�
 | | `model` (`m.`) | Object 名 |
 | | `ss H` / `ss S` / `ss L` | `helix` / `sheet` / `coil` |
 | | 値の中の `*` (`name C*`) | 大文字小文字を区別しない正規表現 |
-| スラッシュ記法 | `/obj/segi/chain/resn`resi/name` (`A/25/CA`、`////NAG` など) | 対応する語の組み合わせ |
+| スラッシュ記法 | `` /obj/segi/chain/resn`resi/name `` (`A/25/CA`、`////NAG` など) | 対応する語の組み合わせ |
 | 比較 | `b` / `q` と `<` / `>` / `=` (`==`) / `<=` / `>=` / `!=` | `bfac` / `occ` (`<=` などは `not (bfac > v)` の形) |
 | マクロ | `all` / `*` / `none` | `*` / `none` |
 | | `protein` (`polymer.protein`) / `nucleic` (`polymer.nucleic`) / `polymer` | `protein` / `nucleic` / `(protein) or (nucleic)` |

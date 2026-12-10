@@ -171,7 +171,7 @@ but some symbols have different meanings. Object names can also be used inside a
 | | `model` (`m.`) | Object name |
 | | `ss H` / `ss S` / `ss L` | `helix` / `sheet` / `coil` |
 | | `*` in a value (`name C*`) | Case-insensitive regular expression |
-| Slash notation | `/obj/segi/chain/resn`resi/name` (`A/25/CA`, `////NAG`, etc.) | The corresponding combination of terms |
+| Slash notation | `` /obj/segi/chain/resn`resi/name `` (`A/25/CA`, `////NAG`, etc.) | The corresponding combination of terms |
 | Comparison | `b` / `q` with `<` / `>` / `=` (`==`) / `<=` / `>=` / `!=` | `bfac` / `occ` (`<=` and the like take the form `not (bfac > v)`) |
 | Macros | `all` / `*` / `none` | `*` / `none` |
 | | `protein` (`polymer.protein`) / `nucleic` (`polymer.nucleic`) / `polymer` | `protein` / `nucleic` / `(protein) or (nucleic)` |
