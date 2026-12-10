@@ -74,9 +74,41 @@ export function devTarget(extraFiles: string[] = []): AppTarget {
     };
 }
 
+/** The installed app; CUEMOL3_APP overrides the bundle path. */
+export function packagedApp(): string {
+    return process.env.CUEMOL3_APP ?? '/Applications/CueMol3.app';
+}
+
+/**
+ * The installed CueMol3.app. Its Electron fuses leave the inspector
+ * arguments on, so Playwright can drive it like the dev bundle. Use it for
+ * what the dev bundle cannot show: the packaged-only parts of the GUI (the
+ * Settings > Updates row with the real version, the updater).
+ *
+ * The same isolation as the dev bundle applies: CUEMOL_FRESH_PREFS gives it
+ * its own userData (and so its own single-instance lock), so it runs next to
+ * a CueMol3 the user has open, and the local API info file is kept apart.
+ * The packaged app does not log the dev-bundle readiness lines, so readiness
+ * is the window's canvas.
+ */
+export function packagedTarget(extraFiles: string[] = []): AppTarget {
+    const bundle = packagedApp();
+    const exe = path.join(bundle, 'Contents', 'MacOS', 'CueMol3');
+    if (!fs.existsSync(exe)) throw new Error(`[docs-verify] packaged app not found: ${exe} (set CUEMOL3_APP)`);
+    return {
+        executablePath: exe,
+        args: [...extraFiles],
+        cwd: os.homedir(),
+        env: {
+            ...(process.env as Record<string, string>),
+            CUEMOL_FRESH_PREFS: '1',
+            CUEMOL_LOCAL_API_INFO: artifacts('local-api.json'),
+        },
+        readiness: 'ui',
+    };
+}
+
 export function resolveTarget(extraFiles: string[] = []): AppTarget {
-    if (process.env.CUEMOL_E2E_TARGET === 'packaged') {
-        throw new Error('packaged target is not implemented yet (phase 1 covers the dev bundle only)');
-    }
+    if (process.env.CUEMOL_E2E_TARGET === 'packaged') return packagedTarget(extraFiles);
     return devTarget(extraFiles);
 }
