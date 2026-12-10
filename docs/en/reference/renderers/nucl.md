@@ -1,4 +1,4 @@
-<!-- source: ja/reference/renderers/nucl.md @ d6bebaf -->
+<!-- source: ja/reference/renderers/nucl.md @ 976a0af -->
 
 # nucl (nucleic acid)
 
@@ -67,6 +67,10 @@ Base thick
     the plate thickness is halved (the figure below is for detail2)<br/>
     ![Base thick = 50%](../../../assets/images/reference/renderers/nucl/nucl-basethick-1.png){ width="240" .on-glb }
 
+Clip cap / Cap color
+:   How the cap on the cross-section cut by the front plane of the slab is filled (*Solid color* / *Off*), and its color. Caps are added to both the backbone tube and the bases. The default is *Solid color*, in white.
+    (→ [Slab caps](common.md#slab-caps))
+
 ### Tube / Section / Putty
 
 The backbone display is the same as [tube](tube.md), so the settings are also shared with it.
@@ -96,4 +100,4 @@ You cannot manually force specified residues to form a base pair, or delete a ba
 
 ---
 
-*Verified against: CueMol3 3.0.2.560*
+*Verified against: CueMol3 3.0.9.585*

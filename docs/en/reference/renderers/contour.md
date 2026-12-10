@@ -1,4 +1,4 @@
-<!-- source: ja/reference/renderers/contour.md @ 8d54764 -->
+<!-- source: ja/reference/renderers/contour.md @ 976a0af -->
 
 # contour (contour mesh)
 
@@ -46,6 +46,16 @@ Refine on zoom
     When zoomed out, the whole map is coarse, and the zoomed-in part becomes finer.
     Shown only when **Region** is *Full map*.
 
+Hide dust
+:   When ON, small fragments (dust) of the mesh that are separated from the main body are hidden (default: OFF).
+    When turned ON, **Dust size** is 5. Turning it OFF again shows all fragments.
+
+Dust size / Dust metric
+:   The size of the fragments to hide, and how it is measured. Can be changed only when **Hide dust** is ON.
+    **Dust metric** is one of two: *Size* (default; the longest side of the box enclosing the fragment, in Å) and *Largest N by size*.
+    With *Size*, fragments whose value is **Dust size** or less are hidden; with *Largest N by size*, only the **Dust size**
+    largest fragments are kept (→ [Hide dust of isosurf](isosurf.md#isosurf)).
+
 **Buffer size** and **Use periodic boundary** are shown only when **Region** is
 *Box around center*.
 
@@ -58,4 +68,4 @@ Refine on zoom
 
 ---
 
-*Verified against: CueMol3 2.3.13.523*
+*Verified against: CueMol3 3.0.9.585*

@@ -1,4 +1,4 @@
-<!-- source: ja/ui/side-panels.md @ 53a8286 -->
+<!-- source: ja/ui/side-panels.md @ 976a0af -->
 
 # Side panels
 
@@ -165,7 +165,7 @@ Controls the viewpoint numerically. It corresponds to the fake dial (View panel)
 |---|---|
 | Rotation | Rotation about X / Y / Z. Dragging rotates relatively. |
 | Translation | Translation |
-| Zoom / Slab | Zoom, slab (width of the visible depth), distance |
+| Zoom / Slab | Zoom, slab (width of the visible depth), **Slab caps** (caps the cross sections cut by the front plane of the slab. → [Slab caps](../reference/renderers/common.md#slab-caps)), distance |
 | Projection | Projection mode (Perspective / Orthographic) and the center mark |
 
 !!! note
@@ -269,6 +269,10 @@ Adjusts the display of density map Renderers (contour / isosurface, etc.).
   grid point values for cryo-EM maps) or as an absolute value (switch with the ▼ menu).
   The input field is shown in this unit, and the value in the other unit is shown below it.
   A cryo-EM map is in absolute values from the moment it is loaded.
+- When an isosurface or contour Renderer is selected, **Dust** is shown below **Level**.
+  Turning the switch ON hides small fragments, and the size to hide can be adjusted by dragging
+  (→ [Hide dust in isosurf](../reference/renderers/isosurf.md#isosurf)). The way it is measured (**Dust metric**) is
+  switched in the inspector.
 - **Redraw** updates the center of the display to the current view center. **Cell** displays the unit cell.
 - When the whole map is displayed (the **Region** of the Renderer is *Full map*),
   operating the **Extent** slider and **Redraw** does not change the display
@@ -296,4 +300,4 @@ to apply it to the Object selected in the scene tree.
 
 ---
 
-*Verified against: CueMol3 3.0.7.578*
+*Verified against: CueMol3 3.0.9.585*

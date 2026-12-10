@@ -1,4 +1,4 @@
-<!-- source: ja/reference/renderers/tube.md @ 8d54764 -->
+<!-- source: ja/reference/renderers/tube.md @ 976a0af -->
 
 # tube
 
@@ -30,6 +30,10 @@ Pivot atom name
 
 Start / End type
 :   Shape of the ends (sphere / flat / none)
+
+Clip cap / Cap color
+:   How the cap on the cross-section cut by the front plane of the slab is filled (*Solid color* / *Off*), and its color. The default is *Solid color*, in white.
+    (→ [Slab caps](common.md#slab-caps))
 
 ### Section
 
@@ -101,4 +105,4 @@ High scale
 
 ---
 
-*Last checked: 2026-08-11 / Verified against: development build (tritium)*
+*Verified against: CueMol3 3.0.9.585*

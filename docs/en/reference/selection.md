@@ -1,4 +1,4 @@
-<!-- source: ja/reference/selection.md @ d6bebaf -->
+<!-- source: ja/reference/selection.md @ 976a0af -->
 
 # Selection expression syntax
 
@@ -415,12 +415,13 @@ main chain and side chain, such as water, ions and ligands, are selected by neit
 ### NEIGHBOR / EXTEND operators
 
 ```
-neighbor [real value]
-extend [real value]
+[expr1] neighbor [real value]
+[expr1] extend [real value]
 ```
 
-These are accepted by the grammar, but **the selection processing is not implemented, so the result is always an empty selection**.
-Do not use them.
+These select by following bonds. neighbor selects the atoms within the range reached by following the given number of bonds
+(rounded to the nearest integer, minimum 1) from the selection set of expr1. The selection set of expr1 itself is not included.
+extend selects the same range plus the selection set of expr1 itself.
 
 ## Named macros
 
@@ -529,4 +530,4 @@ so unexpected residues may be selected.
 
 ---
 
-*Verified against: CueMol3 3.0.6.577*
+*Verified against: CueMol3 3.0.8.583*
