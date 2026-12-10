@@ -1,4 +1,4 @@
-<!-- source: ja/reference/renderers/common.md @ 976a0af -->
+<!-- source: ja/reference/renderers/common.md @ ba3916c -->
 
 # Common Renderer properties
 
@@ -51,9 +51,13 @@ For the compositing settings in the rendering window, see **Transparency** in
 When the molecule is cut by the front plane of the slab, the cut can be closed with a flat face (a cap).
 The inside no longer looks hollow, and the cut looks like the cross-section of a solid object.
 
+![The molecular surface of hemoglobin (4HHB) cut by the slab. From left: Slab caps OFF, Clip cap Solid color (Cap color gray), and Same as surface](../../../assets/images/reference/renderers/common/slab-caps.webp){ .on-glb }
+
 Whether caps are added is switched by a single switch for the scene. Turn ON **Slab caps** in the
 [View panel](../../ui/side-panels.md#view-panel) in the Explorer (default: OFF).
 How the caps are filled is set per Renderer.
+
+![The Slab caps switch in the View panel of the Explorer](../../../assets/images/reference/renderers/common/view-slab-caps.webp){ width="304" .on-glb }
 
 The Renderers that get caps are listed below. Each Renderer's own section (**Detail** for cpk,
 **Nucleic acid** for nucl, and the section named after the Renderer for the others) has the **Clip cap** and **Cap color** rows.
