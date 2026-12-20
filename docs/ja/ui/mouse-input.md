@@ -45,6 +45,7 @@ CueMol3 では **Settings &gt; Input &gt; Mouse &amp; Navigation** の **Pointin
 | Pointing device | 上記のポインティングデバイスの種類 |
 | XY Rotation Sensitivity | X / Y 軸まわりの回転の感度 (0.1〜5.0) |
 | Pick Precision | 原子や Object をクリックで拾うときの許容半径 (ピクセル、1〜50) |
+| View Transition Length | 視点の移動のアニメーションの長さ (ミリ秒、0〜3000。下記) |
 | GPU Picking | 当たり判定の方式 (下記) |
 | Hover Info | ポインタの下にあるものの表示 (下記) |
 | Hover Highlight | ポインタの下にあるものの強調表示 (下記) |
@@ -130,6 +131,24 @@ generation... で生成した分子表面は、分子 (MolCoord) とは別の Ob
 | Hover Info | チップが出なくなり、ポインタを追う当たり判定そのものが止まります。 |
 | Hover Highlight | 強調表示だけが出なくなります。GPU Picking と Hover Info の両方が ON のときに働きます。 |
 
+## 視点の移動のアニメーション
+
+次の操作では、視点がすぐに切り替わらず、今の視点から滑らかに移ります。
+
+- Camera パネルでのカメラの適用と、カメラファイルの読み込み
+- シーンツリーの **Focus**
+- Selection パネルの **Center**、Mol Struct パネルの **Center** / **Zoom**
+- 分子ビューの右クリックメニューの **Center**
+- Sequence パネルで残基を中心に移す操作
+
+移動の長さは **Settings &gt; Input &gt; Mouse &amp; Navigation** の **View Transition Length** で
+変更できます (既定は 500 ms)。0 にすると、アニメーションせずにすぐ切り替わります。
+
+- 移動の途中で分子ビューをマウスで操作すると、アニメーションはその場で終わります。
+- 移動の途中でカメラを保存すると、移動先の視点が保存されます。
+- Console のコマンド、AI Agent、MCP からの操作、ファイルを読み込んだときの視点の調整、
+  View パネルでの操作では、これまでどおりすぐに切り替わります。
+
 ## 視点を数値で操作する
 
 細かく視点を合わせたい場合は、左サイドパネルの **Explorer &gt; View** パネルを使うと、
@@ -145,4 +164,4 @@ generation... で生成した分子表面は、分子 (MolCoord) とは別の Ob
 
 ---
 
-*確認対象: CueMol3 3.0.2.560*
+*確認対象: CueMol3 3.0.10.586*

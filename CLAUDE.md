@@ -674,6 +674,29 @@ Version 表示と同じ値なので、ユーザーは手元のビルドと直接
   **未着手の残件**: スクリーンショット (View パネルの Slab caps、ふたの図。`install/update/settings-updates.webp` は
   設定名が古い)、英語版の追随、docs-verify の spec 追加と既存 spec の修正 (今回も e2e は実行していない)。
 
+- 前回同期: 2026-12-20 / cuemol2 `2e3fb937` (tag `v3.0.10.586`, branch: develop) / CueMol3 `3.0.10.586`。
+  `117edb58..2e3fb937` の差分を確認した (リリースノート `docs/release_notes/v3.0.10.586.md` を含む)。
+  次回はこの hash から差分確認を行う。更新履歴は 6 本目になったので、3.0.5.576 を
+  `releases-archive.md` へ移した。cuemol2 のローカル作業ツリーは develop が先行していたので、根拠は
+  `git show v3.0.10.586:<path>` で取った。
+  今回の主題は **視点の移動のアニメーション** (カメラの適用・Focus・Center、設定名 **View Transition Length**)・
+  **スラブが視距離の 2 倍で切られなくなった**・**主鎖の Renderer の Link mode** (C-N link / CA link) と
+  disorder の点線・**`~/.cuemol/toppar/*.xml`** (辞書に無い残基の結合の距離)・**Clip cap の行の Basic settings への移動**
+  (Clip cap color / Clip cap grid、isosurf の Cap mode → **Seal boundary**)。
+  **ユーザー判断により**: ふたの付く 10 の Renderer のページから Clip cap の行を外して `reference/renderers/common.md` に
+  一本化した。Link mode の説明も common.md に節を新設し (`## 主鎖のつながりの判定 (Link mode)`)、6 つの Renderer の
+  ページには行とリンクだけを置いた。toppar は GUI が無いが `reference/dotfiles.md` に節を新設し、更新履歴に 1 項目載せた。
+  View パネルの Zoom / Slab のドラッグの向きが逆になった件は、warning にせず更新履歴のスラブの節に 1 行書いた。
+  視点の移動のアニメーションは `ui/mouse-input.md` に節を新設し、settings / side-panels / camera からリンクした。
+  更新履歴は 5 節 (warning なし)。Console のページ (`set_view` の `fitSlab`、PyM `zoom` / `orient` / `reset`、ChX `view`) は
+  矛盾が無いので触っていない。
+  **書かなかったもの**: ピッキングとラベルの near clip、数値のドラッグの最初の 4 px、View パネルのドラッグが離すと戻る件、
+  1 残基のコイルのエラーログ (不具合修正)、Kd-tree の再構築、AO probes のログ、CI、既知の制限のうち POV-Ray / Umbreon と
+  タイムラインでの深いスラブが未検証である件、toppar の `<resid>` (正式な機能ではない)。
+  **未着手の残件**: スクリーンショット (Basic settings の Clip cap の行、Link mode の比較図。
+  `ui/mouse-input/settings-mouse-navigation.webp` は行が増えたので古い)、英語版の追随、docs-verify の spec 追加と
+  既存 spec の修正 (今回も e2e は実行していない)。
+
 ## E2E 検証と画像生成 (docs-verify/)
 
 `docs-verify/` は、クイックツアーなどの手順を実アプリ (tritium) 上で Playwright により

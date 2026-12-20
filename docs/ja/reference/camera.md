@@ -16,7 +16,7 @@
 | New Camera... | New camera from view | 現在の視点から新しいカメラを作ります。同じ名前のカメラがあると確認なしで上書きされます。 |
 | Save from view | Save from view | 選んでいるカメラに現在の視点を上書きします。 |
 | Save from scene (with vis flags) | Save from view with show/hide | 同上。表示フラグも一緒に保存します。 |
-| Apply to view | Apply to view | 保存した視点に戻します。 |
+| Apply to view | Apply to view | 保存した視点に戻します。視点は滑らかに移ります (→ [視点の移動のアニメーション](../ui/mouse-input.md#視点の移動のアニメーション))。 |
 | Apply to scene (with vis flags) | Apply to view with show/hide | 同上。表示フラグも復元します。行のダブルクリックでも行えます。 |
 | Delete | Delete | カメラを削除します。++delete++ / ++backspace++ キーでも行えます。 |
 | Rename... | — | 名前を変更します。++f2++ でも行えます。 |
@@ -104,4 +104,4 @@ Renderer が並び (Renderer は Object の下に字下げして表示されま�
 
 ---
 
-*確認対象: CueMol3 3.0.3.565*
+*確認対象: CueMol3 3.0.10.586*
