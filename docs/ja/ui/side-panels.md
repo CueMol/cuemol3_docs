@@ -126,7 +126,7 @@ Paint の Cut は 1 回の Undo でまとめて戻せます。Paste はクリッ
 | New camera from view | 現在の視点から新しいカメラを作ります。名前を入力するダイアログが出ます。 |
 | Save from view | 選んでいるカメラに現在の視点を上書きします。 |
 | Save from view with show/hide | 同上。表示・非表示の状態も一緒に保存します。 |
-| Apply to view | 選んでいるカメラの視点に戻します。 |
+| Apply to view | 選んでいるカメラの視点に戻します。視点は滑らかに移ります (→ [視点の移動のアニメーション](mouse-input.md#視点の移動のアニメーション))。 |
 | Apply to view with show/hide | 同上。保存されている表示・非表示の状態も復元します。 |
 | Delete | 選んでいるカメラを削除します。 |
 | Property | 選んでいるカメラを[インスペクタ](inspector.md)に表示します。 |
@@ -167,6 +167,14 @@ Paint の Cut は 1 回の Undo でまとめて戻せます。Paste はクリッ
 | Translation | 平行移動 |
 | Zoom / Slab | ズーム、スラブ (表示する奥行きの幅)、**Slab caps** (スラブの手前の面で切れた断面にふたをする。→ [Slab caps](../reference/renderers/common.md#スラブの断面のふた-slab-caps))、距離 |
 | Projection | 投影方式 (Perspective / Orthographic) と中心マーク |
+
+- **Slab** は、カメラの距離 (**Dist**) によらず 10000 Å まで広げることができます。大きな cryo-EM の
+  複合体のように奥行きのある構造も、全体をスラブに入れることができます。Slab を変えても Dist は変わりません。
+- **Focus** などで視点を合わせるとき、対象の奥行きが Dist の 2 倍を超える場合は、全体がカメラの前に
+  収まるように Dist が広がります。
+- **Zoom** / **Slab** / **Dist** の数値をドラッグするか矢印を押すと、今の値からその分だけ増減します。
+  Zoom と Slab は右へドラッグすると小さくなり、Dist は大きくなります。数値を入力したときは、
+  その値がそのまま設定されます。
 
 !!! note
     視点の変更は Undo の対象外です。
@@ -299,4 +307,4 @@ Style Sets パネルで選んだスタイルセットの、名前付きの色 (C
 
 ---
 
-*確認対象: CueMol3 3.0.9.585*
+*確認対象: CueMol3 3.0.10.586*

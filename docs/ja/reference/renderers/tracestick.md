@@ -25,8 +25,7 @@
 | Detail | 10 | 球と円柱の分割の細かさ |
 | Bond width | 0.25 Å | 円柱の半径 (0〜3 Å) |
 | Atom radius | 0.25 Å | pivot 原子の球の半径 (0〜3 Å) |
-| Clip cap | Atom colors | スラブの手前の面で切れた断面のふたの塗り方 (*Atom colors* / *Solid color* / *Off*。→ [Slab caps](common.md#スラブの断面のふた-slab-caps)) |
-| Cap color | 白 | *Solid color* のときのふたの色 |
+| Link mode | C-N link | 主鎖のつながりの判定の方法 (*C-N link* / *CA link*。→ [Link mode](common.md#主鎖のつながりの判定-link-mode)) |
 
 既定値は、作成時に適用されるスタイル **Default** の値です。
 
@@ -53,4 +52,4 @@ Thick ball &amp; stick は球を太くした表示です。
 
 ---
 
-*確認対象: CueMol3 3.0.9.585*
+*確認対象: CueMol3 3.0.10.586*

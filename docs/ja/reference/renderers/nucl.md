@@ -65,10 +65,6 @@ Base thick
     板の厚さは半分になります (下図は detail2 の場合)<br/>
     ![Base thick = 50%](../../../assets/images/reference/renderers/nucl/nucl-basethick-1.png){ width="240" .on-glb }
 
-Clip cap / Cap color
-:   スラブの手前の面で切れた断面のふたの塗り方 (*Solid color* / *Off*) と色。主鎖のチューブと塩基の両方に付きます。既定は *Solid color* で白です
-    (→ [Slab caps](common.md#スラブの断面のふた-slab-caps))。
-
 ### Tube / Section / Putty
 
 主鎖表示は [tube](tube.md) と同じなので、設定内容もそちらと共通です。
@@ -99,4 +95,4 @@ nucl Renderer は、読み込み時に塩基対を形成していると判定さ
 
 ---
 
-*確認対象: CueMol3 3.0.9.585*
+*確認対象: CueMol3 3.0.10.586*

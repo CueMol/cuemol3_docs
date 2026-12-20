@@ -44,7 +44,7 @@ Refine on zoom
     引いて見ているときはマップ全体が粗く、拡大した部分は細かくなります。
     **Region** が *Full map* のときだけ表示されます。
 
-Cap mode
+Seal boundary
 :   等値面が表示範囲の境界で切れる箇所を、面で閉じるかどうか。*Auto* (既定) は、
     **Region** が *Full map* のときと生成した表面 Object では閉じ、*Box around center* の
     ときは開いたままにします。*On* で常に閉じ、*Off* で常に開いたままにします。
@@ -63,11 +63,6 @@ Dust size / Dust metric
     このため *Box around center* では、範囲の端で切れた大きな密度が小さな破片として
     隠れることがあります。
 
-Clip cap / Cap color / Cap grid
-:   スラブの手前の面で切れた断面のふたの塗り方 (*Solid color* / *Same as surface* / *Off*)、
-    *Solid color* のときの色、*Same as surface* のときに色を求める格子の間隔。既定は *Solid color* で、
-    色は表面の色です (→ [Slab caps](common.md#スラブの断面のふた-slab-caps))。
-
 **Max grid size** と **Use periodic boundary** は、**Region** が
 *Box around center* のときだけ表示されます。
 
@@ -81,4 +76,4 @@ Clip cap / Cap color / Cap grid
 
 ---
 
-*確認対象: CueMol3 3.0.9.585*
+*確認対象: CueMol3 3.0.10.586*
