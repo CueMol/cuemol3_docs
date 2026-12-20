@@ -1,4 +1,4 @@
-<!-- source: ja/ui/mouse-input.md @ c730ead -->
+<!-- source: ja/ui/mouse-input.md @ 8419f7b -->
 
 # Mouse and trackpad input
 
@@ -19,7 +19,7 @@ These are the operations when the **Navigate** tool (the default) is selected in
 
 ## Pointing device setting
 
-![Settings &gt; Input &gt; Mouse &amp; Navigation, with the Pointing device row at the top](../../assets/images/ui/mouse-input/settings-mouse-navigation.webp){ width="797" .on-glb }
+![Settings &gt; Input &gt; Mouse &amp; Navigation, with the Pointing device row at the top](../../assets/images/ui/mouse-input/settings-mouse-navigation.webp){ width="975" .on-glb }
 
 Mice and trackpads call for opposite behavior from scrolling
 (a mouse wheel should zoom, but a two-finger scroll on a trackpad should translate).
@@ -47,6 +47,7 @@ In CueMol3, specify which to use with **Pointing device** in **Settings &gt; Inp
 | Pointing device | The pointing device type described above |
 | XY Rotation Sensitivity | Sensitivity of rotation around the X / Y axes (0.1 to 5.0) |
 | Pick Precision | Tolerance radius when picking an atom or Object by clicking (pixels, 1 to 50) |
+| View Transition Length | Length of the animated view changes (milliseconds, 0 to 3000; see below) |
 | GPU Picking | Hit-testing method (see below) |
 | Hover Info | Display of what is under the pointer (see below) |
 | Hover Highlight | Highlighting of what is under the pointer (see below) |
@@ -132,6 +133,24 @@ Three switches in **Settings &gt; Input &gt; Mouse &amp; Navigation** control th
 | Hover Info | The chip is no longer shown, and the hit-testing that follows the pointer stops altogether. |
 | Hover Highlight | Only the highlight is no longer shown. It works when both GPU Picking and Hover Info are ON. |
 
+## Animated view changes
+
+With the following operations, the view does not switch at once but moves smoothly from the current view.
+
+- Applying a camera in the Camera panel, and loading a camera file
+- **Focus** in the scene tree
+- **Center** in the Selection panel, and **Center** / **Zoom** in the Mol Struct panel
+- **Center** in the context menu of the molecular view
+- Centering a residue from the Sequence panel
+
+The length of the move can be changed with **View Transition Length** in
+**Settings &gt; Input &gt; Mouse &amp; Navigation** (default: 500 ms). With 0, the view switches at once without animation.
+
+- Operating the molecular view with the mouse during a move ends the animation at once.
+- Saving a camera during a move saves the view the move is heading to.
+- With Console commands, the AI Agent, operations from MCP, the view adjustment on loading a file, and
+  operations in the View panel, the view switches at once, as before.
+
 ## Controlling the view numerically
 
 To adjust the view precisely, use the **Explorer &gt; View** panel in the left side panel,
@@ -147,4 +166,4 @@ When a tool other than Navigate is selected in the tool palette, the meaning of 
 
 ---
 
-*Verified against: CueMol3 3.0.2.560*
+*Verified against: CueMol3 3.0.10.586*

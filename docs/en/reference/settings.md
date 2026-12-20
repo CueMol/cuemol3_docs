@@ -1,4 +1,4 @@
-<!-- source: ja/reference/settings.md @ 976a0af -->
+<!-- source: ja/reference/settings.md @ 8419f7b -->
 
 # Settings reference
 
@@ -60,6 +60,7 @@ If they are bundled with the release assets, the default values work as they are
 | Pointing device | Auto-detect | How scroll input is mapped to view operations. **Mouse** zooms with the wheel; **Mac trackpad** translates with two-finger scrolling and zooms with pinch; **Auto-detect** infers the device from the characteristics of the scroll input. |
 | XY Rotation Sensitivity | 0.8 | Sensitivity of rotation around the X / Y axes (0.1 to 5.0) |
 | Pick Precision | 10 px | Tolerance radius when picking atoms or Objects by clicking (1 to 50 px) |
+| View Transition Length | 500 ms | Length of the animation when the view moves on applying a camera or on Focus / Center (0 to 3000 ms). With 0, the view is not animated and switches at once. → [Animated view changes](../ui/mouse-input.md#animated-view-changes) |
 | GPU Picking | ON | Picks from the rendered shapes themselves. When OFF, picking reverts to the earlier method based on atom positions. This is a fallback for slow machines. Switching is applied immediately. |
 | Hover Info | ON | Shows what is under the pointer in a corner of the molecular view. When OFF, the picking calls themselves stop. |
 | Hover Highlight | ON | Highlights the element under the pointer in the molecular view. Requires both GPU Picking and Hover Info. |
@@ -171,4 +172,4 @@ For details, see [MCP Server](plugins/mcp-server.md).
 
 ---
 
-*Verified against: CueMol3 3.0.9.585*
+*Verified against: CueMol3 3.0.10.586*

@@ -1,4 +1,4 @@
-<!-- source: ja/reference/renderers/disorder.md @ 8d54764 -->
+<!-- source: ja/reference/renderers/disorder.md @ 8419f7b -->
 
 # disorder
 
@@ -18,6 +18,13 @@ Parts of a crystal structure that are invisible because of disorder can be shown
 ## Detecting disordered regions
 
 If residue numbers are not consecutive within the same chain (so that the backbone display of ribbon or similar is broken), the gap is judged to be disordered and becomes a target of the dotted display. If the chain differs before and after the gap, nothing is displayed.
+
+Whether the main chain is broken is judged by the **Link mode** of the Target Renderer
+(→ [Link mode](common.md#link-mode)). When the Target is in *CA link*, residues the Target does not draw
+(such as short fragments of only one or two residues) are not used as the ends of a dotted line; the last residue drawn
+before them and the first residue drawn after them are joined by a single dotted line. The dotted line passes through
+the positions of the residues in between, in order. With many residues, the dotted line can look kinked near its ends.
+In that case, increase **Loop size**. With *C-N link*, the dotted lines are the same as before.
 
 ## Color
 
@@ -82,4 +89,4 @@ Color
 
 ---
 
-*Verified against: CueMol3 2.3.12.517*
+*Verified against: CueMol3 3.0.10.586*

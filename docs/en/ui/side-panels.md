@@ -1,4 +1,4 @@
-<!-- source: ja/ui/side-panels.md @ 976a0af -->
+<!-- source: ja/ui/side-panels.md @ 8419f7b -->
 
 # Side panels
 
@@ -128,7 +128,7 @@ The toolbar at the top of the panel has seven buttons.
 | New camera from view | Creates a new camera from the current view. A dialog asks for the name. |
 | Save from view | Overwrites the selected camera with the current view. |
 | Save from view with show/hide | Same as above. The show / hide state is also saved. |
-| Apply to view | Restores the view of the selected camera. |
+| Apply to view | Restores the view of the selected camera. The view moves smoothly (→ [Animated view changes](mouse-input.md#animated-view-changes)). |
 | Apply to view with show/hide | Same as above. The saved show / hide state is also restored. |
 | Delete | Deletes the selected camera. |
 | Property | Shows the selected camera in the [inspector](inspector.md). |
@@ -167,6 +167,13 @@ Controls the viewpoint numerically. It corresponds to the fake dial (View panel)
 | Translation | Translation |
 | Zoom / Slab | Zoom, slab (width of the visible depth), **Slab caps** (caps the cross sections cut by the front plane of the slab. → [Slab caps](../reference/renderers/common.md#slab-caps)), distance |
 | Projection | Projection mode (Perspective / Orthographic) and the center mark |
+
+- **Slab** can be widened up to 10000 Å regardless of the camera distance (**Dist**). Even a deep structure, such as
+  a large cryo-EM complex, can be put in the slab whole. Changing Slab does not change Dist.
+- When the view is fitted with **Focus** or the like and the depth of the target exceeds twice Dist, Dist is widened
+  so that the whole target stays in front of the camera.
+- Dragging the number of **Zoom** / **Slab** / **Dist**, or pressing its arrows, raises or lowers the current value by
+  that amount. Dragging to the right lowers Zoom and Slab, and raises Dist. A typed value is set as typed.
 
 !!! note
     Changes of the view are not subject to Undo.
@@ -300,4 +307,4 @@ to apply it to the Object selected in the scene tree.
 
 ---
 
-*Verified against: CueMol3 3.0.9.585*
+*Verified against: CueMol3 3.0.10.586*

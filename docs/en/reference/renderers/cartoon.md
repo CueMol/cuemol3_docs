@@ -1,4 +1,4 @@
-<!-- source: ja/reference/renderers/cartoon.md @ 976a0af -->
+<!-- source: ja/reference/renderers/cartoon.md @ 8419f7b -->
 
 # cartoon
 
@@ -49,9 +49,9 @@ Anchor selection
 Anchor weight
 :   Strength with which the residues specified in Anchor selection are pulled toward their Cα
 
-Clip cap / Cap color
-:   How the cap on the cross-section cut by the front plane of the slab is filled (*Solid color* / *Off*), and its color. The default is *Solid color*, in white.
-    (→ [Slab caps](common.md#slab-caps))
+Link mode
+:   How the connection of the main chain is judged (*C-N link* / *CA link*). The default is *C-N link*.
+    (→ [Link mode](common.md#link-mode))
 
 ### Helix
 
@@ -140,4 +140,4 @@ Smoothing
 
 ---
 
-*Verified against: CueMol3 3.0.9.585*
+*Verified against: CueMol3 3.0.10.586*

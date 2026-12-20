@@ -1,4 +1,4 @@
-<!-- source: ja/reference/camera.md @ d6bebaf -->
+<!-- source: ja/reference/camera.md @ 8419f7b -->
 
 # Camera
 
@@ -18,7 +18,7 @@ In the table below, the "Right-click menu" column gives the menu item name and t
 | New Camera... | New camera from view | Creates a new camera from the current view. If a camera with the same name exists, it is overwritten without confirmation. |
 | Save from view | Save from view | Overwrites the selected camera with the current view. |
 | Save from scene (with vis flags) | Save from view with show/hide | Same as above, and also saves the visibility flags. |
-| Apply to view | Apply to view | Returns to the saved view. |
+| Apply to view | Apply to view | Returns to the saved view. The view moves smoothly (→ [Animated view changes](../ui/mouse-input.md#animated-view-changes)). |
 | Apply to scene (with vis flags) | Apply to view with show/hide | Same as above, and also restores the visibility flags. Double-clicking a row does the same. |
 | Delete | Delete | Deletes the camera. The ++delete++ / ++backspace++ keys do the same. |
 | Rename... | — | Renames the camera. ++f2++ does the same. |
@@ -106,4 +106,4 @@ whether it is included in the camera, and the eye button specifies whether it is
 
 ---
 
-*Verified against: CueMol3 3.0.3.565*
+*Verified against: CueMol3 3.0.10.586*
