@@ -1,4 +1,4 @@
-<!-- source: ja/reference/renderers/isosurf.md @ 976a0af -->
+<!-- source: ja/reference/renderers/isosurf.md @ 8419f7b -->
 
 # isosurf (isosurface)
 
@@ -47,7 +47,7 @@ Refine on zoom
     When zoomed out, the whole map is drawn coarsely, and the part you zoom in on becomes finer.
     Shown only when **Region** is *Full map*.
 
-Cap mode
+Seal boundary
 :   Whether to close with a face the places where the isosurface is cut at the boundary of the displayed range. With *Auto* (default),
     the surface is closed when **Region** is *Full map* and for generated surface Objects, and is left open when
     **Region** is *Box around center*. *On* always closes it, and *Off* always leaves it open
@@ -66,11 +66,6 @@ Dust size / Dust metric
     For this reason, with *Box around center*, a large density cut off at the edge of the range may be hidden
     as a small fragment.
 
-Clip cap / Cap color / Cap grid
-:   How the cap on the cross-section cut by the front plane of the slab is filled (*Solid color* / *Same as surface* / *Off*),
-    the color used with *Solid color*, and the spacing of the grid used to compute the color with *Same as surface*. The default is *Solid color*, and
-    the color is the surface color. (→ [Slab caps](common.md#slab-caps))
-
 **Max grid size** and **Use periodic boundary** are shown only when **Region** is
 *Box around center*.
 
@@ -84,4 +79,4 @@ The default color is light gray ([contour](contour.md), the contour mesh, is blu
 
 ---
 
-*Verified against: CueMol3 3.0.9.585*
+*Verified against: CueMol3 3.0.10.586*

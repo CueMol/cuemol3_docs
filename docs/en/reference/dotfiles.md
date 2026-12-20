@@ -1,9 +1,9 @@
-<!-- source: ja/reference/dotfiles.md @ f8502b6 -->
+<!-- source: ja/reference/dotfiles.md @ 8419f7b -->
 
 # User directory (~/.cuemol)
 
-The `.cuemol` folder in the home folder (`~/.cuemol`) can hold scripts run at every startup and
-additional style files. Use it to apply the same settings every time before starting work
+The `.cuemol` folder in the home folder (`~/.cuemol`) can hold scripts run at every startup,
+additional style files, and settings for judging bonds. Use it to apply the same settings every time before starting work
 (the equivalent of PyMOL's `~/.pymolrc`). It was added in 3.0.1.555.
 
 ```
@@ -13,6 +13,7 @@ additional style files. Use it to apply the same settings every time before star
   startup.pml      PyM console script
   startup.cxc      ChX console script
   styles/*.xml     additional style files
+  toppar/*.xml     settings for judging the bonds of residues not in the dictionary
   local-api.json   connection info for tritium_cli and MCP Server (created automatically)
 ```
 
@@ -101,6 +102,57 @@ Paint coloring submenu of the Color panel.
 - In a [Legacy mode](scene.md#compatibility) scene, molecules are painted with the four CueMol2 colors regardless of the palette.
 - To revert, delete the file and restart CueMol3.
 
+## Bond distances for residues not in the dictionary
+
+For residues CueMol3 has no bond dictionary (topology) for, such as ligands, the bonds inside the residue are
+decided by the distance between atoms. The upper limits of that distance can be changed with `.xml` files placed
+in `~/.cuemol/toppar/`. It was added in 3.0.10.586.
+
+```xml
+<?xml version="1.0"?>
+<toppar>
+  <autobond>
+    <!-- class pair: h / light / heavy / other -->
+    <maxdist class1="light" class2="light" value="1.7"/>
+    <!-- element pair: takes precedence over the class pair -->
+    <maxdist elem1="C" elem2="S" value="1.9"/>
+    <maxdist elem1="Zn" elem2="*" value="0"/>
+  </autobond>
+</toppar>
+```
+
+Two atoms are bonded when they are closer than the `maxdist` of their pair. With `value="0"`, that pair is not bonded.
+A pair is given by element classes (`class1` / `class2`) or by element symbols (`elem1` / `elem2`).
+One of the two element symbols can be `*` (any element).
+
+| Class | Elements |
+|---|---|
+| `h` | H |
+| `light` | B / C / N / O / F |
+| `heavy` | Si / P / S / Cl |
+| `other` | Elements heavier than Cl (metals and the like), and atoms of unknown element |
+
+The limits used when nothing is set are as follows. Write only the pairs you want to change in the file.
+
+| Class pair | Limit (Å) |
+|---|---|
+| `h` and `h` | 0.9 |
+| `h` and `light` | 1.2 |
+| `h` and `heavy` / `h` and `other` | 1.4 |
+| `light` and `light` | 1.6 |
+| Others | 2.3 |
+
+- When several lines apply to one pair of atoms, the more specific line is used, not the order in which they are written:
+  an element pair, then a pair with `*` on one side, then a class pair, then the built-in limit. For example, you can set
+  `Zn` and `*` to `0` and only `Zn` and `S` to `2.6`.
+- The files are read once at startup, in file-name order. When the same pair is written more than once, the value read
+  later is used. To apply a change, restart CueMol3.
+- A line with an error or a file that cannot be read is recorded in the log and skipped.
+- Bonds are not saved in the scene file and are decided again at every load. Changing the settings changes the bonds of
+  these residues even for the same scene file.
+- The judgment of bonds between residues is not covered by these settings.
+- There is no GUI for changing these settings. Without such a file, the bonds are the same as before.
+
 ## See also
 
 - [Console](plugins/console/index.md) / [PyM console](plugins/console/pymconsole.md) /
@@ -111,4 +163,4 @@ Paint coloring submenu of the Color panel.
 
 ---
 
-*Verified against: CueMol3 3.0.6.577*
+*Verified against: CueMol3 3.0.10.586*

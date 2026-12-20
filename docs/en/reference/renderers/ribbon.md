@@ -1,4 +1,4 @@
-<!-- source: ja/reference/renderers/ribbon.md @ 976a0af -->
+<!-- source: ja/reference/renderers/ribbon.md @ 8419f7b -->
 
 # ribbon
 
@@ -72,9 +72,9 @@ Cap type
 Segment-end fade out
 :   Whether to fade out the ends of segments
 
-Clip cap / Cap color
-:   How the cap on the cross-section cut by the front plane of the slab is filled (*Solid color* / *Off*), and its color. The default is *Solid color*, in white.
-    (→ [Slab caps](common.md#slab-caps))
+Link mode
+:   How the connection of the main chain is judged (*C-N link* / *CA link*). The default is *C-N link*.
+    (→ [Link mode](common.md#link-mode))
 
 ### Helix
 
@@ -180,4 +180,4 @@ Each setting has the same meaning as the cross-section settings in [Helix](#heli
 
 ---
 
-*Verified against: CueMol3 3.0.9.585*
+*Verified against: CueMol3 3.0.10.586*

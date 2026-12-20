@@ -1,4 +1,4 @@
-<!-- source: ja/reference/renderers/molsurf.md @ 976a0af -->
+<!-- source: ja/reference/renderers/molsurf.md @ 8419f7b -->
 
 # molsurf (precomputed molecular surface)
 
@@ -21,11 +21,6 @@ For the common properties, see [Common Renderer properties](common.md).
 
 ### MolSurf
 
-Clip cap / Cap color / Cap grid
-:   How the cap on the cross-section cut by the front plane of the slab is filled (*Solid color* / *Same as surface* / *Off*),
-    the color used with *Solid color*, and the spacing of the grid used to compute the color with *Same as surface*. The default is *Solid color*, and
-    the color is the surface color. (→ [Slab caps](common.md#slab-caps))
-
 <!-- TODO(content): build the property table (inspector label / property name / default /
      description) from the molsurf inspector section and the C++ definition -->
 
@@ -38,4 +33,4 @@ Clip cap / Cap color / Cap grid
 
 ---
 
-*Verified against: CueMol3 3.0.9.585*
+*Verified against: CueMol3 3.0.10.586*

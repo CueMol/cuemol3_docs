@@ -134,6 +134,10 @@ Version 表示と同じ値なので、ユーザーは手元のビルドと直接
 - 2026-12-10 に、3.0.8.583 と 3.0.9.585 の同期 (日本語版 `976a0af`) の 25 ページに追随させ、`reference/pymol-session.md` を
   訳した (en の nav は qsc-format の次、`PyMOL sessions (.pse)`)。stale 0 件。日本語版の `## スラブの断面のふた (Slab caps)`
   (`renderers/common.md`) は en では `## Slab caps` (`#slab-caps`) にした。
+- 2026-12-20 に、3.0.10.586 の同期 (日本語版 `8419f7b`) の 19 ページに追随させた (stale 0 件)。日本語版の
+  `## 主鎖のつながりの判定 (Link mode)` (`renderers/common.md`) は en では `## Link mode` (`#link-mode`)、
+  `## 視点の移動のアニメーション` (`ui/mouse-input.md`) は `## Animated view changes`、`## 辞書に無い残基の結合の距離`
+  (`dotfiles.md`) は `## Bond distances for residues not in the dictionary` にした。
 - 新しい日本語ページを足したら、英語版も同じ PR か次の追随 PR で訳し、en の nav に載せる
   (`task i18n:status -- -v` の untranslated に出る)。
 
@@ -698,7 +702,7 @@ Version 表示と同じ値なので、ユーザーは手元のビルドと直接
   リリースの dmg から取り出した 3.0.10.586 の `.app` を `CUEMOL_E2E_TARGET=packaged` / `CUEMOL3_APP` で起動し、
   使い捨ての spec で撮って `task images:import -- <png> <webp> --width 0` で取り込んだ (設定画面はメニューの
   `CueMol3 > Preferences...` で開く)。インストール済みの CueMol3 は更新していない。`DEV_ISSUES.md` はユーザー指示により削除した。
-  **未着手の残件**: スクリーンショット (Link mode の比較図)、英語版の追随 (`mouse-input.md` の図の width も)、
+  **未着手の残件**: スクリーンショット (Link mode の比較図)、
   docs-verify の spec 追加と既存 spec の修正 (今回も e2e は実行していない)。
 
 ## E2E 検証と画像生成 (docs-verify/)

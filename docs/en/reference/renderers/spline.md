@@ -1,4 +1,4 @@
-<!-- source: ja/reference/renderers/spline.md @ e4bd8cd -->
+<!-- source: ja/reference/renderers/spline.md @ 8419f7b -->
 
 # spline
 
@@ -18,6 +18,10 @@ For the common properties, see [Common Renderer properties](common.md).
 
 ### Spline
 
+Link mode
+:   How the connection of the main chain is judged (*C-N link* / *CA link*). The default is *C-N link*.
+    (→ [Link mode](common.md#link-mode))
+
 <!-- TODO(content): build the property table (inspector label / property name / default /
      description) from the spline inspector section and the C++ definition -->
 
@@ -30,4 +34,4 @@ For the common properties, see [Common Renderer properties](common.md).
 
 ---
 
-*Last checked: 2026-08-11 / Verified against: development build (tritium)*
+*Verified against: CueMol3 3.0.10.586*
