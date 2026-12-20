@@ -693,9 +693,13 @@ Version 表示と同じ値なので、ユーザーは手元のビルドと直接
   **書かなかったもの**: ピッキングとラベルの near clip、数値のドラッグの最初の 4 px、View パネルのドラッグが離すと戻る件、
   1 残基のコイルのエラーログ (不具合修正)、Kd-tree の再構築、AO probes のログ、CI、既知の制限のうち POV-Ray / Umbreon と
   タイムラインでの深いスラブが未検証である件、toppar の `<resid>` (正式な機能ではない)。
-  **未着手の残件**: スクリーンショット (Basic settings の Clip cap の行、Link mode の比較図。
-  `ui/mouse-input/settings-mouse-navigation.webp` は行が増えたので古い)、英語版の追随、docs-verify の spec 追加と
-  既存 spec の修正 (今回も e2e は実行していない)。
+  同期の後、`ui/mouse-input/settings-mouse-navigation.webp` (View Transition Length の行まで入れた) と
+  `ui/inspector/properties.webp` (Basic settings の Clip cap の行) を撮り直した。どちらも**手作りの図**で、
+  リリースの dmg から取り出した 3.0.10.586 の `.app` を `CUEMOL_E2E_TARGET=packaged` / `CUEMOL3_APP` で起動し、
+  使い捨ての spec で撮って `task images:import -- <png> <webp> --width 0` で取り込んだ (設定画面はメニューの
+  `CueMol3 > Preferences...` で開く)。インストール済みの CueMol3 は更新していない。`DEV_ISSUES.md` はユーザー指示により削除した。
+  **未着手の残件**: スクリーンショット (Link mode の比較図)、英語版の追随 (`mouse-input.md` の図の width も)、
+  docs-verify の spec 追加と既存 spec の修正 (今回も e2e は実行していない)。
 
 ## E2E 検証と画像生成 (docs-verify/)
 

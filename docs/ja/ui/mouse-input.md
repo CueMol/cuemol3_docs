@@ -17,7 +17,7 @@
 
 ## ポインティングデバイスの設定
 
-![Settings &gt; Input &gt; Mouse &amp; Navigation。先頭に Pointing device の行がある](../../assets/images/ui/mouse-input/settings-mouse-navigation.webp){ width="797" .on-glb }
+![Settings &gt; Input &gt; Mouse &amp; Navigation。先頭に Pointing device の行がある](../../assets/images/ui/mouse-input/settings-mouse-navigation.webp){ width="975" .on-glb }
 
 マウスとトラックパッドでは、スクロール操作に期待する動作が逆になります
 (マウスホイールはズームしてほしいが、トラックパッドの 2 本指スクロールは平行移動してほしい)。
