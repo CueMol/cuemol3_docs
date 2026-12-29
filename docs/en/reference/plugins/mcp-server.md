@@ -1,4 +1,4 @@
-<!-- source: ja/reference/plugins/mcp-server.md @ 976a0af -->
+<!-- source: ja/reference/plugins/mcp-server.md @ d8bd85c -->
 
 # MCP Server
 
@@ -123,6 +123,7 @@ Claude Desktop. The `"command"` is a macOS example; the path of tritium_cli can 
   Only one client can edit at a time, and calls are also refused while another MCP client or tritium_cli
   is running (`CueMol is busy`).
   If the client cancels a call, the running operation stops as well.
+- While a call is running, the target scene cannot be edited in the GUI (changing the view is possible).
 - Errors are returned in a form the client can read (`{ok: false, error}`).
 
 !!! note "Argument names changed in 2.4.0.546"
@@ -148,4 +149,4 @@ Claude Desktop. The `"command"` is a macOS example; the path of tritium_cli can 
 
 ---
 
-*Verified against: CueMol3 3.0.8.583*
+*Verified against: CueMol3 3.0.11.592*

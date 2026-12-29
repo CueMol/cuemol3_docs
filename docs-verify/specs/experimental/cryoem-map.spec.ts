@@ -11,7 +11,7 @@ import { expectRow, selectRow, clickSceneToolbar, toggleRowVisibility, rowContex
 import { checkField, fieldControl } from '../../helpers/form';
 import { clickMenu } from '../../helpers/menu';
 import { runConsole, clearConsole } from '../../helpers/console';
-import { densityPane, levelInput, selectMapRenderer, setDragRow, setLevel } from '../../helpers/densityPane';
+import { densityPane, levelInput, levelUnitSelect, selectMapRenderer, setDragRow, setLevel } from '../../helpers/densityPane';
 import { setViewValue } from '../../helpers/viewPane';
 import { openSidebarView } from '../../helpers/sidebar';
 import { docShot, sidebarRect, thumbShot } from '../../helpers/docShot';
@@ -82,17 +82,17 @@ test.describe.serial('cryo-EM マップとモデルの表示', { tag: '@net' }, 
         const abs = Number(await levelInput(pane).inputValue());
         expect(abs).toBeGreaterThan(3.8);
         expect(abs).toBeLessThan(4.5);
-        // 「▼ を押し、Use top-percent contour level を選びます」
-        await pane.getByRole('button', { name: 'Level mode' }).click();
-        const item = w.locator('.bp5-menu').getByText('Use top-percent contour level', { exact: true });
-        await expect(item).toBeVisible();
-        await docShot(w, `${SHOT}/2-level-mode`, {
-            rect: await sidebarRect(w, w.locator('.bp5-menu'), 40),
-            highlight: item,
-        });
-        await item.click();
+        // 「Level の入力欄の右の単位のメニューで、% を選びます」
+        const unit = levelUnitSelect(pane);
+        await expect(unit).toHaveValue('abs');
+        await expect(unit.locator('option')).toHaveText(['%', 'abs', 'σ', 'kDa']);
+        await unit.selectOption('percent');
         // 「入力欄が上位 % の値になります」(about 0.9)
         await expect.poll(async () => Number(await levelInput(pane).inputValue())).toBeLessThan(1.5);
+        await docShot(w, `${SHOT}/2-level-unit`, {
+            rect: await sidebarRect(w, pane, 10),
+            highlight: unit,
+        });
         console.log(`[cryoem] level at load: abs ${abs}, top-percent ${await levelInput(pane).inputValue()}`);
     });
 

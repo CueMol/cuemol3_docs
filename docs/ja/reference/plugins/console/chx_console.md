@@ -51,7 +51,7 @@ ChimeraX との完全な互換は目指しておらず、**すでに知ってい
 | 分類 | コマンド |
 |---|---|
 | 開く・閉じる・保存 | `open` / `alphafold fetch` / `close` (`close session`) / `delete` / `save` |
-| 表示 | `show` / `hide` (`display` / `~show` / `~display`) / `cartoon` (`cartoon hide` / `cartoon style`) / `ribbon` / `~ribbon` / `nucleotides` / `style` / `size` / `surface` (`surface hidePatches` / `surface close` / `surface zone` / `surface unzone` / `surface dust` / `surface undust` / `surface cap` / `~surface`) / `transparency` / `label` (`label delete` / `~label`) / `volume` (`volume zone` / `volume unzone`) / `unitcell` (`unitcell outline` / `unitcell delete`) |
+| 表示 | `show` / `hide` (`display` / `~show` / `~display`) / `cartoon` (`cartoon hide` / `cartoon style`) / `ribbon` / `~ribbon` / `nucleotides` / `style` / `size` / `surface` (`surface hidePatches` / `surface close` / `surface zone` / `surface unzone` / `surface dust` / `surface undust` / `surface cap` / `~surface`) / `transparency` / `label` (`label delete` / `~label`) / `volume` (`volume zone` / `volume unzone` / `volume gaussian` / `volume sharpen`) / `unitcell` (`unitcell outline` / `unitcell delete`) |
 | 色 | `color` (`colour`) / `color byattribute` / `color bfactor` / `color modify` / `color list` / `rainbow` |
 | ビュー | `view` (`view name` / `view list` / `view delete` / `view matrix` / `view initial`) / `turn` / `move` / `zoom` / `cofr` / `camera` / `lighting` / `graphics` (`graphics silhouettes`) / `set` / `preset` / `wait` |
 | 動き (アニメーション) | `turn` (`frames` 付き) / `roll` / `rock` / `wobble` / `stop` |
@@ -89,6 +89,11 @@ ChimeraX との完全な互換は目指しておらず、**すでに知ってい
 - `surface cap true` / `surface cap false` は、スラブの断面のふた (View パネルの **Slab caps**) を
   切り替えます (→ [Slab caps](../../renderers/common.md#スラブの断面のふた-slab-caps))。ふたの塗り方は
   Renderer ごとの設定のままです。`offset` / `subdivision` と `mesh true` は警告して無視します。
+- `volume gaussian` / `volume sharpen` (例: `volume sharpen #1 bfactor 100`) は、マップをぼかすか、細部を
+  強調します。ChimeraX と違って新しいマップは作らず、元のマップにフィルタを掛けます。もう一度実行すると、
+  重ねて掛かるのではなく置き換わります (→ [ぼかしとシャープ化](../../objects/densitymap.md#ぼかしとシャープ化-filter))。
+- `volume` の `encloseVolume` / `fastEncloseVolume` は、指定した体積 (Å³) を囲むレベルにします。
+  どちらも格子点の数で体積を求めます (`encloseVolume` では警告が出ます)。
 - `turn` に `frames` を付けると、その回転をアニメーションの要素としてタイムラインの末尾に追加し、
   1 回再生します。`roll` / `rock` / `wobble` (と `turn ... rock N` / `turn ... wobble N`) は、
   `frames` を指定しなければ 1 周期分の要素を追加し、`stop` までループで再生します (`stop` で
@@ -141,7 +146,7 @@ ChimeraX の原子の指定は、CueMol の[選択式](../../selection.md)に**�
 - `move` / `zoom` などの `frames` はアニメーションせず、一度に動かします (`turn` は上記のとおりアニメーションになります)。
 - model 番号は、シーンを保存して開き直すと振り直されます。
 - `bypolymer` / `byidentity` の着色、`color random`、`color zone`、`lighting model`、`volume` によるマップの演算
-  (`volume gaussian` など)、`name frozen`、`.cxs` への保存などには対応していません。
+  (`volume add` など)、`name frozen`、`.cxs` への保存などには対応していません。
 
 ## 関連項目
 
@@ -151,4 +156,4 @@ ChimeraX の原子の指定は、CueMol の[選択式](../../selection.md)に**�
 
 ---
 
-*確認対象: CueMol3 3.0.9.585*
+*確認対象: CueMol3 3.0.11.592*

@@ -1,4 +1,4 @@
-<!-- source: ja/reference/index.md @ d6bebaf -->
+<!-- source: ja/reference/index.md @ d8bd85c -->
 
 # Reference
 
@@ -46,6 +46,7 @@ To learn by following the flow of operations, see the
 - **[Plugins](plugins/index.md)** — Switchable features, and AI Agent / Console / MCP Server
 - **[Tools](../menu/tools.md)** — Tools for superposition, interactions, secondary structure, morphing, molecular surfaces and electrostatic potential
 - **[Recording and replaying operations (Actions)](actions.md)** — The History / Actions panel, macros and qax files
+- **[Residue dictionary (topology)](topology.md)** — How residue types and bonds are decided, and modified residues
 - **[User directory (~/.cuemol)](dotfiles.md)** — Startup scripts and additional style files
 - **[Keyboard shortcuts](shortcuts.md)** — List of shortcuts
 - **[Menu reference](../menu/index.md)** — List of all menu items
@@ -64,4 +65,4 @@ To learn by following the flow of operations, see the
 
 ---
 
-*Verified against: CueMol3 3.0.3.565*
+*Verified against: CueMol3 3.0.11.592*

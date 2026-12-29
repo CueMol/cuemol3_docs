@@ -13,6 +13,54 @@
 このページには直近の 5 リリースを載せています。それより前は
 [過去のリリース](releases-archive.md)を参照してください。
 
+## 3.0.11.592 (2026-12-29)
+
+### Renderer ごとの切断面 (Cut by slab plane)
+
+- **Renderer を 1 つだけ、平面で切ることができるようになりました。** 分子表面を切って中の cartoon や
+  リガンドを見せる、といった図を作ることができます。スラブを切りたい位置に合わせて
+  **Tools &gt; Cut by slab plane...** (以前の **Mol surface cutter...**) を開き、**Clip renderer** を選びます。
+- Object は書き換えないので、**Remove clip** でいつでも外すことができます。切り口にはふたが付き、
+  レンダリングウィンドウの画像にも同じように反映されます。
+- 分子表面そのものを切断する以前の機能は、同じダイアログの **Cut surface** です。
+  → [スラブ面での切断](reference/tools/surface-cutter.md)
+
+### 密度マップのぼかしとシャープ化
+
+- **密度マップをぼかしたり、細部を強調したりすることができるようになりました。** Density map パネルの
+  **Filter** で **B-factor** をドラッグすると、表示がその場で変わります。正の値でぼかし、負の値で強調します。
+  元のデータは残るので、いつでも元に戻せます。
+- cryo-EM マップの細部を強調するときは、**Res. limit** に分解能を入力してください。
+- Console の `set_map_filter`、ChX console の `volume gaussian` / `volume sharpen` でも設定できます。
+  → [ぼかしとシャープ化](reference/objects/densitymap.md#ぼかしとシャープ化-filter)
+
+### 密度マップのレベルの単位
+
+- **Density map パネルの Level の単位を、入力欄の右のメニューで選ぶようになりました。** 結晶学的マップは
+  σ と絶対値、cryo-EM マップは上位 %・絶対値・σ・kDa (囲む体積にあたるタンパク質の質量) です。
+  ヒストグラムの両端の値も、選んだ単位で表示されます。
+  → [レベルの単位](reference/objects/densitymap.md#レベルの単位)
+
+### 修飾残基
+
+- **SEP / TPO / PTR (リン酸化) などの修飾アミノ酸と修飾ヌクレオチドを、タンパク質・核酸の残基として
+  扱うようになりました。** ribbon や cartoon が途切れずに描かれ、Sequence パネルにも 1 文字表記で表示されます。
+  → [修飾残基の一覧](reference/topology.md#辞書にある修飾残基)
+
+### コマンドの実行中の編集とファイルの読み込み
+
+- **Console のコマンド・MCP の呼び出し・AI Agent の指示を実行している間は、そのシーンを GUI で編集できなく
+  なりました。** 以前は、実行中の編集がコマンドの Undo に巻き込まれていました。視点の操作と、ほかのシーンの
+  編集は実行中も可能です。
+- MOL2 ファイルを読み込めない不具合を修正しました。
+
+!!! warning "以前のバージョンから変わる点"
+    - **密度マップを埋め込んだシーンファイルは、以前のバージョンでは開けません** (6400 万格子点以下のマップ)。
+      埋め込んだマップの大きさも約 4 倍になります。→ [シーンの保存](reference/save-scene.md)
+    - **直交でない単位胞では、MTZ や mmCIF の構造因子から計算したマップの絶対値が変わります。** σ で指定した
+      レベルの表示は変わりません。絶対値で指定したレベルと、マップの値による着色は調整が必要です。
+    - スクリプトで、存在しないプロパティの読み書きや、読み取り専用のプロパティへの書き込みがエラーになりました。
+
 ## 3.0.10.586 (2026-12-20)
 
 ### 視点の移動のアニメーション
@@ -58,7 +106,7 @@
 ### 辞書に無い残基の結合
 
 - リガンドなど、結合の辞書に無い残基の結合を決める距離の上限を、`~/.cuemol/toppar/` に置いたファイルで
-  変更できるようになりました。→ [ユーザーディレクトリ](reference/dotfiles.md#辞書に無い残基の結合の距離)
+  変更できるようになりました。→ [残基の辞書](reference/topology.md#辞書に無い残基の結合の距離)
 
 ## 3.0.9.585 (2026-12-10)
 
@@ -199,60 +247,17 @@
     - **Windows / Linux では、Console の入力欄で ++ctrl+r++ を押すと、シーンの読み込み直し
       (Reload Scene) ではなく履歴の検索になります。** 入力欄の外では今までどおり Reload Scene です。
 
-## 3.0.6.577 (2026-11-25)
-
-### 分子の色を選ぶ
-
-- **Coloring の種類の Paint coloring で、分子の主色をパレットの色から選ぶことができるようになりました。**
-  Okabe-Ito・Paul Tol (Tol bright / vibrant / muted / light)・ColorBrewer (Brewer Set2 / Dark2)・
-  Tableau 10 の各テーマの色が、名前と色見本付きで並びます。選んだ色で helix と sheet を塗り、
-  核酸は色相を少しずらした色、コイルなどは白っぽくした色で塗ります。→ [Coloring](reference/coloring.md#paint)
-- CueMol2 と CueMol1 の既定の配色 (**CueMol2 default** / **CueMol1 (woody)**) も、同じメニューから
-  選ぶことができます。単色の配色 (Red など) は色相の順に並ぶようになりました。
-- 分子の色に従う **Molecule color** は、Coloring の種類の先頭の項目になりました。
-  Renderer の右クリックメニューの **Coloring** にも同じ項目が並びます。
-- Paint の **Default** の項目は無くなりました。読み込んだ分子には、これまでどおり分子ごとの色が
-  自動で付きます。
-- Console の `set_renderer_coloring` で `paintColor` (`okabeito_3` などのテーマの色、または
-  `cuemol2` / `cuemol1`) を指定できるようになりました。テーマとその色の一覧は
-  `list_coloring_styles` で得ることができます。
-
-### 分子ビューと分子表面
-
-- **Fast GI の既定の明るさが上がりました。** GTAO とアンビエントオクルージョンなしの明るさは
-  変わりません。→ [Scene](reference/scene.md#ambient-occlusion)
-- dsurface の **Algorithm** の既定が **MeshMS (analytic SES)** になりました。Surface type が
-  Solvent excluded 以外のときなど MeshMS を使えない場合は、これまでどおり距離場に切り替えて作ります。
-  → [dsurface](reference/renderers/dsurface.md#algorithm)
-
-### cuetty (コマンドラインでのレンダリング)
-
-- **Linux 用のポータブル版 (`cuetty-3.0.6.577-linux-x64.tar.gz`) を配布するようになりました。**
-  展開するだけで、GPU やディスプレイの無いクラスタの計算ノードで使うことができます。
-- **シーンのアニメーションを、動画のフレーム (連番の PNG) として書き出すことができるようになりました**
-  (`--movie`)。フレームを複数のジョブに分けて描くこと (`--frames` / `--shard`) や、中断したジョブの
-  続きから描くこと (`--skip-existing`) もできます。
-- スレッドの数を `--threads` で指定できるようになりました。指定しない場合は、Slurm の割り当て
-  (`SLURM_CPUS_PER_TASK`) か `OMP_NUM_THREADS` に従います。
-  → [コマンドラインでのレンダリング (cuetty)](reference/cuetty.md)
-
-!!! warning "以前のバージョンから変わる点"
-    - **Algorithm を設定せずに保存したシーンの dsurface は、MeshMS (analytic SES) で開きます。**
-      以前と同じ作り方にするには、Algorithm を **Distance field** にしてください。
-    - **cuetty は、データを読み込みきれないシーン (参照先のファイルが無い、埋め込んだデータが
-      読めないなど) をエラーで終了するようになりました。** 以前は欠けたまま描画していました。
-
 ---
 
-3.0.5.576 以前のリリースは[過去のリリース](releases-archive.md)にまとめてあります。
+3.0.6.577 以前のリリースは[過去のリリース](releases-archive.md)にまとめてあります。
 
 ## 関連項目
 
-- [過去のリリース](releases-archive.md) — 3.0.5.576 以前の更新履歴
+- [過去のリリース](releases-archive.md) — 3.0.6.577 以前の更新履歴
 - [CueMol2 からの変更点](changes/index.md) — CueMol2 と CueMol3 の違い
 - [開発状況と未実装機能](changes/status.md) — 現時点で残っている制限
 - [ダウンロード](install/index.md#ダウンロード) — 配布物の入手方法
 
 ---
 
-*確認対象: CueMol3 3.0.10.586*
+*確認対象: CueMol3 3.0.11.592*

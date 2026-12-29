@@ -1,4 +1,4 @@
-<!-- source: ja/reference/plugins/console/index.md @ 976a0af -->
+<!-- source: ja/reference/plugins/console/index.md @ d8bd85c -->
 
 # Console
 
@@ -57,6 +57,7 @@ The native mode is part of Console and is always available.
   and the remaining commands are run. Other errors stop execution there.
 - **Clear** on the toolbar clears the log area, and **Help** runs `help` for the current mode.
 - While a command is running, **Stop** is shown next to "Running...". Pressing it stops before the next command. What has been executed up to that point remains.
+- While a command is running, that scene cannot be edited in the GUI. Trying to edit it shows the notification **The scene was not changed.** Changing the view and editing other scenes are possible.
 
 ## Writing native-mode commands
 
@@ -130,4 +131,4 @@ The native-mode commands are collected by `help` topic in the [Console command l
 
 ---
 
-*Verified against: CueMol3 3.0.9.585*
+*Verified against: CueMol3 3.0.11.592*

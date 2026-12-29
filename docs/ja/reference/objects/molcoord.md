@@ -30,6 +30,11 @@ File メニューの **Open File...** で分子座標ファイルを読み込む
 [atomintr](../renderers/atomintr.md) / [disorder](../renderers/disorder.md) /
 [dsurface](../renderers/dsurface.md)
 
+## 結合と残基の種類
+
+結合と残基の種類は、残基名をもとに辞書で決まります。扱える修飾残基と、辞書に無い残基の結合の決め方は
+[残基の辞書 (トポロジー)](../topology.md) を参照してください。
+
 ## 書き出せる形式
 
 PDB / MOL・SDF / PQR / XYZR 形式で書き出せます
@@ -42,4 +47,4 @@ PDB / MOL・SDF / PQR / XYZR 形式で書き出せます
 
 ---
 
-*確認対象: CueMol3 2.3.15.530*
+*確認対象: CueMol3 3.0.11.592*

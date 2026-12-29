@@ -1,4 +1,4 @@
-<!-- source: ja/reference/plugins/console/chx_console.md @ 976a0af -->
+<!-- source: ja/reference/plugins/console/chx_console.md @ d8bd85c -->
 
 # ChX console
 
@@ -53,7 +53,7 @@ The arguments of each command can be checked with `usage <command>` or `help <co
 | Category | Commands |
 |---|---|
 | Open, close, save | `open` / `alphafold fetch` / `close` (`close session`) / `delete` / `save` |
-| Display | `show` / `hide` (`display` / `~show` / `~display`) / `cartoon` (`cartoon hide` / `cartoon style`) / `ribbon` / `~ribbon` / `nucleotides` / `style` / `size` / `surface` (`surface hidePatches` / `surface close` / `surface zone` / `surface unzone` / `surface dust` / `surface undust` / `surface cap` / `~surface`) / `transparency` / `label` (`label delete` / `~label`) / `volume` (`volume zone` / `volume unzone`) / `unitcell` (`unitcell outline` / `unitcell delete`) |
+| Display | `show` / `hide` (`display` / `~show` / `~display`) / `cartoon` (`cartoon hide` / `cartoon style`) / `ribbon` / `~ribbon` / `nucleotides` / `style` / `size` / `surface` (`surface hidePatches` / `surface close` / `surface zone` / `surface unzone` / `surface dust` / `surface undust` / `surface cap` / `~surface`) / `transparency` / `label` (`label delete` / `~label`) / `volume` (`volume zone` / `volume unzone` / `volume gaussian` / `volume sharpen`) / `unitcell` (`unitcell outline` / `unitcell delete`) |
 | Color | `color` (`colour`) / `color byattribute` / `color bfactor` / `color modify` / `color list` / `rainbow` |
 | View | `view` (`view name` / `view list` / `view delete` / `view matrix` / `view initial`) / `turn` / `move` / `zoom` / `cofr` / `camera` / `lighting` / `graphics` (`graphics silhouettes`) / `set` / `preset` / `wait` |
 | Motion (animation) | `turn` (with `frames`) / `roll` / `rock` / `wobble` / `stop` |
@@ -90,6 +90,11 @@ The arguments of each command can be checked with `usage <command>` or `help <co
 - `surface cap true` / `surface cap false` toggles the caps on slab cross-sections (**Slab caps** in the View panel)
   (→ [Slab caps](../../renderers/common.md#slab-caps)). How the caps are colored stays
   as set for each Renderer. `offset` / `subdivision` and `mesh true` are ignored with a warning.
+- `volume gaussian` / `volume sharpen` (e.g. `volume sharpen #1 bfactor 100`) blurs a map or sharpens its details.
+  Unlike ChimeraX, it does not create a new map but applies a filter to the original map. Running it again replaces the filter
+  instead of applying another on top (→ [Blurring and sharpening](../../objects/densitymap.md#blurring-and-sharpening-filter)).
+- `encloseVolume` / `fastEncloseVolume` of `volume` sets the level that encloses the specified volume (Å³).
+  Both obtain the volume from the number of grid points (`encloseVolume` gives a warning).
 - `turn` with `frames` appends that rotation as an animation element at the end of the timeline and
   plays it once. `roll` / `rock` / `wobble` (and `turn ... rock N` / `turn ... wobble N`) add an element for
   one cycle when `frames` is not specified, and play it in a loop until `stop` (`stop` restores the
@@ -142,7 +147,7 @@ ChimeraX atom specifications are **translated** into CueMol [selection expressio
 - `frames` of `move` / `zoom` and similar commands does not animate; they move in one step (`turn` animates as described above).
 - Model numbers are reassigned when the scene is saved and reopened.
 - Coloring with `bypolymer` / `byidentity`, `color random`, `color zone`, `lighting model`, map arithmetic with `volume`
-  (`volume gaussian`, etc.), `name frozen`, saving to `.cxs` and the like are not supported.
+  (`volume add`, etc.), `name frozen`, saving to `.cxs` and the like are not supported.
 
 ## See also
 
@@ -152,4 +157,4 @@ ChimeraX atom specifications are **translated** into CueMol [selection expressio
 
 ---
 
-*Verified against: CueMol3 3.0.9.585*
+*Verified against: CueMol3 3.0.11.592*

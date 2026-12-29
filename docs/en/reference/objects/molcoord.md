@@ -1,4 +1,4 @@
-<!-- source: ja/reference/objects/molcoord.md @ 570ee02 -->
+<!-- source: ja/reference/objects/molcoord.md @ d8bd85c -->
 
 # MolCoord (molecule)
 
@@ -30,6 +30,11 @@ For the readable formats, see
 [atomintr](../renderers/atomintr.md) / [disorder](../renderers/disorder.md) /
 [dsurface](../renderers/dsurface.md)
 
+## Bonds and residue types
+
+Bonds and residue types are decided by a dictionary, based on the residue name. For the modified residues it covers and how the bonds of
+residues not in the dictionary are decided, see [Residue dictionary (topology)](../topology.md).
+
 ## Export formats
 
 Export is available in PDB, MOL/SDF, PQR and XYZR formats
@@ -42,4 +47,4 @@ Export is available in PDB, MOL/SDF, PQR and XYZR formats
 
 ---
 
-*Verified against: CueMol3 2.3.15.530*
+*Verified against: CueMol3 3.0.11.592*

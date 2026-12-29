@@ -1,4 +1,4 @@
-<!-- source: ja/reference/renderers/common.md @ 8419f7b -->
+<!-- source: ja/reference/renderers/common.md @ d8bd85c -->
 
 # Common Renderer properties
 
@@ -101,6 +101,26 @@ Clip cap grid
 
     For large molecules, adding caps can make rotation slow.
 
+## Clip plane of a Renderer
+
+One cutting plane can be fixed to each Renderer. The slab cuts the whole scene, but this plane cuts only that Renderer,
+so you can make figures such as a molecular surface cut open to show the cartoon and ligands inside.
+
+![A plane fixed to the molecular surface of hemoglobin (4HHB). From left: before cutting, Solid color, and Same as surface](../../../assets/images/reference/renderers/common/clip-plane.webp){ .on-glb }
+
+Add and remove the plane with **Tools &gt; Cut by slab plane...**
+(→ [Cutting by the slab plane](../tools/surface-cutter.md#cutting-a-renderer-clip-renderer)).
+
+- The cut gets a cap for the same Renderers as [Slab caps](#slab-caps), and how it is filled is set with the same
+  **Clip cap** row. The cap is added even when **Slab caps** in the View panel is OFF.
+- Images in the rendering window (Umbreon) show the cut in the same way as the molecular view. The part cut away casts no shadow.
+- The plane is saved in the scene.
+
+!!! note "Limitations"
+    - Only one plane can be fixed to one Renderer. A fixed plane cannot be moved in the GUI.
+    - It is not reflected in images exported with POV-Ray.
+    - The ring plates of ballstick get no cap.
+
 ## Link mode
 
 The Renderers that draw the main chain ([ribbon](ribbon.md) / [cartoon](cartoon.md) / [tube](tube.md) /
@@ -155,4 +175,4 @@ unit cell, [namelabel](namelabel.md)) do not show the edge line settings.
 
 ---
 
-*Verified against: CueMol3 3.0.10.586*
+*Verified against: CueMol3 3.0.11.592*

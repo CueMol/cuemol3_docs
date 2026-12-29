@@ -1,4 +1,4 @@
-<!-- source: ja/reference/plugins/ai-agent.md @ 976a0af -->
+<!-- source: ja/reference/plugins/ai-agent.md @ d8bd85c -->
 
 # AI Agent
 
@@ -74,7 +74,7 @@ The other operations are divided into groups by area (toolsets). The model choos
 | Style sets | Creating, deleting, and locking style sets; loading and saving style files; named colors |
 | Selection | Defining and deleting named selections |
 | Scene | Listing, creating, switching, and closing scene tabs; renaming, moving, copying, and pasting in the scene tree; Renderer groups; resetting properties to their defaults |
-| Tools | Electrostatic potential (APBS) from the Tools menu and coloring by it, cutting and recalculating molecular surfaces, morphing |
+| Tools | Electrostatic potential (APBS) from the Tools menu and coloring by it, clip planes of Renderers, cutting and recalculating molecular surfaces, morphing |
 | Rendering | Saving ray-traced (GI) and hatching images as PNG, render settings |
 | Animation | Playing and listing animations; adding, deleting, and reordering elements; changing their time and properties |
 | MD trajectory | Loading topologies and trajectories, adding trajectory files, deleting and reordering blocks |
@@ -91,7 +91,7 @@ Files such as images and scenes are saved to **the path written in the instructi
 
 ## Limitations
 
-- Changes you make by hand while a task is running are included in the Undo of that instruction.
+- While an instruction is running (including while waiting for the response of the model), the target scene cannot be edited in the GUI. Trying to edit it shows the notification **The scene was not changed.** Changing the view and editing other scenes are possible.
 - While a [Console](console/index.md) command or an [MCP Server](mcp-server.md) call is running, instructions you send are not executed (conversely, while an instruction is running, Console and MCP Server operations are rejected).
 - The conversation is lost when the application is quit.
 - The behavior when the provider is switched in the middle of a conversation has not been verified.
@@ -104,4 +104,4 @@ Files such as images and scenes are saved to **the path written in the instructi
 
 ---
 
-*Verified against: CueMol3 3.0.8.583*
+*Verified against: CueMol3 3.0.11.592*

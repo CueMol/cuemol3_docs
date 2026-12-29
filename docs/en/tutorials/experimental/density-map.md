@@ -1,4 +1,4 @@
-<!-- source: ja/tutorials/experimental/density-map.md @ 53a8286 -->
+<!-- source: ja/tutorials/experimental/density-map.md @ d8bd85c -->
 
 # Displaying an electron density map
 
@@ -63,8 +63,7 @@ The map display is adjusted in the **Crystal &gt; Density map** panel in the lef
 
 By default, the level of a crystallographic map is in σ units (the standard deviation of the map taken as 1).
 As a guide, view the 2Fo-Fc map at 1 to 1.5σ and the Fo-Fc map at around ±3σ.
-The ▼ menu item **Use absolute contour level** switches to specifying an absolute value
-(the value in the other unit is shown below Level). For a cryo-EM map, the unit is the top percentage of grid point values instead of σ, and the level is specified as an absolute value when the map is loaded.
+Selecting **abs** in the unit menu to the right of the input field switches to specifying an absolute value. For a cryo-EM map, the unit is the top percentage of grid point values instead of σ, and the level is specified as an absolute value when the map is loaded.
 Note that the upper limit of **Extent** is determined by the **Buffer size** property of the contour; to extend it further, increase it in the inspector.
 
 ![Density map panel. The Level of 2Fo-Fc set to 1.5σ](../../../assets/images/tutorials/experimental/density-map/3-density-pane.webp){ width="304" .on-glb }
@@ -126,4 +125,4 @@ hide 1qio_2fofc
 
 ---
 
-*Verified against: CueMol3 3.0.7.578*
+*Verified against: CueMol3 3.0.11.592*

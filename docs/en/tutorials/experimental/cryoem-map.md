@@ -1,4 +1,4 @@
-<!-- source: ja/tutorials/experimental/cryoem-map.md @ 1002eeb -->
+<!-- source: ja/tutorials/experimental/cryoem-map.md @ d8bd85c -->
 
 # Displaying a cryo-EM map and model
 
@@ -42,13 +42,13 @@ The map is displayed as an isosurface ([isosurf](../../reference/renderers/isosu
 Open the **Crystal &gt; Density map** panel in the left side panel and select `emd_8118/isosurf` at the top.
 
 When loaded, a cryo-EM map holds its level as an absolute value (a density value of the map).
-The **Level** input field shows a value around 4, and the value in the other unit (about the top 0.9 %) is shown below it.
+The **Level** input field shows a value around 4, and the unit menu to its right is set to **abs**.
 
-1. Press ▼ to the right of the Renderer selection and select **Use top-percent contour level**.
+1. Select **%** in the unit menu of **Level**.
 
-    ![The ▼ menu of the Density map panel](../../../assets/images/tutorials/experimental/cryoem-map/2-level-mode.webp){ width="304" .on-glb }
+    ![The Density map panel with the unit of Level set to %](../../../assets/images/tutorials/experimental/cryoem-map/2-level-unit.webp){ width="304" .on-glb }
 
-The input field changes to a top-percentage value. The unit means "what top percentage of grid point values to enclose", and the **smaller the value,
+The input field changes to a top-percentage value (around 0.9). The unit means "what top percentage of grid point values to enclose", and the **smaller the value,
 the narrower the enclosed range** (the higher the level). Even when the magnitude of density values differs between maps, they can be compared on the same scale
 (→ [DensityMap](../../reference/objects/densitymap.md#map-type)).
 
@@ -145,4 +145,4 @@ set_map_contour emd_8118/isosurf, level=0.3
 
 ---
 
-*Verified against: CueMol3 3.0.6.577*
+*Verified against: CueMol3 3.0.11.592*

@@ -1,4 +1,4 @@
-<!-- source: ja/reference/rendering.md @ 7804f30 -->
+<!-- source: ja/reference/rendering.md @ d8bd85c -->
 
 # Rendering
 
@@ -192,7 +192,6 @@ Shown only when Lighting is Ambient Occlusion.
 | AO intensity | 1.0 | 0-1 | Strength of the shading |
 | AO on direct light | 1.0 | 0-1 | Fraction by which shading is also applied to direct light. At 0, the shading becomes almost invisible. |
 | Multi-scale AO | ON | | Combines large and small radii to emphasize both fine bumps and the overall shape. |
-| Bent normal | ON | | Applies ambient light taking the direction of occlusion into account. |
 | Low-discrepancy sampling | ON | | Spreads samples evenly to reduce noise. |
 | AO gather | Per output pixel | | Unit of the shading computation. **Per output pixel** is per output pixel (fast); **Per shading hit** is per shading point (exact, slow) |
 
@@ -321,4 +320,4 @@ is opened.
 
 ---
 
-*Verified against: CueMol3 3.0.6.577*
+*Verified against: CueMol3 3.0.11.592*

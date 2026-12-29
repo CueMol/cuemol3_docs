@@ -193,10 +193,11 @@ plugins:
                     - Assigning secondary structure: reference/tools/secondary-structure.md
                     - Morphing structural changes: reference/tools/morphing.md
                     - Generating molecular surfaces: reference/tools/mol-surface.md
-                    - Cutting molecular surfaces: reference/tools/surface-cutter.md
+                    - Cutting by the slab plane: reference/tools/surface-cutter.md
                     - Calculating electrostatic potential: reference/tools/apbs.md
                 - Fetching from the PDB (Get PDB): reference/get-pdb.md
                 - Recording and replaying operations (Actions): reference/actions.md
+                - Residue dictionary (topology): reference/topology.md
                 - User directory (~/.cuemol): reference/dotfiles.md
                 - Keyboard shortcuts: reference/shortcuts.md
                 - Saving the scene (Save Scene): reference/save-scene.md
@@ -374,10 +375,11 @@ nav:
           - 二次構造の割り当て: reference/tools/secondary-structure.md
           - 構造変化のモーフィング: reference/tools/morphing.md
           - 分子表面の生成: reference/tools/mol-surface.md
-          - 分子表面の切断: reference/tools/surface-cutter.md
+          - スラブ面での切断: reference/tools/surface-cutter.md
           - 静電ポテンシャルの計算: reference/tools/apbs.md
       - PDB からの取得 (Get PDB): reference/get-pdb.md
       - 操作の記録と再生 (Actions): reference/actions.md
+      - 残基の辞書 (トポロジー): reference/topology.md
       - ~/.cuemol ディレクトリ: reference/dotfiles.md
       - キーボードショートカット: reference/shortcuts.md
       - シーンの保存 (Save Scene): reference/save-scene.md

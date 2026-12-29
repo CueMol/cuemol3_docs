@@ -1,4 +1,4 @@
-<!-- source: ja/reference/tools/mol-surface.md @ dcf70c1 -->
+<!-- source: ja/reference/tools/mol-surface.md @ d8bd85c -->
 
 # Generating a molecular surface (Mol surface generation)
 
@@ -72,9 +72,9 @@ and regenerated with `recalc_surface` (→ [Console command list](../plugins/con
 
 - [Tools menu](../../menu/tools.md)
 - [MolSurfObj (molecular surface)](../objects/molsurf.md) / [molsurf](../renderers/molsurf.md)
-- [Cutting a molecular surface](surface-cutter.md) / [Calculating the electrostatic potential](apbs.md)
+- [Cutting by the slab plane](surface-cutter.md) / [Calculating the electrostatic potential](apbs.md)
 - [Coloring a molecular surface by electrostatic potential](../../tutorials/structure/surface-elepot.md)
 
 ---
 
-*Verified against: CueMol3 3.0.2.560*
+*Verified against: CueMol3 3.0.11.592*
