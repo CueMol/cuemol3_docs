@@ -25,7 +25,7 @@
 
 | 項目 | 既定値 | 説明 |
 |---|---|---|
-| **Target renderer** | — | 切る Renderer か Renderer グループ。シーンツリーで選んでからダイアログを開くと、それが選ばれています。 |
+| **Target renderer** | — | 切る Renderer か Renderer グループ。 |
 | **Cross section** | Renderer setting | 断面のふたの塗り方。*Renderer setting* は、その Renderer の **Clip cap** の設定のままにします。ほかの選択肢は Renderer の種類によって異なり、*No section* を選ぶとふたを付けません。ふたの付かない種類の Renderer とグループでは表示されません。 |
 
 **OK** を押したあとでスラブを広げると、対象の Renderer だけが切れたまま残ります。面は Renderer に
