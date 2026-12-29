@@ -717,6 +717,9 @@ Version 表示と同じ値なので、ユーザーは手元のビルドと直接
   `reference/objects/densitymap.md`、修飾残基の一覧は、ユーザー指示により
   新設した `reference/topology.md` (残基の辞書 (トポロジー)。ja の nav の `~/.cuemol` の前。英訳は未着手) に置いた。
   `dotfiles.md` にあった toppar の結合の距離の説明もここへ移し、`dotfiles.md` と `molcoord.md` からはリンクだけを置く。
+  ユーザー指示により、辞書で決まること・辞書にある残基・結合の決まり方も `topology.md` に書いた (根拠は
+  `TopoBuilder.cpp`、`data/{prot,nucl,sugar,mono}_*.xml`、PDB / mmCIF / MOL2 / SDF の reader)。`<resid>` での残基の追加は
+  正式な機能ではないので書いていない。
   6400 万格子点以下のマップを埋め込んだシーンは、Compatibility の設定によらず古い版で開けない
   (`QdfDenMapWriter` が float のマップを常に `MAP3` で書く) ので、`save-scene.md` に warning を足した。
   更新履歴は 5 節 + warning。MOL2 は全ファイルが読めなかったので、重大な不具合の修正として 1 行だけ載せた。
