@@ -30,17 +30,10 @@ File メニューの **Open File...** で分子座標ファイルを読み込む
 [atomintr](../renderers/atomintr.md) / [disorder](../renderers/disorder.md) /
 [dsurface](../renderers/dsurface.md)
 
-## 修飾残基
+## 結合と残基の種類
 
-次の修飾残基は、タンパク質・核酸の残基として扱われます。主鎖がつながって描かれ、Sequence パネルにも
-元の残基の 1 文字表記で表示されます。
-
-| 種類 | 残基名 |
-|---|---|
-| アミノ酸 | SEP / TPO / PTR (リン酸化) / CSO / CSD / OCS / CSS / CME / PCA / KCX / LLP / ALY / MLZ / MLY / M3L / 2MR / HYP / TYS / HIC / FME |
-| ヌクレオチド | 6MZ / MA6 / MIA / A2M / 1MG / 8OG / 4OC / 5CM / OMU / UR3 / 4SU |
-
-Cα 原子や P 原子だけのモデルは対象外です。
+結合と残基の種類は、残基名をもとに辞書で決まります。扱える修飾残基と、辞書に無い残基の結合の決め方は
+[残基の辞書 (トポロジー)](../topology.md) を参照してください。
 
 ## 書き出せる形式
 

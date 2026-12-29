@@ -378,6 +378,7 @@ nav:
           - 静電ポテンシャルの計算: reference/tools/apbs.md
       - PDB からの取得 (Get PDB): reference/get-pdb.md
       - 操作の記録と再生 (Actions): reference/actions.md
+      - 残基の辞書 (トポロジー): reference/topology.md
       - ~/.cuemol ディレクトリ: reference/dotfiles.md
       - キーボードショートカット: reference/shortcuts.md
       - シーンの保存 (Save Scene): reference/save-scene.md
