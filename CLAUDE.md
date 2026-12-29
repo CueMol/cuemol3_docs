@@ -138,6 +138,11 @@ Version 表示と同じ値なので、ユーザーは手元のビルドと直接
   `## 主鎖のつながりの判定 (Link mode)` (`renderers/common.md`) は en では `## Link mode` (`#link-mode`)、
   `## 視点の移動のアニメーション` (`ui/mouse-input.md`) は `## Animated view changes`、`## 辞書に無い残基の結合の距離`
   (`dotfiles.md`) は `## Bond distances for residues not in the dictionary` にした。
+- 2026-12-30 に、3.0.11.592 の同期 (日本語版 `d8bd85c`) の 19 ページに追随させ、`reference/topology.md` を訳した
+  (en の nav は `~/.cuemol` の前、`Residue dictionary (topology)`)。stale 0 件。ユーザー指示により、同期と同じ PR に入れた。
+  日本語版の `## Renderer を切る面 (Clip plane)` (`renderers/common.md`) は en では `## Clip plane of a Renderer`、
+  `### ぼかしとシャープ化 (Filter)` (`objects/densitymap.md`) は `### Blurring and sharpening (Filter)` にした。
+  参照が無くなった `cryoem-map/2-level-mode.webp` は削除した (manifest からも外した)。
 - 新しい日本語ページを足したら、英語版も同じ PR か次の追随 PR で訳し、en の nav に載せる
   (`task i18n:status -- -v` の untranslated に出る)。
 
@@ -715,7 +720,7 @@ Version 表示と同じ値なので、ユーザーは手元のビルドと直接
   操作は `reference/tools/surface-cutter.md` (題名を「スラブ面での切断」に変えた。ファイル名と URL は据え置き)、
   性質と制限は `reference/renderers/common.md` の `## Renderer を切る面 (Clip plane)` に書いた。フィルタと単位は
   `reference/objects/densitymap.md`、修飾残基の一覧は、ユーザー指示により
-  新設した `reference/topology.md` (残基の辞書 (トポロジー)。ja の nav の `~/.cuemol` の前。英訳は未着手) に置いた。
+  新設した `reference/topology.md` (残基の辞書 (トポロジー)。ja の nav の `~/.cuemol` の前) に置いた。
   `dotfiles.md` にあった toppar の結合の距離の説明もここへ移し、`dotfiles.md` と `molcoord.md` からはリンクだけを置く。
   ユーザー指示により、辞書で決まること・辞書にある残基・結合の決まり方も `topology.md` に書いた (根拠は
   `TopoBuilder.cpp`、`data/{prot,nucl,sugar,mono}_*.xml`、PDB / mmCIF / MOL2 / SDF の reader)。`<resid>` での残基の追加は
@@ -733,10 +738,9 @@ Version 表示と同じ値なので、ユーザーは手元のビルドと直接
   `ui/side-panels/density-map-panel.webp`) は**手作りの図**で、リリースの dmg から取り出した `.app` を使い捨ての spec で
   動かして撮った。題材は 4HHB (dsurface を `add_paint` で chain A,C / B,D に塗り分け、`set_view slab=1` →
   `clip_renderer` → `set_view slab=200`) と EMD-8118。cryoem-map と density-map の図は docShot で撮り直した。
-  `cryoem-map/2-level-mode.webp` は en が参照しているので残した (en の追随時に削除する)。
   docs-verify は、無くなったボタン名 `Level mode` を使っていた `helpers/densityPane.ts` と cryoem-map の spec を直した
   (cryoem-map / density-map の 8 件が通る。ほかの spec は実行していない)。
-  **未着手の残件**: 英語版の追随、スクリーンショット (Link mode の比較図)。
+  **未着手の残件**: スクリーンショット (Link mode の比較図)。
 
 ## E2E 検証と画像生成 (docs-verify/)
 

@@ -1,4 +1,4 @@
-<!-- source: ja/reference/save-scene.md @ f8502b6 -->
+<!-- source: ja/reference/save-scene.md @ d8bd85c -->
 
 # Saving the scene (Save Scene)
 
@@ -75,6 +75,12 @@ QDF0
 A scene file saved with **Ver 3.0 or later** cannot be opened by CueMol2 versions earlier than 3.0.3.565.
 To open it in an old CueMol2, save it with **Ver 2.3 or later** or an earlier setting.
 
+!!! warning "Scenes with embedded density maps"
+    A scene file with an embedded density map of 64 million grid points or fewer cannot be opened by CueMol3 versions earlier than
+    3.0.11.592 or by CueMol2, regardless of the **Compatibility** setting.
+    The map data is saved at high precision for the [filter](objects/densitymap.md#blurring-and-sharpening-filter),
+    so an embedded map is also about four times as large as before.
+
 !!! tip "Compression method and save time"
     xz produces the smallest files, but compression takes time. Embedding a large molecular surface, for example,
     can make saving take more than ten seconds. When time matters more, choose gzip or none.
@@ -87,4 +93,4 @@ To open it in an old CueMol2, save it with **Ver 2.3 or later** or an earlier se
 
 ---
 
-*Verified against: CueMol3 3.0.3.565*
+*Verified against: CueMol3 3.0.11.592*

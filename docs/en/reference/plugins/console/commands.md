@@ -1,4 +1,4 @@
-<!-- source: ja/reference/plugins/console/commands.md @ 53a8286 -->
+<!-- source: ja/reference/plugins/console/commands.md @ d8bd85c -->
 
 # Console command list
 
@@ -16,7 +16,7 @@ Prefix abbreviations (such as `open` for `open_log`) are not run (++tab++ comple
 | Scenes and tabs (`tabs`) | `list_scenes` (`scenes`) / `create_scene` / `switch_scene` / `close_scene` |
 | Objects and the scene tree (`nodes`) | `get_scene_state` (`scene`) / `set_visible` (`show` / `hide`) / `delete_node` (`delete`) / `rename_node` (`rename`) / `focus_node` / `focus_nodes` (`focus`) / `move_node` / `copy_node` / `paste_node` |
 | Undo and actions (`edit`) | `undo` / `redo` / `clear_undo` / `list_actions` / `export_actions` |
-| Renderers (`renderers`) | `list_renderer_types` / `create_renderer` / `create_preset_renderer` / `set_renderer_selection` / `set_renderer_type` (`retype`) / `list_renderer_styles` / `apply_renderer_style` (`style`) / `set_renderer_styles` / `create_group` |
+| Renderers (`renderers`) | `list_renderer_types` / `create_renderer` / `create_preset_renderer` / `set_renderer_selection` / `set_renderer_type` (`retype`) / `list_renderer_styles` / `apply_renderer_style` (`style`) / `set_renderer_styles` / `create_group` / `clip_renderer` / `remove_clip_plane` |
 | Colouring (`coloring`) | `list_coloring_styles` / `set_renderer_coloring` / `set_coloring_prop` / `add_paint` / `add_paint_at` / `list_paint` / `set_paint` / `remove_paint` / `move_paint` / `clear_paint` / `set_default_color` / `set_elepot_coloring` / `set_multigrad_nodes` |
 | Style sets (`styles`) | `create_style_set` / `delete_style_set` / `set_style_readonly` / `load_style_file` / `save_style_file` / `define_color` / `remove_color` / `remove_selection` / `remove_style` |
 | Selections (`selections`) | `list_chains` / `list_residues` / `count_selection` (`count`) / `set_mol_selection` (`select`) / `define_selection` (`define`) |
@@ -25,7 +25,7 @@ Prefix abbreviations (such as `open` for `open_log`) are not run (++tab++ comple
 | Molecule editing (`molecule`) | `superpose` / `delete_atoms` / `rename_chain` / `renumber_residues` / `merge_molecules` / `set_secondary_structure` / `add_bond` / `remove_bond` / `set_symmetry` / `show_symmetry` / `create_symmetry_copy` / `show_unit_cell` / `set_atom_label` / `set_atom_labels` |
 | Surfaces (`surfaces`) | `create_surface` / `recalc_surface` / `calc_elepot` / `cut_surface` |
 | Measurement and analysis (`analysis`) | `measure_geometry` / `measure_selections` / `analyze_interactions` / `list_interactions` / `remove_interaction` |
-| Density maps (`maps`) | `fetch_map` / `fetch_emdb` / `fetch_map_url` / `list_map_contours` / `set_map_contour` (`contour`) / `create_surface_from_map` / `recenter_map` / `load_mtz` / `load_ccp4` |
+| Density maps (`maps`) | `fetch_map` / `fetch_emdb` / `fetch_map_url` / `list_map_contours` / `set_map_contour` (`contour`) / `set_map_filter` / `create_surface_from_map` / `recenter_map` / `load_mtz` / `load_ccp4` |
 | Animation (`animation`) | `animate` / `list_anims` / `add_anim` / `remove_anim` / `move_anim` / `set_anim_time` / `set_anim_prop` / `list_anim_props` (`anim_props`) / `set_anim_options` / `reset_anim_prop` / `set_anim_generic_prop` / `list_morph_frames` / `add_morph_frame` / `remove_morph_frame` / `convert_to_morph` / `set_frame` / `list_traj_blocks` / `remove_traj_block` / `move_traj_block` |
 | Files and images (`files`) | `fetch_pdb` (`fetch`) / `fetch_entry` / `fetch_url` / `load_file` (`load`) / `load_pdb` / `load_mmcif` / `load_msms` / `load_psf` / `load_amber` / `load_trajectory` / `add_traj_block` / `save_scene` (`save`) / `save_object` (`write`) / `export_scene` / `export_image` / `render_image` (`render`) / `set_render_settings` |
 | Console (`console`) | `cd` / `pwd` / `ls` / `run` / `open_log` / `close_log` / `log` / `help` / `quit` / `exit` |
@@ -67,9 +67,14 @@ The MD trajectory commands (`load_trajectory` and so on) are available only when
   compound ID (CID), and for `ccd` the CCD code of a ligand (such as `ATP`) (→ [Fetching from the PDB](../../get-pdb.md)).
 - `fetch_map_url` fetches a CCP4 / MRC map at a URL (`.map` / `.mrc` / `.ccp4`, also compressed with
   `.gz`). Cryo-EM maps are shown as isosurfaces, and crystallographic maps as contours.
+- `set_map_filter` blurs a map or sharpens its details. Specify `bfactor` (positive to blur, negative to sharpen, 0 to remove the filter) or
+  the blur width `sdev` (Å). `dmin` is the resolution limit when sharpening
+  (→ [Blurring and sharpening](../../objects/densitymap.md#blurring-and-sharpening-filter)).
 - `render` runs [rendering](../../rendering.md) (GI or NPR). It can be stopped with **Stop** while running.
 - `calc_elepot` performs the same processing as the electrostatic potential calculation in the **Tools** menu and uses
-  the APBS path set in Settings. `cut_surface` cuts a molecular surface, and `add_morph_frame` and the like perform the same
+  the APBS path set in Settings. `cut_surface` cuts a molecular surface, `clip_renderer` /
+  `remove_clip_plane` add and remove the clip plane of a Renderer
+  (→ [Cutting by the slab plane](../../tools/surface-cutter.md)), and `add_morph_frame` and the like perform the same
   processing as the tool for creating morphing animations.
 - `superpose` superposes with US-align by default (`algo` can also select `SSM` / `LSQ`).
   With `recenter=true`, after superposing, the view is fitted to the superposed atoms of the moved molecule.
@@ -115,4 +120,4 @@ are added. **File &gt; Open MD Trajectory...**, dropping files, and editing bloc
 
 ---
 
-*Verified against: CueMol3 3.0.7.578*
+*Verified against: CueMol3 3.0.11.592*

@@ -1,4 +1,4 @@
-<!-- source: ja/ui/side-panels.md @ 8419f7b -->
+<!-- source: ja/ui/side-panels.md @ d8bd85c -->
 
 # Side panels
 
@@ -271,21 +271,28 @@ Adjusts the display of density map Renderers (contour / isosurface, etc.).
     - Drag the marker or click the histogram to set the level. While dragging,
       ++shift++ moves it finely and ++esc++ cancels. Each operation becomes a single Undo step.
     - Dragging, pinching or scrolling on the histogram moves and zooms the displayed value range.
-      The **-** / **+** / **Fit** buttons also change the range.
-- The level can be specified either in a unit that depends on the map type (σ for crystallographic maps, the top % of
-  grid point values for cryo-EM maps) or as an absolute value (switch with the ▼ menu).
-  The input field is shown in this unit, and the value in the other unit is shown below it.
-  A cryo-EM map is in absolute values from the moment it is loaded.
+      The zoom in / zoom out / **Fit** buttons on the right also change the range.
+- The unit of the level is selected in the menu to the right of the input field. Changing the unit does not change the level itself.
+  The values at both ends of the histogram are also shown in the selected unit.
+    - For crystallographic maps: **σ** (default) and **abs** (absolute value).
+    - For cryo-EM maps: **%** (top percentage of grid point values), **abs** (default), **σ** (multiple of the standard deviation of the map) and
+      **kDa** (mass of protein corresponding to the volume enclosed by the isosurface)
+      (→ [DensityMap](../reference/objects/densitymap.md#level-units)).
 - When an isosurface or contour Renderer is selected, **Dust** is shown below **Level**.
   Turning the switch ON hides small fragments, and the size to hide can be adjusted by dragging
   (→ [Hide dust in isosurf](../reference/renderers/isosurf.md#isosurf)). The way it is measured (**Dust metric**) is
   switched in the inspector.
+- Turning the **Filter** switch ON lets you blur the map or sharpen its details.
+  A positive **B-factor** blurs the map and a negative one sharpens the details. The display follows while you drag.
+  **Res. limit** is the resolution limit for sharpening, and can be changed only when the B-factor is negative. The filter is applied to the map,
+  so all Renderers of the same map change
+  (→ [Blurring and sharpening](../reference/objects/densitymap.md#blurring-and-sharpening-filter)).
 - **Redraw** updates the center of the display to the current view center. **Cell** displays the unit cell.
 - When the whole map is displayed (the **Region** of the Renderer is *Full map*),
   operating the **Extent** slider and **Redraw** does not change the display
   (→ [contour](../reference/renderers/contour.md#contour)).
 
-<!-- TODO(screenshot): the Density map panel, with the Level input field and the density histogram (marker) -->
+![The Density map panel, with the unit menu of Level, the histogram, and Filter](../../assets/images/ui/side-panels/density-map-panel.webp){ width="260" .on-glb }
 
 ## Actions
 
@@ -307,4 +314,4 @@ to apply it to the Object selected in the scene tree.
 
 ---
 
-*Verified against: CueMol3 3.0.10.586*
+*Verified against: CueMol3 3.0.11.592*

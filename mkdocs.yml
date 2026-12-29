@@ -193,10 +193,11 @@ plugins:
                     - Assigning secondary structure: reference/tools/secondary-structure.md
                     - Morphing structural changes: reference/tools/morphing.md
                     - Generating molecular surfaces: reference/tools/mol-surface.md
-                    - Cutting molecular surfaces: reference/tools/surface-cutter.md
+                    - Cutting by the slab plane: reference/tools/surface-cutter.md
                     - Calculating electrostatic potential: reference/tools/apbs.md
                 - Fetching from the PDB (Get PDB): reference/get-pdb.md
                 - Recording and replaying operations (Actions): reference/actions.md
+                - Residue dictionary (topology): reference/topology.md
                 - User directory (~/.cuemol): reference/dotfiles.md
                 - Keyboard shortcuts: reference/shortcuts.md
                 - Saving the scene (Save Scene): reference/save-scene.md

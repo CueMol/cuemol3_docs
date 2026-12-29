@@ -1,4 +1,4 @@
-<!-- source: ja/reference/objects/molsurf.md @ 570ee02 -->
+<!-- source: ja/reference/objects/molsurf.md @ d8bd85c -->
 
 # MolSurfObj (molecular surface)
 
@@ -13,8 +13,8 @@ Generate it from a molecule with **Mol surface generation...** in the Tools menu
 load an MSMS surface file (`.face` / `.vert`) or a PLY file
 (→ [Generating a molecular surface](../tools/mol-surface.md)).
 
-After generation, the surface can be cut by a plane with Tools &gt; **Mol surface cutter...**
-(→ [Cutting a molecular surface](../tools/surface-cutter.md)),
+After generation, the surface can be cut by a plane with Tools &gt; **Cut by slab plane...**
+(→ [Cutting by the slab plane](../tools/surface-cutter.md)),
 and regenerated from the right-click menu of the scene tree.
 
 ### Generation algorithm (Algorithm)
@@ -65,4 +65,4 @@ showing which algorithm ran, the elapsed time, and the numbers of vertices and f
 
 ---
 
-*Verified against: CueMol3 2.4.0.546*
+*Verified against: CueMol3 3.0.11.592*
