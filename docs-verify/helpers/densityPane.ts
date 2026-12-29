@@ -3,14 +3,14 @@ import { openSidebarView } from './sidebar';
 
 /**
  * Crystal > Density map pane. The renderer is an HTMLSelect at the top; the
- * unit menu opens from the button "Level mode" (a Blueprint popover); Level
- * is a bare number input (`input.h3-form-numeric`); Transp / Extent are
- * drag rows like the View pane's.
+ * pane is found by its "Renderer options" button. Level is a bare number
+ * input (`input.h3-form-sliderfield-number`) with a unit <select> ("Level unit") next
+ * to it; Transp / Extent are drag rows like the View pane's.
  */
 
 export async function densityPane(window: Page): Promise<Locator> {
     await openSidebarView(window, 'crystal');
-    const pane = window.locator('.sp-pane').filter({ has: window.getByRole('button', { name: 'Level mode' }) }).first();
+    const pane = window.locator('.sp-pane').filter({ has: window.getByRole('button', { name: 'Renderer options' }) }).first();
     await expect(pane).toBeVisible();
     return pane;
 }
@@ -23,7 +23,12 @@ export async function selectMapRenderer(pane: Locator, label: string): Promise<v
 }
 
 export function levelInput(pane: Locator): Locator {
-    return pane.locator('input.h3-form-numeric').first();
+    return pane.locator('input.h3-form-sliderfield-number').first();
+}
+
+/** The unit menu next to the level (sigma / abs / percent / mass). */
+export function levelUnitSelect(pane: Locator): Locator {
+    return pane.getByRole('combobox', { name: 'Level unit' });
 }
 
 /** Type a level and commit it (Enter), then wait for the field to show it. */

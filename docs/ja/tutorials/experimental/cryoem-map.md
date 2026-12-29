@@ -40,13 +40,13 @@
 左サイドパネルの **Crystal &gt; Density map** パネルを開き、上部で `emd_8118/isosurf` を選びます。
 
 cryo-EM マップは、読み込んだ時点ではレベルを絶対値 (マップの密度の値) で持っています。
-**Level** の入力欄は 4 前後で、その下にもう一方の単位 (上位約 0.9 %) が表示されています。
+**Level** の入力欄は 4 前後で、その右の単位のメニューは **abs** になっています。
 
-1. Renderer の選択の右の ▼ を押し、**Use top-percent contour level** を選びます。
+1. **Level** の単位のメニューで **%** を選びます。
 
-    ![Density map パネルの ▼ メニュー](../../../assets/images/tutorials/experimental/cryoem-map/2-level-mode.webp){ width="304" .on-glb }
+    ![Density map パネルの Level の単位を % にした](../../../assets/images/tutorials/experimental/cryoem-map/2-level-unit.webp){ width="304" .on-glb }
 
-入力欄が上位 % の値になります。「格子点の値の上位何 % を囲むか」という単位で、値が**小さいほど
+入力欄が上位 % の値 (0.9 前後) になります。「格子点の値の上位何 % を囲むか」という単位で、値が**小さいほど
 囲む範囲が狭く** (レベルが高く) なります。マップごとに密度の値の大きさが違っても、同じ感覚で比べられます
 (→ [DensityMap](../../reference/objects/densitymap.md#マップの種類-map-type))。
 
@@ -146,4 +146,4 @@ set_map_contour emd_8118/isosurf, level=0.3
 
 ---
 
-*確認対象: CueMol3 3.0.6.577*
+*確認対象: CueMol3 3.0.11.592*

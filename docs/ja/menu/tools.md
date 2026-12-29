@@ -18,7 +18,7 @@
 | [Reassign secondary str...](../reference/tools/secondary-structure.md) | タンパク質の二次構造を再計算して割り当て直します。 | |
 | [Mol morphing animation...](../reference/tools/morphing.md) | 2 つの構造間を補間するモーフィングアニメーションを作成します。対象の分子を MorphMol に変換し、フレームとなる構造を追加します。 | |
 | [Mol surface generation...](../reference/tools/mol-surface.md) | 分子表面 (SES) Object を生成します。対象分子・選択範囲・メッシュ密度 (Point density)・プローブ半径・生成アルゴリズム (Algorithm) を指定します。 | |
-| [Mol surface cutter...](../reference/tools/surface-cutter.md) | 分子表面を平面で切断します。断面の扱い (本体のみ / 断面のみ / 2 つの Object に分割) を選べます。 | |
+| [Cut by slab plane...](../reference/tools/surface-cutter.md) | 今のスラブの手前の面で切ります。Renderer に面を固定する方法と、分子表面そのものを切断する方法があります。 | |
 | [APBS elepot calculation...](../reference/tools/apbs.md) | APBS を使って静電ポテンシャルマップを計算します。pdb2pqr で電荷と半径を割り当ててから APBS を実行し、結果を読み込みます。 | |
 
 !!! warning "APBS の利用には設定が必要です"
@@ -37,4 +37,4 @@
 
 ---
 
-*確認対象: CueMol3 2.4.0.546*
+*確認対象: CueMol3 3.0.11.592*

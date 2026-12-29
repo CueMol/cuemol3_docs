@@ -8,6 +8,49 @@
     修正の一件一件や内部の変更まで含む完全な記録は
     [GitHub の Releases](https://github.com/CueMol/cuemol3/releases) にあります。
 
+## 3.0.6.577 (2026-11-25)
+
+### 分子の色を選ぶ
+
+- **Coloring の種類の Paint coloring で、分子の主色をパレットの色から選ぶことができるようになりました。**
+  Okabe-Ito・Paul Tol (Tol bright / vibrant / muted / light)・ColorBrewer (Brewer Set2 / Dark2)・
+  Tableau 10 の各テーマの色が、名前と色見本付きで並びます。選んだ色で helix と sheet を塗り、
+  核酸は色相を少しずらした色、コイルなどは白っぽくした色で塗ります。→ [Coloring](reference/coloring.md#paint)
+- CueMol2 と CueMol1 の既定の配色 (**CueMol2 default** / **CueMol1 (woody)**) も、同じメニューから
+  選ぶことができます。単色の配色 (Red など) は色相の順に並ぶようになりました。
+- 分子の色に従う **Molecule color** は、Coloring の種類の先頭の項目になりました。
+  Renderer の右クリックメニューの **Coloring** にも同じ項目が並びます。
+- Paint の **Default** の項目は無くなりました。読み込んだ分子には、これまでどおり分子ごとの色が
+  自動で付きます。
+- Console の `set_renderer_coloring` で `paintColor` (`okabeito_3` などのテーマの色、または
+  `cuemol2` / `cuemol1`) を指定できるようになりました。テーマとその色の一覧は
+  `list_coloring_styles` で得ることができます。
+
+### 分子ビューと分子表面
+
+- **Fast GI の既定の明るさが上がりました。** GTAO とアンビエントオクルージョンなしの明るさは
+  変わりません。→ [Scene](reference/scene.md#ambient-occlusion)
+- dsurface の **Algorithm** の既定が **MeshMS (analytic SES)** になりました。Surface type が
+  Solvent excluded 以外のときなど MeshMS を使えない場合は、これまでどおり距離場に切り替えて作ります。
+  → [dsurface](reference/renderers/dsurface.md#algorithm)
+
+### cuetty (コマンドラインでのレンダリング)
+
+- **Linux 用のポータブル版 (`cuetty-3.0.6.577-linux-x64.tar.gz`) を配布するようになりました。**
+  展開するだけで、GPU やディスプレイの無いクラスタの計算ノードで使うことができます。
+- **シーンのアニメーションを、動画のフレーム (連番の PNG) として書き出すことができるようになりました**
+  (`--movie`)。フレームを複数のジョブに分けて描くこと (`--frames` / `--shard`) や、中断したジョブの
+  続きから描くこと (`--skip-existing`) もできます。
+- スレッドの数を `--threads` で指定できるようになりました。指定しない場合は、Slurm の割り当て
+  (`SLURM_CPUS_PER_TASK`) か `OMP_NUM_THREADS` に従います。
+  → [コマンドラインでのレンダリング (cuetty)](reference/cuetty.md)
+
+!!! warning "以前のバージョンから変わる点"
+    - **Algorithm を設定せずに保存したシーンの dsurface は、MeshMS (analytic SES) で開きます。**
+      以前と同じ作り方にするには、Algorithm を **Distance field** にしてください。
+    - **cuetty は、データを読み込みきれないシーン (参照先のファイルが無い、埋め込んだデータが
+      読めないなど) をエラーで終了するようになりました。** 以前は欠けたまま描画していました。
+
 ## 3.0.5.576 (2026-11-24)
 
 ### 分子ビューの陰影 (Fast GI)

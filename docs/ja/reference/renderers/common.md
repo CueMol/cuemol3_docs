@@ -99,6 +99,26 @@ Clip cap grid
 
     大きな分子では、ふたを付けると回転が遅くなることがあります。
 
+## Renderer を切る面 (Clip plane)
+
+Renderer ごとに、切る面を 1 枚固定することができます。スラブはシーン全体を切りますが、この面は
+その Renderer だけを切るので、分子表面を切って中の cartoon やリガンドを見せる、といった図を作ることができます。
+
+![ヘモグロビン (4HHB) の分子表面に面を固定した例。左から、切る前、Solid color、Same as surface](../../../assets/images/reference/renderers/common/clip-plane.webp){ .on-glb }
+
+面の付け外しは **Tools &gt; Cut by slab plane...** で行います
+(→ [スラブ面での切断](../tools/surface-cutter.md#renderer-を切る-clip-renderer))。
+
+- 切り口には、[Slab caps](#スラブの断面のふた-slab-caps) と同じ Renderer でふたが付き、塗り方も同じ
+  **Clip cap** の行で設定します。View パネルの **Slab caps** が OFF でも付きます。
+- レンダリングウィンドウ (Umbreon) の画像にも、分子ビューと同じように反映されます。切り取った部分は影を落としません。
+- 面はシーンに保存されます。
+
+!!! note "制限"
+    - 1 つの Renderer に固定できる面は 1 枚です。固定した面を GUI で動かすことはできません。
+    - POV-Ray で書き出した画像には反映されません。
+    - ballstick の環の板にはふたが付きません。
+
 ## 主鎖のつながりの判定 (Link mode)
 
 主鎖を描く Renderer ([ribbon](ribbon.md) / [cartoon](cartoon.md) / [tube](tube.md) /
@@ -154,4 +174,4 @@ Color
 
 ---
 
-*確認対象: CueMol3 3.0.10.586*
+*確認対象: CueMol3 3.0.11.592*

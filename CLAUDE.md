@@ -705,6 +705,34 @@ Version 表示と同じ値なので、ユーザーは手元のビルドと直接
   **未着手の残件**: スクリーンショット (Link mode の比較図)、
   docs-verify の spec 追加と既存 spec の修正 (今回も e2e は実行していない)。
 
+- 前回同期: 2026-12-29 / cuemol2 `5ff32c37` (tag `v3.0.11.592`, branch: develop) / CueMol3 `3.0.11.592`。
+  `2e3fb937..5ff32c37` の差分を確認した (リリースノート `docs/release_notes/v3.0.11.592.md` を含む。大半は
+  リファクタリングとテスト)。次回はこの hash から差分確認を行う。更新履歴は 6 本目になったので、3.0.6.577 を
+  `releases-archive.md` へ移した。
+  今回の主題は **Renderer ごとの clip plane** (Tools の **Mol surface cutter...** が **Cut by slab plane...** になり、
+  Clip renderer / Cut surface / Remove clip の 3 つの Method を持つ)・**密度マップの Filter (B-factor)**・
+  **Level の単位メニュー** (σ / abs / % / kDa)・**修飾残基**・**コマンドや AI Agent の実行中の GUI の編集の拒否**。
+  操作は `reference/tools/surface-cutter.md` (題名を「スラブ面での切断」に変えた。ファイル名と URL は据え置き)、
+  性質と制限は `reference/renderers/common.md` の `## Renderer を切る面 (Clip plane)` に書いた。フィルタと単位は
+  `reference/objects/densitymap.md`、修飾残基の一覧は `reference/objects/molcoord.md` に置いた。
+  6400 万格子点以下のマップを埋め込んだシーンは、Compatibility の設定によらず古い版で開けない
+  (`QdfDenMapWriter` が float のマップを常に `MAP3` で書く) ので、`save-scene.md` に warning を足した。
+  更新履歴は 5 節 + warning。MOL2 は全ファイルが読めなかったので、重大な不具合の修正として 1 行だけ載せた。
+  **書かなかったもの**: SDF / OpenDX / `LINK` / `.cif.gz` / MSMS / STL の修正、contact map、AO を切ったときの再描画、
+  数値欄の操作の統一、PyM / ChX の `save x.qsc` の形式、`clip_planes` の書式 (GUI が無い)、WebGPU の準備。
+  **開発側への指摘**: Cut by slab plane ダイアログは、シーンツリーで選んだ Renderer を Target renderer の初期値に
+  するはずだが、効果が無い (`DialogProvider` が `SceneTreeProvider` の外側にあり (`renderer/index.tsx` /
+  `state/AppStateProviders.tsx`)、`useSceneTreeSelectionIfAny` が常に null を返す。3.0.11.592 の実機で確認)。
+  本文には書いていない。直ったら書くこと。
+  新しい図 5 枚 (`common/clip-plane.webp`、`tools/surface-cutter/{dialog,clip-renderer,cut-surface}.webp`、
+  `ui/side-panels/density-map-panel.webp`) は**手作りの図**で、リリースの dmg から取り出した `.app` を使い捨ての spec で
+  動かして撮った。題材は 4HHB (dsurface を `add_paint` で chain A,C / B,D に塗り分け、`set_view slab=1` →
+  `clip_renderer` → `set_view slab=200`) と EMD-8118。cryoem-map と density-map の図は docShot で撮り直した。
+  `cryoem-map/2-level-mode.webp` は en が参照しているので残した (en の追随時に削除する)。
+  docs-verify は、無くなったボタン名 `Level mode` を使っていた `helpers/densityPane.ts` と cryoem-map の spec を直した
+  (cryoem-map / density-map の 8 件が通る。ほかの spec は実行していない)。
+  **未着手の残件**: 英語版の追随、スクリーンショット (Link mode の比較図)。
+
 ## E2E 検証と画像生成 (docs-verify/)
 
 `docs-verify/` は、クイックツアーなどの手順を実アプリ (tritium) 上で Playwright により

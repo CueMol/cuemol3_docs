@@ -30,6 +30,18 @@ File メニューの **Open File...** で分子座標ファイルを読み込む
 [atomintr](../renderers/atomintr.md) / [disorder](../renderers/disorder.md) /
 [dsurface](../renderers/dsurface.md)
 
+## 修飾残基
+
+次の修飾残基は、タンパク質・核酸の残基として扱われます。主鎖がつながって描かれ、Sequence パネルにも
+元の残基の 1 文字表記で表示されます。
+
+| 種類 | 残基名 |
+|---|---|
+| アミノ酸 | SEP / TPO / PTR (リン酸化) / CSO / CSD / OCS / CSS / CME / PCA / KCX / LLP / ALY / MLZ / MLY / M3L / 2MR / HYP / TYS / HIC / FME |
+| ヌクレオチド | 6MZ / MA6 / MIA / A2M / 1MG / 8OG / 4OC / 5CM / OMU / UR3 / 4SU |
+
+Cα 原子や P 原子だけのモデルは対象外です。
+
 ## 書き出せる形式
 
 PDB / MOL・SDF / PQR / XYZR 形式で書き出せます
@@ -42,4 +54,4 @@ PDB / MOL・SDF / PQR / XYZR 形式で書き出せます
 
 ---
 
-*確認対象: CueMol3 2.3.15.530*
+*確認対象: CueMol3 3.0.11.592*

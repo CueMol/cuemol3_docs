@@ -185,7 +185,6 @@ Lighting が Ambient Occlusion のときだけ表示されます。
 | AO intensity | 1.0 | 0〜1 | 陰影の強さ |
 | AO on direct light | 1.0 | 0〜1 | 直接光にも陰影を掛ける割合。0 にすると陰影がほとんど見えなくなります。 |
 | Multi-scale AO | ON | | 大小の半径を組み合わせ、細かい凹凸と全体の形の両方を強調します。 |
-| Bent normal | ON | | 遮蔽の方向を考慮して環境光を当てます。 |
 | Low-discrepancy sampling | ON | | サンプルを均等に散らしてノイズを減らします。 |
 | AO gather | Per output pixel | | 陰影の計算単位。**Per output pixel** は出力ピクセル単位 (高速)、**Per shading hit** は描画点ごと (厳密・低速) |
 
@@ -307,4 +306,4 @@ GUI を使わずにシーンファイル (`.qsc`) から画像を書き出すこ
 
 ---
 
-*確認対象: CueMol3 3.0.6.577*
+*確認対象: CueMol3 3.0.11.592*
