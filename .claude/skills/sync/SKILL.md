@@ -84,7 +84,7 @@ gh release view <今回の tag> -R CueMol/cuemol3 --json assets --jq '.assets[].
   書いてある。上の 7 つが揃った最初の release の同期で、その branch を今回の branch に取り込み
   (`git merge feat/install-sh-entry`)、`CUEMOL_TAG` と `FIRST_TAG` の**両方**をその release の tag に
   する。揃う release が出るまでは取り込まない (入口が無い間、`https://cuemol.org/install.sh` は 404 で
-  止まるだけ)。
+  止まるだけ)。同じ同期で、下の「初回だけ: 利用者向けの案内」も書く。
 - 書き換えたら、その release の本体が動くことを、作業用ディレクトリに入れて確かめる:
 
   ```bash
@@ -97,6 +97,26 @@ gh release view <今回の tag> -R CueMol/cuemol3 --json assets --jq '.assets[].
   (macOS では約 220 MB の dmg を落とす。CueMol3 が動いていても、置き先が別なので止めなくてよい。)
 - `docs/install.sh` に `CUEMOL_TAG` 以外の変更は入れない。インストール手順のページ
   (`install/*.md`) の記述がインストーラの挙動と食い違ったら、それは 2 のページ修正として扱う。
+
+### 初回だけ: 利用者向けの案内
+
+入口を取り込む同期で、`docs/ja/install/` のページに 1 行でのインストールを載せる (既に載っていれば
+この節は飛ばす)。挙動の正本は cuemol2 の `docs/architecture/install-sh.md`。書くこと:
+
+- 1 行のコマンド:
+  `curl --proto '=https' --tlsv1.2 -fsSL https://cuemol.org/install.sh | bash`
+- 何が入るか。macOS (Apple Silicon) はアプリと `tritium_cli`、Linux (x86_64) は `cuetty` と headless の
+  `tritium_cli` の両方で、`CUEMOL_COMPONENTS` で絞れる。
+- 環境変数 (`CUEMOL_VERSION`、`CUEMOL_COMPONENTS`、置き先の変数。install-sh.md §2)。
+- 更新は、macOS はアプリの自動アップデート、Linux は同じコマンドの再実行。
+- uninstall の仕方 (macOS はアプリとリンク、Linux は入れたディレクトリとリンクを消す)。
+- macOS では Gatekeeper の確認が入らないこと (ブラウザで dmg を落とした場合と違う)。
+- `curl | bash` の前提をそのまま書く: 配布元を書き換えられる人は利用者の機械でコードを動かせる。
+  チェックサムは破損しか検出しない (install-sh.md §4)。
+- 中を見てから入れたい人向けに、`cuemol.org` を通らない入り方: release の `install.sh` を直接落として
+  読み、`CUEMOL_VERSION=<tag> bash install.sh` を実行する。
+
+デプロイの後に、手順 10 の 1 行のコマンドを必ず 1 回流す (初回は、頼まれるのを待たずにユーザーに提案する)。
 
 ## 6. 英語版
 
