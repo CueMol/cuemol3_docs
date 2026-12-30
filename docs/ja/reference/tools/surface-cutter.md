@@ -9,7 +9,7 @@
 
 | Method | 内容 |
 |---|---|
-| **Clip renderer** (既定) | 切る面を Renderer に固定します。Object は書き換えないので、あとから外すことができます。どの種類の Renderer にも使えます。 |
+| **Clip renderer** (既定) | 切る面を Renderer に固定します。Object は書き換えないので、あとから外すことができます。どの種類の Renderer にも使用できます。 |
 | **Cut surface** | 分子表面 (MolSurfObj) そのものを切断し、断面のメッシュを作ります。 |
 | **Remove clip** | **Clip renderer** で固定した面を外します。 |
 
@@ -25,7 +25,7 @@
 
 | 項目 | 既定値 | 説明 |
 |---|---|---|
-| **Target renderer** | — | 切る Renderer か Renderer グループ。 |
+| **Target renderer** | — | 切る Renderer か Renderer グループ |
 | **Cross section** | Renderer setting | 断面のふたの塗り方。*Renderer setting* は、その Renderer の **Clip cap** の設定のままにします。ほかの選択肢は Renderer の種類によって異なり、*No section* を選ぶとふたを付けません。ふたの付かない種類の Renderer とグループでは表示されません。 |
 
 **OK** を押したあとでスラブを広げると、対象の Renderer だけが切れたまま残ります。面は Renderer に
@@ -34,7 +34,7 @@
 
 切る位置を変えるには、スラブを合わせ直してもう一度実行します (前の面と置き換わります)。
 元に戻すには **Remove clip** を選び、**Target renderer** で Renderer を指定します。切る操作も
-外す操作も、1 回の Undo で元に戻せます。
+外す操作も、1 回の Undo で元に戻すことができます。
 
 切った Renderer の性質と制限は
 [Renderer を切る面 (Clip plane)](../renderers/common.md#renderer-を切る面-clip-plane) を参照してください。
@@ -56,7 +56,7 @@
 | **Section only** | 断面だけを残します。 |
 | **No section** | 切断した表面だけを残します (断面の無い、穴の開いた表面になります)。 |
 
-**OK** を押すと、今のスラブの面で表面が切断されます。切断は 1 回の Undo で元に戻せます。
+**OK** を押すと、今のスラブの面で表面が切断されます。切断は 1 回の Undo で元に戻すことができます。
 
 OK を押した直後は、スラブによる切り取りと重なって、何も起きていないように見えることがあります。
 分子を回転させるか、スラブを広げると、切断されているのを確認できます。
@@ -70,7 +70,7 @@ OK を押した直後は、スラブによる切り取りと重なって、何�
 
 ## Console から使う
 
-[Console](../plugins/console/index.md) の native モードでは、次のコマンドで同じ処理を行えます。
+[Console](../plugins/console/index.md) の native モードでは、次のコマンドで同じ処理を行うことができます。
 
 - `clip_renderer` は Renderer に面を固定します。`cap` (`solid` / `surface` / `off`) でふたの塗り方を、
   `normal` と `point` でスラブ以外の面を指定できます。`remove_clip_plane` で外します。

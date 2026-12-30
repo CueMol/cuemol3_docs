@@ -3,16 +3,16 @@
 PyMOL で保存したセッションファイル (`.pse`) を、CueMol3 のシーンとして開きます。
 PyMOL での見た目 (視点・色・表示の種類・計測・ラベル・マップ) を、CueMol の Object と Renderer に
 置き換えて再現します。PyMOL と完全に同じ見た目になるわけではなく、引き継げなかったものは
-読み込みの後に一覧で知らされます。
+読み込みの後に一覧で通知されます。
 
 ## 開き方
 
 - **File &gt; Open Scene...** (++cmd+shift+o++) で開きます。ファイルの種類の一覧に
   **PyMOL Session (\*.pse)** があります (**File &gt; Open File...** の一覧には表示されません)。
-- `.pse` のファイルを CueMol3 のウィンドウにドロップしても開けます。**Open Recent** からも開けます。
+- `.pse` のファイルを CueMol3 のウィンドウにドロップしても開くことができます。**Open Recent** からも開くことができます。
 - 開く先は `.qsc` と同じです。前面のシーンが新しく作ったばかりで空ならそのタブに、そうでなければ
   新しいタブに開きます。シーン名はファイル名 (拡張子を除いたもの) になります。
-- [PyM console](plugins/console/pymconsole.md) の `load x.pse` でも開けます。
+- [PyM console](plugins/console/pymconsole.md) の `load x.pse` でも開くことができます。
 
 PyMOL 2.x (Python 3) と PyMOL 1.x で保存したセッションを読むことができます。
 
@@ -47,7 +47,7 @@ PyMOL の表示は、次の Renderer になります。Renderer の名前は `py
 - **cartoon**: 核酸は、PyMOL と同じく、リン酸に沿った筒 (リン原子の色) と、塩基ごとの棒 (塩基の色) で
   描きます。`cartoon_highlight_color` と `cartoon_side_chain_helper` も引き継ぎます。cartoon の `skip` が
   設定された原子は cartoon に含めません。
-- **結合**: セッションの結合を使います。CueMol が持っていない結合 (辞書に無いリガンドなど) を足し、
+- **結合**: PyMOL セッションに保存された結合情報を使います。CueMol が持っていない結合 (辞書に無いリガンドなど) を足し、
   二重結合・三重結合は、PyMOL の既定と同じく 2 本・3 本の棒で描きます。
 - **分子表面**: 表面の形は、タンパク質と核酸から計算します。原子ごとの透明度と `surface_type`
   (塗り / 点 / メッシュ) を引き継ぎます。
@@ -70,7 +70,7 @@ PyMOL のメッシュは [contour](renderers/contour.md)、表面は [isosurf](r
 
 ## 引き継げなかったもの
 
-読み込みで引き継げなかったものは、種類ごとに 1 行で知らされます。
+読み込みで引き継げなかったものは、種類ごとに 1 行で表示されます。
 
 - **File &gt; Open Scene...** などで開いたときは、警告の通知 (`<ファイル名>: some of the file could not be read.`)
   が表示され、詳細に一覧が並びます。
@@ -82,7 +82,7 @@ PyMOL のメッシュは [contour](renderers/contour.md)、表面は [isosurf](r
   読み込めなかった Object
 - 複数の状態を持つ分子の、読み込まなかった状態 (読み込むのは 1 つの状態だけです)
 - 描けない表示 (mesh 表示・ellipsoids など)、ribbon で代わりに描いた cartoon の形 (loop / oval など)
-- 描くときに PyMOL が決める色 (カラーランプなど。白で表示されます)
+- データ値に応じて動的に決まる色 (カラーランプなど。白で表示されます)
 - 作れなかった名前付き選択 (CueMol に同じ名前の選択があるもの、別の Object の原子も選んでしまうもの)
 - 原子ごと・結合ごとの設定 (`cartoon_transparency` など) と、見た目を変える設定
 

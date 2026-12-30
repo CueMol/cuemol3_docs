@@ -33,7 +33,7 @@
 
 1. もう一度 `lysozyme` の **New Renderer...** から **ribbon** を選びます。
 2. **Selection** のチェックを外します。
-3. **Create** を押すと、分子全体がリボン表示で重なります。
+3. **Create** を押すと、分子全体にリボン表示が重なります。
 
 simple の線画・2 残基の ballstick・全体の ribbon が重なった状態になりました。
 シーンツリーで simple1 の目のアイコンを閉じると、図が整理されて見やすくなります。
@@ -51,6 +51,7 @@ ballstick1 の表示範囲を、Val2〜Phe3 から Val2〜Glu7 に広げてみ�
 Renderer の表示範囲が現在の選択に置き換わり、Glu7 まで広がります。
 
 ![ballstick の範囲が Val2〜Glu7 に広がった表示](../../../assets/images/tutorials/basic/renderers/3-widened.webp){ .on-glb }
+
 **Change sel** には **All** (全体) や **Protein** / **Water** / **Ligand** などの
 定番の範囲も用意されています。
 

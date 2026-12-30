@@ -47,7 +47,7 @@ cryo-EM マップは、読み込んだ時点ではレベルを絶対値 (マッ�
     ![Density map パネルの Level の単位を % にした](../../../assets/images/tutorials/experimental/cryoem-map/2-level-unit.webp){ width="304" .on-glb }
 
 入力欄が上位 % の値 (0.9 前後) になります。「格子点の値の上位何 % を囲むか」という単位で、値が**小さいほど
-囲む範囲が狭く** (レベルが高く) なります。マップごとに密度の値の大きさが違っても、同じ感覚で比べられます
+囲む範囲が狭く** (レベルが高く) なります。マップごとに密度の値の大きさが違っても、同じ感覚で比較できます
 (→ [DensityMap](../../reference/objects/densitymap.md#マップの種類-map-type))。
 
 ## 3. マップ全体でレベルを変えてみる

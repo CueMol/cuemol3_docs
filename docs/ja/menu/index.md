@@ -15,7 +15,7 @@ CueMol3 のメニューバーにある全項目の一覧です。CueMol2 から�
 | 終了 | アプリケーションメニュー &gt; **Quit CueMol3** | **File &gt; Quit** |
 | **About CueMol3** | アプリケーションメニュー内 | **Help** メニュー内 |
 | **Check for Updates...** | アプリケーションメニュー内 | **Help** メニュー内 |
-| **Help** メニュー | 表示されない (項目が About と Check for Updates だけで、それが App メニューにあるため) | 表示される |
+| **Help** メニュー | 表示されない (項目が About と Check for Updates だけで、それがアプリケーションメニューにあるため) | 表示される |
 
 修飾キーの表記は macOS では ++cmd++、Windows / Linux では ++ctrl++ に読み替えてください。
 本リファレンスでは ++cmd++ で表記し、必要に応じて併記します。
@@ -28,7 +28,7 @@ macOS では、アプリケーション名 (**CueMol3**) のメニューに次�
 |---|---|---|
 | About CueMol3 | バージョン情報を表示します。 | |
 | Check for Updates... | 新しいリリースを確認し、あればアプリ内で更新します (→ [アップデート](../install/update.md))。 | |
-| Preferences... | Settings タブを開きます (すでに開いていればそのタブに切り替えます)。 | ++cmd+comma++ |
+| Preferences... | Settings タブを開きます。 | ++cmd+comma++ |
 | Services | macOS の Services メニュー | |
 | Hide CueMol3 | ウィンドウを隠します。 | ++cmd+h++ |
 | Hide Others | 他のアプリのウィンドウを隠します。 | ++cmd+opt+h++ |

@@ -120,7 +120,7 @@ $molcol
 ```
 
 分子 Object を参照する Renderer の色指定で使用できます。分子構造の Renderer のほか、
-分子表面 (molsurf / dsurface) と等値面 (isosurf) の Solid coloring でも使えます。
+分子表面 (molsurf / dsurface) と等値面 (isosurf) の Solid coloring でも使用できます。
 対応する分子 Object 側で指定されている色を参照するようになります。
 
 分子 Object 側の着色を変えると、`$molcol` を指定した Renderer の色も追従します。
@@ -148,7 +148,7 @@ material
 :   質感を指定します。値は質感を表す文字列 → [マテリアル](renderers/material.md)
 
 alpha
-:   透過度を指定します。値は 0〜1 の実数値
+:   不透明度を指定します。値は 0〜1 の実数値
 
 mod_h
 :   色相の変化。値は任意の実数値
@@ -160,7 +160,7 @@ mod_b
 :   輝度 (brightness) の変化。値は任意の実数値
 
 rgb 表記、hsb 表記、`#` 表記、色名表記などいずれでも使用できますが、
-material 以外は色名表記・分子色表記以外で使用する意味はあまりありません。
+色名表記・分子色表記以外では、`material` 以外の修飾子を使う意味はあまりありません。
 
 **例:**
 
@@ -168,7 +168,7 @@ material 以外は色名表記・分子色表記以外で使用する意味は�
 rgb(1,0,0){material: shadow; alpha: 0.5}
 ```
 
-赤色に対し、material を shadow (陰影付けなしのべた塗り) に、透明度を 0.5 に
+赤色に対し、material を shadow (陰影付けなしのべた塗り) に、不透明度を 0.5 に
 変更したものを指定します。
 
 ```

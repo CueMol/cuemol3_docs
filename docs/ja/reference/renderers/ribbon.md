@@ -115,7 +115,7 @@ Smoothness
 
 Head type / Tail type
 :   ヘリックスの終了 (Head) / 開始 (Tail) 部分の形状。
-    **Round** (滑らかに接続、下図左)、**Flat** (不連続、下図中央)、
+    **Round** (隣の要素と滑らかに接続、下図左)、**Flat** (隣の要素と不連続に切断、下図中央)、
     **Arrow** (矢型、下図右)<br/>
     ![Head type = round](../../../assets/images/reference/renderers/ribbon/17-prop-hhead-type1.png){ .on-glb }
     ![Head type = flat](../../../assets/images/reference/renderers/ribbon/18-prop-hhead-type2.png){ .on-glb }
@@ -153,7 +153,7 @@ Smoothness
 Head type = Arrow
 :   β シートの先端が矢状になります (Tail を矢状にすることはほとんどありません)。
     このとき Head power は矢の先端のとがり具合に影響します。
-    下図は右から 0.5、中央 1、左 2 の場合です<br/>
+    下図は左から 2、1、0.5 の場合です。<br/>
     ![power = 2](../../../assets/images/reference/renderers/ribbon/26-prop-shead-pow1.png){ .on-glb }
     ![power = 1](../../../assets/images/reference/renderers/ribbon/27-prop-shead-pow2.png){ .on-glb }
     ![power = 0.5](../../../assets/images/reference/renderers/ribbon/28-prop-shead-pow3.png){ .on-glb }

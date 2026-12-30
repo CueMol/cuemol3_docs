@@ -1,17 +1,14 @@
 # アップデート
 
 **macOS (Apple Silicon)** 版と **Windows (x64)** 版の CueMol3 は、新しいリリースをアプリの中から確認して
-入れ替えられます。Linux 版は、新しい配布物をダウンロードしてインストールし直してください
+入れ替えることができます。Linux 版は、新しい配布物をダウンロードしてインストールし直してください
 (→ [ダウンロード](index.md#ダウンロード))。
 
-!!! warning "2.3.21.544 以前からは、一度だけ手動でインストールしてください"
-    アプリ内のアップデートは 2.4.0.546 から入った機能です。2.3.21.544 以前の CueMol3 には
-    この仕組みが無いため、2.4.0.546 以降の配布物を一度[手動でインストール](macos.md)
-    してください。それ以降のリリースは、アプリの中から入れ替えられます。
-
-!!! warning "Windows では、2.4.1.547 以前からは一度だけ手動でインストールしてください"
-    Windows 版のアプリ内のアップデートは 2.4.2.550 から入った機能です。2.4.2.550 以降の配布物を
-    一度[手動でインストール](windows.md)してください。それ以降のリリースは、アプリの中から入れ替えられます。
+!!! warning "初回のみ手動でインストールが必要なバージョン"
+    アプリ内のアップデートは macOS 版では 2.4.0.546 から、Windows 版では 2.4.2.550 から入った機能です。
+    **macOS の 2.3.21.544 以前**、**Windows の 2.4.1.547 以前**からは、それ以降の配布物を一度
+    手動でインストールしてください (→ [macOS](macos.md) / [Windows](windows.md))。
+    以降はアプリの中から入れ替えることができます。
 
 ![新しいリリースの通知。Release Page / Update ボタンが表示される](../../assets/images/install/update/available.webp){ width="341" .on-glb }
 
@@ -29,7 +26,7 @@
   通知を閉じて隠した更新も、**Check for Updates...** で再び表示されます。
 
 ダウンロード済みでまだインストールしていない版があるときに、さらに新しいリリースが見つかると、
-新しい方に置き換わります。
+ダウンロード済みのファイルが新しい方に置き換わります。
 
 Linux でも **Help &gt; Check for Updates...** はありますが、
 「Updates are not available in this build.」と表示されるだけです。
@@ -38,13 +35,13 @@ Linux でも **Help &gt; Check for Updates...** はありますが、
 
 1. 新しいリリースの通知 (または Settings の行) で **Update** を押します。
    **Release Page** を押すと、そのリリースの GitHub のページを開きます。
-2. ダウンロードが始まり、進み具合が表示されます (**Cancel** で取り消せます)。
+2. ダウンロードが始まり、進み具合が表示されます (**Cancel** で取り消すことができます)。
    ダウンロードしたファイルは検証されます。
 
     ![ダウンロード中の通知。進み具合と Cancel ボタンが表示される](../../assets/images/install/update/downloading.webp){ width="346" .on-glb }
 
 3. **Install Update** ダイアログにリリースノートが表示されます。**Restart and Update** を押すと更新に進みます。
-   **Later** を押した場合は、あとで通知の **Restart to Update** から続けられます。
+   **Later** を押した場合は、あとで通知の **Restart to Update** から続けることができます。
 
     ![Install Update ダイアログ。リリースノートと Later / Restart and Update ボタン](../../assets/images/install/update/install-dialog.webp){ width="410" .on-glb }
 
@@ -58,7 +55,7 @@ Linux でも **Help &gt; Check for Updates...** はありますが、
     ![更新後の起動時に表示される通知](../../assets/images/install/update/updated.webp){ width="352" .on-glb }
 
 新しい版が起動しなかった場合は、元の版に戻して起動し直し、そのことを通知で知らせます。
-戻した版は、自動の確認では再び案内されません。
+起動に失敗して差し戻した版は、自動の確認では再び案内されません。
 
 アプリが取得した配布物には quarantine 属性が付かないため、
 [初回起動時の警告](macos.md#初回起動時の警告を回避する)は出ません。

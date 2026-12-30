@@ -10,11 +10,11 @@
 
 ## 重ね合わせの手法
 
-**Algorithm** の **Method** で、3 つの手法から選べます。
+**Algorithm** の **Method** で、3 つの手法から選択できます。
 
 | Method | 対象 | 特徴 |
 |---|---|---|
-| **US-align** (既定) | タンパク質・核酸 (RNA / DNA) | 構造の似ている部分を自動で対応づけて重ね合わせます。選択範囲を細かく気にせず使えます。 |
+| **US-align** (既定) | タンパク質・核酸 (RNA / DNA) | 構造の似ている部分を自動で対応づけて重ね合わせます。選択範囲を細かく気にせず使用できます。 |
 | **SSM** | タンパク質のみ | 二次構造をもとに対応する部分を自動で判断して重ね合わせます。 |
 | **LSQ** | どの分子にも使える | 選んだ原子を順に対応づけて、最小二乗法で重ね合わせます。重ね合わせる原子を正しく指定する必要があります。 |
 
@@ -23,7 +23,7 @@
 US-align は、構造の似ている部分を自動的に探して対応づけ、重ね合わせます。SSM と違って、
 タンパク質だけでなく **RNA / DNA** も重ね合わせられます。
 
-**Pivot atom** で、残基の代表にする原子を選べます (US-align のときだけ選べます)。
+**Pivot atom** で、残基の代表にする原子を選択できます (US-align のときのみ有効です)。
 
 | Pivot atom | 内容 |
 |---|---|
@@ -45,7 +45,7 @@ Secondary Structure Matching (SSM) は、タンパク質の二次構造 (ヘリ�
 
 ### LSQ
 
-最小二乗法 (Least Square Fitting) で重ね合わせます。どのような分子にも使えますが、
+最小二乗法 (Least Square Fitting) で重ね合わせます。どのような分子にも使用できますが、
 Reference と Moving の Selection について、次の点に注意して指定する必要があります。
 
 - 選択される原子の数が、両方の分子で同じになっていること
@@ -60,17 +60,17 @@ Reference と Moving の Selection について、次の点に注意して指定
 | **Reference** &gt; Molecule / Selection | 動かさない分子と、重ね合わせに使う部分。Selection が空のときは全原子です。 |
 | **Moving** &gt; Molecule / Selection | 動かす分子と、重ね合わせに使う部分 |
 | **Auto recenter** | ON (既定) にすると、重ね合わせたあと Moving 分子の選択部分に視点を合わせます。 |
-| **Use xformMat property** | ON にすると、座標を書き換えずに、重ね合わせの変換を分子の xformMat プロパティとして保存します (既定は OFF) |
+| **Use xformMat property** | ON にすると、座標を書き換えずに、重ね合わせの変換を分子の xformMat プロパティとして保存します (既定は OFF)。 |
 
 - Method・Pivot atom・2 つのスイッチ・分子の指定と Selection は、次にダイアログを開いたとき
-  (CueMol3 を再起動した後も) に引き継がれます。分子は、シーンに残っている場合に使われます。
-- Selection の入力欄では、右端の ▼ から名前付き選択・入力の履歴・選択ビルダーを使えます
+  (CueMol3 を再起動した後も) に引き継がれます。
+- Selection の入力欄では、右端の ▼ から名前付き選択・入力の履歴・選択ビルダーを使用できます
   (→ [選択ビルダー](../../ui/selection-builder.md))。
 
 ## 実行と結果
 
 **OK** を押すと重ね合わせが実行され、Moving 分子が移動します。重ね合わせは 1 回の Undo で
-元に戻せます。失敗した場合は、ダイアログ内にエラーが表示されます。
+元に戻すことができます。失敗した場合は、ダイアログ内にエラーが表示されます。
 
 結果は、下部パネルの **Output** にログとして出力されます。US-align の場合は次のような形式です。
 
@@ -96,7 +96,7 @@ SSM では `RMSD` (Cα 原子の RMSD)、`Nalgn` (対応づけた残基数)、`N
 
 ## Console から使う
 
-[Console](../plugins/console/index.md) の native モードでは `superpose` コマンドで同じ処理を行えます。
+[Console](../plugins/console/index.md) の native モードでは `superpose` コマンドで同じ処理を行うことができます。
 `algo` で手法 (`USalign` / `SSM` / `LSQ`)、`pivot` で Pivot atom を指定します。
 PyM console の `align` / `super` は US-align、`pair_fit` は LSQ で重ね合わせます
 (→ [PyM console](../plugins/console/pymconsole.md#対応コマンド))。

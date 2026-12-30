@@ -116,7 +116,7 @@ Show / Hide は、ストリップの区間で Renderer が徐々に**フェー�
     ![Show のインスペクタ。Target renderers で 3ug9/ballstick1 にチェックを入れた](../../../assets/images/tutorials/animation/animation-movie/6-show-inspector.webp){ width="308" .on-glb }
 
 ここまでで、分子が 1 周回り (5 秒)、視点が回り込みながらレチナールに寄り (3 秒)、レチナールの ballstick が
-現れる (2 秒)、計 10 秒のアニメーションができます。Show の対象の Renderer は、ストリップより前の区間では
+現れる (2 秒) という、計 10 秒のアニメーションができます。Show の対象の Renderer は、ストリップより前の区間では
 表示されません。
 
 画面外からの移動を伴って出し入れする **Slide in / Slide out** もあります
@@ -154,7 +154,7 @@ GTP 結合型 (**1TND**) と GDP 結合型 (**1TAG**) の間の構造変化を�
 
 重ね合わせの結果 (RMSD や対応づけられた残基数) は、下部パネルの **Output** のログで
 確認できます。なお SSM は二次構造の対応づけで重ね合わせる方式のため、
-タンパク質どうしにのみ使えます。
+タンパク質どうしにのみ使用できます。
 
 ### MorphMol に変換してフレームを追加する
 
@@ -186,7 +186,7 @@ GTP 結合型 (**1TND**) と GDP 結合型 (**1TAG**) の間の構造変化を�
 !!! tip "行って戻るループにするには"
     **Mol morphing** のストリップをもう 1 つ後ろに追加し、インスペクタの
     **Start value** を 1、**End value** を 0 にすると逆方向の変化になります。
-    2 本並べると「行って戻る」ループアニメーションが作れます
+    2 本並べると「行って戻る」ループアニメーションを作ることができます
     (→ [MolAnim](../../reference/animation/molanim.md))。
 
 ![Morph animation tool ダイアログ。フレームの一覧に (this) と 1tag が並んだ](../../../assets/images/tutorials/animation/animation-movie/7-morph-dialog.webp){ width="420" .on-glb }
@@ -205,7 +205,7 @@ GTP 結合型 (**1TND**) と GDP 結合型 (**1TAG**) の間の構造変化を�
 !!! note "CueMol2 との違い"
     CueMol2 ではメニューを選ぶと対象の選択プロンプトが出て、暗黙のうちに MorphMol へ
     変換されましたが、CueMol3 ではダイアログ内の **Target** で対象を選び、
-    **Convert to MorphMol** ボタンで明示的に変換します (Undo で戻せます)。
+    **Convert to MorphMol** ボタンで明示的に変換します (Undo で戻すことができます)。
 
 ## 8. 動画に出力する
 
@@ -220,7 +220,7 @@ GTP 結合型 (**1TND**) と GDP 結合型 (**1TAG**) の間の構造変化を�
 2. **Image** タブでサイズ (例: **VGA (640×480)**) を選びます。
 3. **Start Render** を押すと、フレームを 1 枚ずつレンダリングし、完了すると
    ffmpeg で動画ファイルにエンコードされます (macOS / Windows の配布物には同梱、
-   → [外部ツールの設定](../../install/external-tools.md))
+   → [外部ツールの設定](../../install/external-tools.md))。
 4. 出力は既定では一時フォルダに作られます。**Save movie as...** で
    完成した動画を好きな場所に保存します。
 

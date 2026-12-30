@@ -62,7 +62,7 @@
 | Pick Precision | 10 px | 原子や Object をクリックで拾うときの許容半径 (1〜50 px) |
 | View Transition Length | 500 ms | カメラの適用や Focus / Center で視点が移るときのアニメーションの長さ (0〜3000 ms)。0 にするとアニメーションせず、すぐに切り替わります。→ [視点の移動のアニメーション](../ui/mouse-input.md#視点の移動のアニメーション) |
 | GPU Picking | ON | 描かれた形状そのものから当たり判定を行います。OFF にすると従来の原子の位置による判定に戻ります。動作の遅いマシン向けの逃げ道です。切り替えはすぐに反映されます。 |
-| Hover Info | ON | ポインタの下にあるものを分子ビューの隅に表示します。OFF にすると当たり判定の呼び出し自体が止まります。 |
+| Hover Info | ON | ポインタの下にある要素の情報 (原子名・残基名・Object 名など) を分子ビューの隅に表示します。OFF にすると当たり判定の呼び出し自体が止まります。 |
 | Hover Highlight | ON | ポインタの下の要素を分子ビュー上で強調します。GPU Picking と Hover Info の両方が必要です。 |
 
 → [ピッキングとホバー表示](../ui/mouse-input.md#ピッキングとホバー表示)
@@ -78,9 +78,7 @@
 | Drag and drop opens into | Current scene | ウィンドウにドラッグ &amp; ドロップしたファイルの読み込み先。**Current scene** はアクティブなタブのシーンに加えます。**New scene** は専用のタブで開きます。 |
 | File manager opens into | Current scene | ファイルマネージャ (Finder / エクスプローラ) からの「開く」、コマンドラインでの指定、起動中に別のインスタンスから渡されたファイルの読み込み先 |
 
-- **File &gt; Open File... と Open Recent は、この設定によらず常に現在のシーンに
-  読み込みます。** メニューを選ぶときはシーンを見ているので、行き先が変わると
-  かえって驚くためです。
+- **File &gt; Open File... と Open Recent は、この設定によらず常に現在のシーンに読み込みます。**
 - シーンファイル (`.qsc`) はこの設定の対象外で、従来どおりの規則で開きます。
 - **New scene** を選んでいても、アクティブなシーンが空 (何も読み込まれておらず、
   変更もされていない) の場合はそのシーンに読み込みます。
@@ -127,7 +125,7 @@
 | AI Agent | OFF | 文章での指示からシーンを組み立てるチャットパネル (→ [AI Agent](plugins/ai-agent.md)) |
 | MD Tools | OFF | **File &gt; Open MD Trajectory...** と下部パネルの **Trajectory** タブ |
 | Console | ON | CueMol のコマンドライン (→ [Console](plugins/console/index.md)) |
-| PyM console | ON | Console の PyMOL 互換の console (→ [PyM console](plugins/console/pymconsole.md)) |
+| PyM console | ON | PyMOL 互換の console (→ [PyM console](plugins/console/pymconsole.md)) |
 | ChX console | ON | ChimeraX 互換の console (→ [ChX console](plugins/console/chx_console.md)) |
 | MCP Server | OFF | AI クライアントから MCP で CueMol3 を操作できるようにします (→ [MCP Server](plugins/mcp-server.md))。 |
 | Component Catalog | OFF | 画面部品のカタログ (CueMol3 の UI 開発用) |
@@ -145,7 +143,7 @@
 
 | 項目 | 既定値 | 説明 |
 |---|---|---|
-| Command line access | OFF | 起動中のこのウィンドウで、tritium_cli からのコマンドを実行できるようにします。tritium_cli が起動した CueMol3 では、この設定を変えずにその回だけ許可されます。 |
+| Command line access | OFF | 起動中のこのウィンドウで、tritium_cli からのコマンドを実行できるようにします。tritium_cli が起動した CueMol3 では、この設定を変えずにその起動中に限り許可されます。 |
 | Command line tool | — | 同梱の tritium_cli のパス。**Copy** でコピーでき、PATH に通す方法が併記されます。 |
 
 詳しくは [tritium_cli](plugins/console/cli.md) を参照してください。

@@ -3,7 +3,7 @@
 分子 Object から分子表面を直接計算して描画する Renderer です。
 対象 Object: 分子 (MolCoord)。表面 Object を別途生成する必要がありません。
 着色は Color パネルで設定します。Solid coloring のほか、静電ポテンシャルと
-Multi-gradient も選べます (→ [Coloring](../coloring.md))。
+Multi-gradient も選択できます (→ [Coloring](../coloring.md))。
 
 !!! info "準備中"
     表示例の図は今後追加されます。
@@ -65,7 +65,7 @@ Algorithm を設定せずに保存したシーンの dsurface も、MeshMS (anal
 ## クリックとホバー
 
 **Drawing mode** が **Fill** のときは、表面をクリック・ホバーするとその位置の原子が
-対象になります。**Wireframe** と **Dots** は対象外です。矩形選択・投げ縄選択は
+選択やホバー表示の対象になります。**Wireframe** と **Dots** は対象外です。矩形選択・投げ縄選択は
 表面を対象にしません (→ [ピッキングとホバー表示](../../ui/mouse-input.md#ピッキングとホバー表示))。
 
 ## 関連項目

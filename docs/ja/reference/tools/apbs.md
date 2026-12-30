@@ -3,7 +3,7 @@
 [APBS](https://www.poissonboltzmann.org/) を使って、分子の静電ポテンシャルマップを計算します。
 **Tools &gt; APBS elepot calculation...** で **APBS electrostatic potential** ダイアログを開きます。
 計算したマップは [ElePotMap (静電ポテンシャル)](../objects/elepot.md) の Object になり、
-分子表面の着色などに使えます。
+分子表面の着色などに使用できます。
 
 !!! info "撮影予定"
 
@@ -65,7 +65,7 @@ APBS の計算条件です。通常は変える必要はありません。詳し
 分子が大きい場合は時間がかかります。実行中は **Stop** で中止できます。
 
 計算が終わると、静電ポテンシャルマップの Object がシーンに追加され、ダイアログは閉じます。
-追加は 1 回の Undo で元に戻せます。
+追加は 1 回の Undo で元に戻すことができます。
 
 - マップには、計算した範囲を枠で示す `unitcell` Renderer が付きます。範囲が十分なことを
   確かめたら、非表示にするか削除して構いません。
@@ -81,7 +81,7 @@ Color パネルで molsurf Renderer を選び、Coloring の種類から **Elect
 
 ## Console から使う
 
-[Console](../plugins/console/index.md) の native モードでは `calc_elepot` で同じ処理を行えます
+[Console](../plugins/console/index.md) の native モードでは `calc_elepot` で同じ処理を行うことができます
 (→ [Console のコマンド一覧](../plugins/console/commands.md))。
 
 ## 関連項目

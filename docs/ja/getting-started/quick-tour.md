@@ -16,7 +16,7 @@ CueMol3 を起動すると単一のウィンドウが開きます。
 ここでは例として、小さなタンパク質クランビン (PDB ID: **1CRN**) を読み込みます。
 PDB ID がわかっている構造は、**File &gt; Get PDB...** で取得するのが最も手軽です。
 
-1. **File &gt; Get PDB...** を選びます (ツールバーの `Get PDB` ボタンでも同じ)
+1. **File &gt; Get PDB...** を選びます (ツールバーの `Get PDB` ボタンでも同じ)。
 
     ![ツールバーの Get PDB ボタン](../../assets/images/getting-started/quick-tour/2-toolbar-getpdb.webp){ width="640" .on-glb }
 
@@ -41,7 +41,7 @@ PDB ID がわかっている構造は、**File &gt; Get PDB...** で取得する
 ## 3. 表示を整える
 
 読み込んだ構造は、**Renderer** (表示方法) を通じて**分子ビュー** (中央の 3D 表示領域) に
-描かれます。1 つの Object には複数の Renderer を重ねられます。
+描かれます。1 つの Object には複数の Renderer を重ねることができます。
 
 ### Renderer を追加する
 
@@ -60,7 +60,7 @@ PDB ID がわかっている構造は、**File &gt; Get PDB...** で取得する
 描かれます。
 
 次に、ジスルフィド結合を作っている Cys 残基だけを **ballstick** (原子を球、結合を
-円柱で描くモデル) で表示してみます。Renderer は**選択式**で対象の原子を絞り込めます
+円柱で描くモデル) で表示してみます。Renderer は**選択式**で対象の原子を絞り込むことができます
 (→ [選択式の文法](../reference/selection.md))。ここでは式を手で書くかわりに、
 [選択ビルダー](../ui/selection-builder.md)で組み立てます。
 
@@ -83,13 +83,13 @@ PDB ID がわかっている構造は、**File &gt; Get PDB...** で取得する
 
 最初の線画はもう不要なので、シーンツリーの `simple1` の行の**目のアイコン**を
 クリックして非表示にします。目のアイコンでは Renderer ごとの表示・非表示を
-いつでも切り替えられます。
+いつでも切り替えることができます。
 
 ![simple1 を非表示にしたシーンツリー](../../assets/images/getting-started/quick-tour/3-hide-simple.webp){ width="304" .on-glb }
 
 - Renderer は種類を選ぶと**すぐに既定値で作成**され、細かい設定は後から
-  インスペクタで調整します (この方針は [操作パラダイムの変更](../changes/ui-paradigm.md) を参照)
-- 定義済みの組み合わせ (プリセット) を選ぶと、複数の Renderer をまとめたグループが一度に作られます。
+  インスペクタで調整します (この方針は [操作パラダイムの変更](../changes/ui-paradigm.md) を参照)。
+- New Renderer ダイアログで Renderer の定義済みの組み合わせ (プリセット) を選ぶと、複数の Renderer をまとめたグループが一度に作られます。
 
 ### 見た目を調整する
 
@@ -97,7 +97,7 @@ PDB ID がわかっている構造は、**File &gt; Get PDB...** で取得する
 その設定が表示されます。**Ball and stick** セクションを開き、**Atom radius**
 (原子の球の半径、Å 単位) を既定の 0.3 から `0.5` に上げてみてください。
 球が大きくなり、原子を強調した表示に変わります。値の変更は分子ビューに
-即座に反映され、取り消したいときは ++cmd+z++ / ++ctrl+z++ で戻せます。
+即座に反映され、取り消したいときは ++cmd+z++ / ++ctrl+z++ で戻すことができます。
 
 ![プロパティインスペクタの Ball and stick セクション](../../assets/images/getting-started/quick-tour/3-inspector.webp){ width="340" .on-glb }
 
@@ -138,25 +138,25 @@ Object の色 (`$molcol`) を参照するため、Object 側を塗り替える�
 
 用途に応じて 2 通りあります。
 
-### 手軽に画面のまま出す
+### 手軽に画面表示をそのまま書き出す
 
 **Rendering &gt; Export scene &gt; PNG image...** を選ぶと、保存先とサイズ・DPI・背景の透過を指定して
-PNG を書き出せます。
+PNG を書き出すことができます。
 
 ![PNG options ダイアログ](../../assets/images/getting-started/quick-tour/4-png-options.webp){ width="360" .on-glb }
 
-### 高品位なレイトレース画像を出す
+### 高品位なレイトレース画像を書き出す
 
 **Rendering &gt; Image rendering...** を選ぶと、独立した**レンダリングウィンドウ**が開き、
 静止画 (Still) モードになります。
 
 ![レンダリングウィンドウ (Still モード)](../../assets/images/getting-started/quick-tour/4-rendering-window.webp){ .on-glb }
 
-1. 対象のビュー (Target) を選ぶ。バックエンドは既定の **Umbreon** のままで構いません。
+1. 対象のビュー (Target) を選びます。バックエンドは既定の **Umbreon** のままで構いません。
 
     ![Still モードの操作列](../../assets/images/getting-started/quick-tour/4-render-controls.webp){ width="640" .on-glb }
 
-2. 画質・サイズを設定する
+2. 画質・サイズを設定します。
 
     ![Render Settings パネル](../../assets/images/getting-started/quick-tour/4-render-settings.webp){ width="379" .on-glb }
 

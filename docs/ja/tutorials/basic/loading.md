@@ -4,7 +4,7 @@
 **Scene / Object / Renderer** の考え方を学びます。
 題材には 1.2 Å 分解能のリゾチームの結晶構造 (PDB ID: **1QIO**) を使います。
 
-基本操作コースの各ページは、この順に進めると前のページの状態を引き継げます。
+基本操作コースの各ページは、この順に進めると前のページの状態を引き継ぐことができます。
 
 !!! abstract "このチュートリアルについて"
     - **題材**: リゾチーム (PDB ID: 1QIO)、ほかに 1G59
@@ -19,7 +19,7 @@
 
 ![Get PDB ダイアログ](../../../assets/images/tutorials/basic/loading/1-getpdb.webp){ width="380" .on-glb }
 
-ダウンロード中は `Downloading 1QIO…` という進捗画面が出ます。**Cancel** を押せば中断できます。
+ダウンロード中は `Downloading 1QIO…` という進捗画面が出ます。
 存在しない ID を入れた場合は、ダイアログに **No entry ... was found.** と表示され、取得できません。
 
 取得が終わると、**Open File Options** の画面が出ます。いちばん上にはこれから読み込む
@@ -138,7 +138,7 @@ View パネルの各行は、次の 3 通りで操作できます。
 
 ## 3. もう 1 つ分子を読み込む
 
-同じシーンには複数の Object を読み込めます。ここでは `1G59`
+同じシーンには複数の Object を読み込むことができます。ここでは `1G59`
 (グルタミル tRNA 合成酵素と tRNA の複合体) を追加します。
 
 1. **File &gt; Get PDB...** を開き、**PDB or EMDB ID, or keywords** に `1G59` と入力して
@@ -153,7 +153,7 @@ View パネルの各行は、次の 3 通りで操作できます。
 非対称単位には複合体が 2 組 (タンパク質 2 本 + tRNA 2 本) 入っているので、同じ形が
 2 つ現れます。
 
-読み込むと視点は新しい分子へ移る (**Center view on molecule after loading** が既定でオン)
+読み込むと視点は新しい分子へ移る (**Center view on molecule after loading** が既定で ON)
 ため、この時点ではリゾチームは見えません。両方を同時に見るには、§2 と同じ要領で View
 パネルを操作します。
 
@@ -163,7 +163,7 @@ View パネルの各行は、次の 3 通りで操作できます。
 
 **Slab** (奥行き方向に表示する厚み) を広げるのが要点です。既定の 50 Å のままでは、
 1G59 から 100 Å ほど離れた位置にあるリゾチームは、Zoom をいくら広げても奥行きで
-切り落とされてしまいます。また、3 つの分子は奥行き方向にも重なっているため、
+切り落とされてしまいます。また、3 つの分子 (`lysozyme` と `1g59` の 2 組) は奥行き方向にも重なっているため、
 読み込んだ向きのままでは前後に重なって見分けが付きません。**RotY** で 90° 回すと、
 横に並んで見えます。
 
@@ -193,7 +193,7 @@ View
 
 ![Scene / Object / Renderer / View の関係](../../../assets/images/tutorials/basic/loading/scene-concept.svg){ .on-glb }
 
-シーンとは、複数の Object と、それらに接続された Renderer を含む全体だと捉えてください。
+シーンは、複数の Object とそれらに接続された Renderer をまとめた全体です。
 
 ## 5. シーンツリーで全体を把握する
 
@@ -215,23 +215,23 @@ Object とその配下の Renderer が階層で表示されます (→ [サイ�
 ![シーンツリー (lysozyme / 1g59 と各 Renderer)](../../../assets/images/tutorials/basic/loading/5-scene-tree.webp){ width="304" .on-glb }
 
 シーンツリーの下の **Camera** パネルは、保存した視点の置き場所です
-(→ [カメラとシーンの保存](camera-scene.md))。スタイルは、アクティビティバーの **Styles** で扱います
+(→ [カメラとシーンの保存](camera-scene.md))。スタイルセットや名前付きの色・選択は、アクティビティバーの **Styles** で管理・編集できます
 (→ [サイドパネル](../../ui/side-panels.md#styles))。
 
 ### 目のアイコンとパネル上部のボタン
 
-- 行の**目のアイコン**で Renderer の表示・非表示を切り替えられます。Object 行で
+- 行の**目のアイコン**で Renderer の表示・非表示を切り替えることができます。Object 行で
   切り替えると、配下の Renderer がまとめて切り替わります。
 - パネル上部には 4 つのボタンがあります (ポインタを載せると名前が出ます)。
 
 | ボタン | 動作 |
 |---|---|
-| **Add** | 選んでいる Object に Renderer を追加します (右クリックの New Renderer と同じ) |
+| **Add** | 選んでいる Object に Renderer を追加します (右クリックの New Renderer と同じ)。 |
 | **Focus** | 選んでいる Object や Renderer に合わせて視点 (Zoom と Slab) を調整します。 |
-| **Delete** | 選んでいる Object や Renderer を削除します。Undo で戻せます。 |
+| **Delete** | 選んでいる Object や Renderer を削除します。Undo で戻すことができます。 |
 | **Property** | 選んでいる項目をプロパティインスペクタに表示します。 |
 
-シーン行を右クリックすると **Background color** から背景色を変えられます。
+シーン行を右クリックすると **Background color** から背景色を変更できます。
 
 ## 次のステップ
 

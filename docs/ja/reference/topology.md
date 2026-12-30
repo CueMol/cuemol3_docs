@@ -68,7 +68,7 @@ Sequence パネルにも元の残基の 1 文字表記で表示されます (PSU
 | アミノ酸 | SEP / TPO / PTR (リン酸化) / CSO / CSD / OCS / CSS / CME / PCA / KCX / LLP / ALY / MLZ / MLY / M3L / 2MR / HYP / TYS / HIC / FME |
 | ヌクレオチド | H2U / 1MA / 2MG / 5MC / 5MU / 7MG / M2G / OMC / OMG / PSU / YYG / 6MZ / MA6 / MIA / A2M / 1MG / 8OG / 4OC / 5CM / OMU / UR3 / 4SU |
 
-- H2U から YYG まで以外は、3.0.11.592 で加わりました。
+- ヌクレオチドのうち H2U から YYG を除くものと、アミノ酸は 3.0.11.592 で加わりました。
 - SEP / TPO / PTR 以外は、残基の中の結合が辞書に無いので、[下の距離](#辞書に無い残基の結合の距離)で決めます。
 - Cα 原子や P 原子だけのモデルでは、修飾残基かどうかによらず、隣の残基との結合はできません。Cα 原子だけの
   モデルの主鎖をつなげて描くには、Renderer の [Link mode](renderers/common.md#主鎖のつながりの判定-link-mode) を

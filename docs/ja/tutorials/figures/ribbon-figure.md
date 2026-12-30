@@ -19,7 +19,7 @@
 **File &gt; Get PDB...** で構造をネットワークから取得します。
 
 1. **PDB or EMDB ID, or keywords** に `3UG9` を入力します。
-2. **Fetch coordinates** にチェックが入っていることを確認します (**Server** は既定の **RCSB**、**Format** は既定の **mmCIF** のまま)
+2. **Fetch coordinates** にチェックが入っていることを確認します (**Server** は既定の **RCSB**、**Format** は既定の **mmCIF** のまま)。
 3. 取得が終わると、Object 名と Renderer を指定する画面が出ます。
 4. **Renderer type** から **cartoon** を選び、そのほかは既定のまま作成します。
 
@@ -36,7 +36,7 @@
     使いますが、ribbon でも同じ手順で作ることができます
     (→ [ribbon](../../reference/renderers/ribbon.md) / [cartoon](../../reference/renderers/cartoon.md))。
 
-!!! tip "プリセットなら一度で作れます"
+!!! tip "プリセットなら一度で作ることができます"
     **Renderer type** の Presets にある **Default preset 2** を選ぶと、タンパク質の cartoon・
     核酸・それ以外 (リガンドなど) の ballstick をまとめた Renderer グループが一度に作られます。
     このチュートリアルでは仕組みを追うため、Renderer を 1 つずつ作っていきます。
@@ -54,7 +54,7 @@ Object (3UG9) を選び、パネル上部の **Focus** ボタンを押します�
 
 シーンツリーで cartoon の Renderer を選ぶと、右側の**プロパティインスペクタ**に設定が
 表示されます。値を変えると分子ビューに即座に反映され、++cmd+z++ / ++ctrl+z++ で
-取り消せます。
+取り消すことができます。
 
 ヘリックスの幅・厚みは **Helix**、シートは **Sheet**、ループは **Coil** の各セクションで
 調整します。たとえば、後の手順で重ねるリガンドがヘリックスに隠れて見えにくいときは、
@@ -97,11 +97,11 @@ Paint は上の行から順に評価され、最初にマッチした行の色�
     N 末端から C 末端へ虹色に変化させる **Rainbow** も、鎖の走行を示す図の定番です。
     Coloring の種類から Rainbow を選ぶだけで適用されます。
 
-!!! tip "複数の図で色を揃えるにはスタイルが使えます"
+!!! tip "複数の図で色を揃えるにはスタイルが使用できます"
     色や選択の定義に名前を付けて共通化しておくと、複数のシーンを通して一貫した
-    色遣いの図を作れます (→ [スタイル](../../reference/styles.md))。
+    色遣いの図を作ることができます (→ [スタイル](../../reference/styles.md))。
 
-## 5. リガンドを ballstick で表示
+## 5. リガンドを ballstick で表示する
 
 cartoon は主鎖の走行だけを描くため、リガンドは表示されません。
 3UG9 が持つレチナール (残基名 `RET`) を、ballstick (棒と球のモデル) で重ねて表示します。
@@ -110,11 +110,11 @@ cartoon は主鎖の走行だけを描くため、リガンドは表示されま
 2. **Renderer type** から **ballstick** を選びます。
 3. **Selection** にチェックを入れ、選択式に `r; RET` を入力します。
 4. **Create** を押すと、cartoon に重ねてレチナールが ballstick で描かれます。
-   ダイアログの **Center view on molecule after loading** が既定でオンなので、視点は新しい
+   ダイアログの **Center view on molecule after loading** が既定で ON なので、視点は新しい
    Renderer (レチナール) に合います。
 5. 分子全体を見るには、手順 2 と同じく Object (3UG9) を選んで **Focus** を押します。
 
-1 つの Object には、このように複数の Renderer を重ねられます。各 Renderer の表示対象は
+1 つの Object には、このように複数の Renderer を重ねることができます。各 Renderer の表示対象は
 選択式で絞り込みます (`r;` は残基名による選択の省略形です →
 [選択式の文法](../../reference/selection.md))。
 
@@ -150,7 +150,7 @@ cartoon は主鎖の走行だけを描くため、リガンドは表示されま
 
 ## 7. カメラとシーンを保存する
 
-視点が決まったら、カメラとして保存しておくと、後で同じ構図に戻せます。
+視点が決まったら、カメラとして保存しておくと、後で同じ構図に戻すことができます。
 
 1. アクティビティバーの **Explorer** をクリックし、**Camera** パネルを開きます。
 2. **New camera from view** ボタンを押し、名前を付けて作成します。

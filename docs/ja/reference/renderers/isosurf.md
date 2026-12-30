@@ -51,7 +51,7 @@ Seal boundary
 
 Hide dust
 :   ON にすると、等値面のうち本体から離れた小さな破片 (dust) を隠します (既定は OFF)。
-    ON にしたときの **Dust size** は 5 です。OFF に戻すと、すべての破片が表示されます。
+    ON にしたときの **Dust size** は 5 (既定の *Size* では 5 Å) です。
 
 Dust size / Dust metric
 :   隠す破片の大きさと、その測り方。**Hide dust** が ON のときだけ変更できます。
@@ -60,8 +60,8 @@ Dust size / Dust metric
     *Largest N by size* / *Largest N by area* / *Largest N by volume* のときは、
     大きい順に **Dust size** 個の破片だけを残します。
     大きさは、表示範囲 (**Region**) と **Level of detail** で切り出した後の等値面で測ります。
-    このため *Box around center* では、範囲の端で切れた大きな密度が小さな破片として
-    隠れることがあります。
+    このため *Box around center* では、本来は大きな等値面のまとまりが範囲の端で切れ、
+    小さな破片として隠れることがあります。
 
 **Max grid size** と **Use periodic boundary** は、**Region** が
 *Box around center* のときだけ表示されます。

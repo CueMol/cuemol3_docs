@@ -35,7 +35,7 @@ Clip cap / Clip cap color / Clip cap grid
 ### 半透明の Renderer の重なり方
 
 Opacity を 1 より小さくした Renderer は、分子ビューでも、レンダリングウィンドウ (Umbreon) と
-同じ方式で背景に重ねられます。
+同じ方式で背景と合成されます。
 
 - 1 つの Renderer の中では、いちばん手前の面だけが見えます。自分の裏側の面が透けて
   まだらに見えることはありません。
@@ -74,7 +74,7 @@ Clip cap
 :   ふたの塗り方。*Solid color* は **Clip cap color** の 1 色で塗ります。*Same as surface* は表面と同じ
     塗り方で、切り口の位置の原子の色 (`multigrad` / `potential` の着色ではマップの値の色) になります。
     *Atom colors* は、原子の球と結合の棒がそれぞれ自分の色でふたをします。*Off* はこの Renderer だけ
-    ふたを付けません。**Slab caps** が OFF のときも設定できます (反映されるのは ON のときです)。
+    ふたを付けません。
 
 Clip cap color
 :   *Solid color* のときのふたの色。**Clip cap** が *Solid color* のときだけ表示されます。
@@ -90,7 +90,7 @@ Clip cap grid
 - 表面やチューブのふたをクリックしても、何も選ばれません (切り口から見える裏側の面も選ばれません)。
   原子の球や結合の棒のふたをクリックすると、その原子が選ばれます。
 - レンダリングウィンドウ (Umbreon) の画像にも、分子ビューと同じふたが付きます。
-- ChX console では `surface cap true` / `surface cap false` で切り替えられます。
+- ChX console では `surface cap true` / `surface cap false` で切り替えることができます。
 
 !!! note "ふたが付かない場合"
     - POV-Ray で書き出した画像
@@ -101,7 +101,7 @@ Clip cap grid
 
 ## Renderer を切る面 (Clip plane)
 
-Renderer ごとに、切る面を 1 枚固定することができます。スラブはシーン全体を切りますが、この面は
+Renderer ごとに、切断する平面を 1 枚、シーン内に固定することができます。スラブはシーン全体を切りますが、この面は
 その Renderer だけを切るので、分子表面を切って中の cartoon やリガンドを見せる、といった図を作ることができます。
 
 ![ヘモグロビン (4HHB) の分子表面に面を固定した例。左から、切る前、Solid color、Same as surface](../../../assets/images/reference/renderers/common/clip-plane.webp){ .on-glb }

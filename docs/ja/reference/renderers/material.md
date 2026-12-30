@@ -20,7 +20,7 @@ Renderer が描画する 3D 物体について、色とは別に**マテリア�
 | `plastic` | 磨いたプラスチック。小さな白いハイライト | 反映 |
 | `ceramic` | 釉薬のかかった陶器。鋭いハイライトと、輪郭の明るい照り | 反映 |
 | `matte` | つや消しの質感 | 反映 |
-| `spec_metal` | 非常に「テカリ」が強い金属質感 | 反映 |
+| `spec_metal` | 光沢が非常に強い金属質感 | 反映 |
 | `diff_metal` | つや消し金属質感 | 反映 |
 | `metallic_chrome` | クロムのような、鋭く反射する金属 | `default` と同じ見た目 |
 | `metallic_copper` | 銅のような、やや粗い金属 | `default` と同じ見た目 |
@@ -92,7 +92,7 @@ Renderer が描画する 3D 物体について、色とは別に**マテリア�
 陰影を、光の当たる側と反対側の 2 段の平らな色にします。`toon2` には白い点のハイライトが付きます。
 分子ビューでは、アンビエントオクルージョンが無効のとき、POV-Ray のトゥーン調に近い見え方になります
 (下の図の分子ビューは、アンビエントオクルージョンを無効にしています)。有効のときは、ほかの
-マテリアルと同じ光のもとで 2 段にし、アンビエントオクルージョンも掛かります。
+マテリアルと同じ光のもとで陰影を 2 段にし、アンビエントオクルージョンも掛かります。
 レンダリングウィンドウ (Umbreon) では、POV-Ray より暗くなります。
 
 | 名前 | 分子ビュー | レンダリングウィンドウ (Umbreon) |
@@ -110,7 +110,7 @@ Renderer が描画する 3D 物体について、色とは別に**マテリア�
 | `shadow` | ![分子ビューでの shadow](../../../assets/images/reference/renderers/material/view-shadow.webp){ width="200" .on-glb } | ![Umbreon での shadow](../../../assets/images/reference/renderers/material/umbreon-shadow.webp){ width="200" .on-glb } |
 | `nolighting` | ![分子ビューでの nolighting](../../../assets/images/reference/renderers/material/view-nolighting.webp){ width="200" .on-glb } | ![Umbreon での nolighting](../../../assets/images/reference/renderers/material/umbreon-nolighting.webp){ width="200" .on-glb } |
 
-分子ビューでは、明るい色やハイライトは白に向かってなだらかに収まり、白く潰れません。
+分子ビューでは、明るい色やハイライトは白に近づくにつれてなだらかに抑えられ、白飛びしにくくなっています。
 シーン全体の明るさは、Scene の **Lighting &gt; Brightness** で変えることができます
 (→ [Scene](../scene.md#lighting))。
 
