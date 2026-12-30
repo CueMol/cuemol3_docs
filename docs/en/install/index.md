@@ -19,7 +19,7 @@
     The macOS release assets are ad-hoc signed at build time. This is required to make the
     app launchable on Apple Silicon (an unsigned bundle is rejected as "damaged"), and
     **it does not identify the publisher**.
-    Therefore the Gatekeeper warning is still shown for files downloaded from the web, as before.
+    As a result, files downloaded from the web still trigger the Gatekeeper warning.
 
 ## Download
 
@@ -63,7 +63,7 @@ CueMol3 registers the file formats it can handle (16 types, including `.qsc` / `
 with the OS. CueMol3 appears in "Open With" on macOS, "Open with" in Windows Explorer,
 and "Open With" in Linux file managers.
 
-The registration is **as a candidate only**. CueMol3 does not take over the default application, so
+CueMol3 only registers itself as an **option** in that menu. It does not take over the default application, so
 settings such as opening `.qsc` with CueMol2 and `.pdb` with another application remain as they are.
 
 On Linux, the `.deb` package registers the associations. For the AppImage, this depends on your

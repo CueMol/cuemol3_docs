@@ -58,7 +58,6 @@ The following operations are available from the toolbar at the top of the panel 
 Double-click a step row (or press ++enter++), or click an expanded operation row, and
 the inspector shows its contents **read-only**. You can check the Undo label, the source of the edit, the time,
 the state (Done / Undone), and the name, command and arguments of each operation.
-Showing a step does not change the Undo position.
 
 Steps for edits with no recorded operations cannot be saved to qax.
 
@@ -78,15 +77,15 @@ Double-clicking does not run it.
 - A **macro** is applied to the Object selected in the scene tree. If a Renderer is selected,
   its Object is the target. If nothing is selected and the scene has only one Object,
   that Object is the target. The target is shown in **Target** at the top of the panel.
-- Running with multiple Objects selected is treated as a single Undo. Objects that could not
-  be applied to are skipped and listed at the end.
+- Running with multiple Objects selected is treated as a single Undo. Objects to which the macro
+  cannot be applied are skipped and listed at the end.
 - A qax file that is not a macro is applied by name to the Object it was recorded on.
 
 ### Right-click menu
 
 | Item | Description |
 |---|---|
-| **Run** | Runs it. |
+| **Run** | Runs the selected action. |
 | **Copy to User Actions** | Copies a preset macro to User Actions. |
 | **Rename...** / **Move to Trash** | Renames a User Actions file / moves it to the trash. |
 | **Open in Editor** | Opens the qax file in an editor. |

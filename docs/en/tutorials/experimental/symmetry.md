@@ -53,7 +53,7 @@ Choose the display range with the **Symm mol** button in the panel.
 
 The symmetry mates are added to the scene tree as the row of a Renderer named `symm (*symm)`, drawn
 with the same display style and colors as the original Renderer. `*symm` only shows the original Renderer's display
-transformed by the symmetry operations. Like a mirror image, it **has no entity (coordinate data) of its own**.
+transformed by the symmetry operations. Like a mirror image, it **does not store separate coordinate data**.
 However many symmetry mates are displayed, the original Object is unchanged.
 
 The space group of 1QIO, P4~3~2~1~2, has 8 symmetry operations, so choosing **Unit cell** displays

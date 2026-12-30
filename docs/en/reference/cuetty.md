@@ -88,8 +88,7 @@ cuetty --input scene.qsc --movie frames/movie --fps 30
   The starting camera is the camera specified in the animation, or the `--camera` camera if none is specified (as in the GUI).
 - When rendering starts from a frame in the middle, the animation is advanced without rendering the earlier frames,
   so the images are the same as when all frames are rendered in one run.
-- A frame is given its file name only after it has been written, so any existing frame file is always a complete image.
-  `--skip-existing` never leaves partially written files behind. Frames already in the folder are not deleted.
+- No partially written frame files are left behind, so `--skip-existing` safely resumes an interrupted run.
 
 cuetty writes only the frames. To combine them into a movie, use ffmpeg or a similar tool.
 The settings equivalent to exporting MP4 (H.264) at the standard quality in the GUI are as follows (match `-r` and `fps=` to `--fps`).
@@ -119,7 +118,7 @@ $CUETTY --input scene.qsc --movie frames/movie --fps 30 \
 - Number the array from 0 without gaps (`--array=0-3`). With `--array=1-4`, the parts become 1/4 to 4/4,
   and part 0 is missing.
 - Each job renders with the number of CPUs assigned to it (`SLURM_CPUS_PER_TASK`).
-- Resubmitting a job that stopped partway with `--skip-existing` renders only the missing frames.
+- If a job stops partway through, resubmit it with `--skip-existing` to render only the remaining frames.
 
 ## Bringing the scene data
 
@@ -130,10 +129,10 @@ When rendering on another machine, do one of the following.
 - Copy the files the scene refers to so that they are visible at the same paths. Relative paths are resolved from the folder containing the `.qsc`.
 
 MD trajectories always remain separate files, even in a scene saved with embedded data.
-Copy them keeping their position relative to the `.qsc`.
+Copy them while preserving their paths relative to the `.qsc` file.
 
 **A scene whose data cannot be fully loaded** (a referenced file is missing, embedded data is corrupted or incomplete, etc.)
-is not rendered with parts missing; cuetty exits with an error.
+causes cuetty to exit with an error.
 
 ## Exit status
 

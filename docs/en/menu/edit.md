@@ -8,12 +8,10 @@ This menu covers undoing operations, the clipboard, editing molecular structures
 
 | Item | Description | Shortcut |
 |---|---|---|
-| Undo | Undoes the last operation. Disabled when there is nothing to undo. | ++cmd+z++ |
-| Redo | Redoes an undone operation. Disabled when there is nothing to redo. | macOS: ++cmd+shift+z++ / Windows, Linux: ++ctrl+y++ |
+| Undo | Undoes the last operation. | ++cmd+z++ |
+| Redo | Redoes an undone operation. | macOS: ++cmd+shift+z++ / Windows, Linux: ++ctrl+y++ |
 
-The shortcuts act on whichever element has focus. If you undo a typing mistake in a text field
-with ++cmd+z++, scene operations are not rolled back. The Undo / Redo buttons on the toolbar
-always act on the scene, regardless of focus.
+The Undo / Redo buttons on the toolbar always act on the scene, regardless of focus.
 
 !!! tip "Undoing several steps at once"
     The toolbar's Undo / Redo buttons have a history dropdown, which lets you
@@ -42,9 +40,7 @@ What Cut / Copy / Paste act on **depends on where the focus is**.
 | Paint table in the Color panel | Table rows |
 | History panel in the Actions view | Copies the operation of the selected step as a Console command (Copy only) |
 
-**Cut** in the scene tree was added in CueMol3. The selection is deleted only after it has been
-written to the clipboard, so the selection is never lost if writing fails, and the deletion can be
-reverted with a single Undo. The same operation is also available from the scene tree's context menu.
+**Cut** in the scene tree (also available from its context menu) was added in CueMol3.
 
 !!! info "You can copy and paste between CueMol2 and CueMol3"
     Copying goes through the OS clipboard. You can copy a Renderer / Renderer group / Object /
@@ -52,16 +48,13 @@ reverted with a single Undo. The same operation is also available from the scene
     Selections and colors are resolved again against the destination scene when pasting,
     so you can also paste into a different Renderer or a different scene.
     Animation elements have no corresponding format in CueMol2, so they can be pasted only within CueMol3.
-
-    Using the OS clipboard has two side effects: copying in CueMol3 replaces the text
-    on the clipboard, and copying in another application discards
-    what you copied earlier.
+    Note that copying in CueMol3 overwrites the OS clipboard (and vice versa).
 
 ## Clearing history
 
 | Item | Description | Shortcut |
 |---|---|---|
-| Clear undo data | Discards the Undo history. The Undo / Redo state is updated as well. | |
+| Clear undo data | Discards the Undo history (useful for freeing memory after large operations). | |
 
 ## Editing molecular structures
 

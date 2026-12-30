@@ -83,13 +83,13 @@ the first matching row** used for painting.
 |---|---|
 | `helix` | light blue |
 | `sheet` | green |
-| `*` | whitish |
+| `*` | off-white |
 
 `helix` and `sheet` are predefined selections that represent secondary structure
 (→ [Selection expression syntax](../../reference/selection.md)). The `*` (everything) row is at
 the bottom, so only the coil regions, which are neither helix nor sheet, get this color.
 
-### Add a paint
+### Add a Paint rule
 
 Change the color of only the C-terminal helix (residues 119 to 129).
 

@@ -69,7 +69,7 @@ The fine details of a Renderer's appearance are determined by **properties**, wh
 1. Select `ballstick1` in the scene tree.
 2. A ballstick-specific section is shown in the **Properties** tab of the inspector.
 3. Set **Bond width** (thickness of the bond sticks, in Å) and **Atom radius** (radius of the atom spheres)
-   to `0.4`. The model becomes stubby.
+   to `0.4`. The sticks and spheres become thicker and more compact.
 4. Enable **Show ring** to display a plate on the aromatic ring of Phe3.
 
     ![The Ball and stick section of the inspector. Bond width and Atom radius set to 0.4, Show ring enabled](../../../assets/images/tutorials/basic/renderers/5-inspector.webp){ width="316" .on-glb }

@@ -83,7 +83,7 @@ and its row in the Camera panel gets a link icon (the file path is shown in **So
   with other scenes is overwritten as well.
 
 The current view can also be written to a `.cam` file with **Save current view...** in the File menu
-(→ [File menu](../menu/file.md)). In this case, no camera is added to the scene and no link to the file is made.
+(→ [File menu](../menu/file.md)). In this case, no camera is added to the scene and no link to the file is created.
 
 ## Visibility flags
 
@@ -96,7 +96,7 @@ whether it is included in the camera, and the eye button specifies whether it is
 
 - **Capture**: Includes all rows and records the current show / hide state of the scene (the view is not changed).
 - **Clear**: Clears the visibility flags.
-- Changes take effect on the spot, and each change is undone with a single Undo.
+- Changes take effect immediately.
 
 ## See also
 

@@ -11,8 +11,8 @@ This menu switches which window is brought to the front.
 
 | Item | Description | Shortcut |
 |---|---|---|
-| Main Window | Brings the main window to the front. If it is minimized or hidden, it is restored. | |
-| Rendering Window | Brings the rendering window to the front. If it is not open, it is opened first and then brought to the front. | |
+| Main Window | Restores and focuses the main window. | |
+| Rendering Window | Opens (if closed) and focuses the rendering window. | |
 
 !!! note "Differences between operating systems"
     On macOS, the menu bar belongs to the OS (shared by the whole application), so this menu
@@ -24,7 +24,7 @@ This menu switches which window is brought to the front.
 
 !!! info "Not the same as the CueMol2 Window menu"
     The CueMol2 Window menu (Show/Hide Topbar / Clear log contents / Restore default panel location)
-    was removed because it does not correspond to the CueMol3 UI layout. The CueMol3 Window menu
+    was removed because it no longer matches the CueMol3 UI layout. The CueMol3 Window menu
     is a new menu dedicated to switching windows
     (→ [Merged, renamed and removed features](../changes/features.md)).
 

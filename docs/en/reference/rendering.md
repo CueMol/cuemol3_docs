@@ -283,7 +283,7 @@ Some of the common properties on the Renderer side need attention in how they ar
     Renderers with the same edge-line settings (type, thickness, color) form one group with
     a single outer outline, and no lines are drawn where they overlap.
     **Edges** also draws the inner crease lines in addition to the outline.
-    Edge lines are also drawn in the molecular view, and are adjusted to look as similar as possible
+    Edge lines are also drawn in the molecular view, and are adjusted to look as similar as possible.
 
 ## Rendering from the command line
 

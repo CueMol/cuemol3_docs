@@ -98,8 +98,7 @@ The Style selected in the Render tab is **loaded as a template**, and its conten
 
 !!! note "Edits are saved in the scene"
     Edits in the Detail tab are saved in the scene, like the other rendering settings
-    (→ [Saving settings](rendering.md#saving-settings)). An unedited style is rendered through
-    exactly the same path as before this feature existed.
+    (→ [Saving settings](rendering.md#saving-settings)).
 
 ![The Detail tab. The style has been edited, so Style shows Edited. The first layer under Layers is open](../../assets/images/reference/rendering-npr/detail.webp){ width="260" .on-glb }
 

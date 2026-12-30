@@ -5,19 +5,19 @@
 The **macOS (Apple Silicon)** and **Windows (x64)** versions of CueMol3 can check for new releases and replace themselves from within the app. For the Linux version, download the new release assets and reinstall
 (→ [Download](index.md#download)).
 
-!!! warning "From 2.3.21.544 or earlier, install manually once"
-    In-app updating was introduced in 2.4.0.546. CueMol3 2.3.21.544 and earlier do not have this mechanism, so [install manually](macos.md) a build of 2.4.0.546 or later once. Subsequent releases can be installed from within the app.
-
-!!! warning "On Windows, install manually once from 2.4.1.547 or earlier"
-    In-app updating on Windows was introduced in 2.4.2.550. [Install manually](windows.md) a build of 2.4.2.550 or later once. Subsequent releases can be installed from within the app.
+!!! warning "Manual installation required once for older versions"
+    In-app updating was introduced in **2.4.0.546** on macOS and **2.4.2.550** on Windows.
+    If you are running **macOS 2.3.21.544 or earlier** or **Windows 2.4.1.547 or earlier**,
+    manually install a newer build once (→ [macOS](macos.md) / [Windows](windows.md)).
+    Subsequent releases can be installed from within the app.
 
 ![The new-release notification, with the Release Page and Update buttons](../../assets/images/install/update/available.webp){ width="341" .on-glb }
 
 ## Checking for new releases
 
-- **Automatic check**: Shortly after launch, CueMol3 checks GitHub for a new release. If one exists, a notification is shown. While the app stays open, it checks again once a day has passed since the last check. It also checks when **Settings &gt; General &gt; Updates** is opened. If the check fails (for example, when offline), nothing is shown. The check can be turned off with **Check for Updates Automatically** in **Settings &gt; General &gt; Updates** (ON by default).
+- **Automatic check**: Shortly after launch, CueMol3 checks GitHub for a new release. If one exists, a notification is shown. While the app stays open, it checks again once a day has passed since the last check. It also checks when **Settings &gt; General &gt; Updates** is opened. If an automatic check fails (for example, when offline), nothing is shown. The check can be turned off with **Check for Updates Automatically** in **Settings &gt; General &gt; Updates** (ON by default).
 - **Manual check**: Use **Check for Updates...** in the application menu (the **Help** menu on Windows), or **Check Now** in **Settings &gt; General &gt; Updates**, to check at any time. If you are already running the latest version, this is indicated.
-  An update hidden by closing its notification is shown again by **Check for Updates...**.
+  If you dismiss an update notification, running **Check for Updates...** displays it again.
 
 If a newer release is found while a downloaded version has not yet been installed, the newer one replaces it.
 
@@ -42,15 +42,14 @@ On Linux, **Help &gt; Check for Updates...** is also present, but it only displa
 
     ![The notification shown at startup after the update](../../assets/images/install/update/updated.webp){ width="352" .on-glb }
 
-If the new version fails to start, the original version is restored and restarted, and a notification reports this. The restored version is not offered again by the automatic check.
+If the new version fails to start, the original version is restored and restarted, and a notification reports this. The failed version is not offered again by the automatic check.
 
 Release assets fetched by the app do not get the quarantine attribute, so the [first-launch warning](macos.md#working-around-the-first-launch-warning) does not appear.
 
 ### On Windows
 
 On Windows, an administrator permission prompt (UAC) appears for each update. The prompt shows
-`CueMol3 Updater.exe` (publisher: unknown); allow it. If it is not allowed, the update is
-cancelled and the original version restarts. Release assets fetched by the app do not trigger the
+`CueMol3 Updater.exe` (publisher: unknown); allow it. If you decline the prompt, the update is canceled and the original version restarts. Release assets fetched by the app do not trigger the
 [SmartScreen warning](windows.md#working-around-the-first-run-warning).
 
 ### When Update is not shown
@@ -62,9 +61,9 @@ In the following cases the app cannot be replaced in place, so **Update** is not
   Move `CueMol3.app` to the `Applications` folder and launch it from there.
 - The app is running from a location other than where the installer installed it, or the installation record cannot be found or read (Windows)
 
-The reason the app cannot be replaced is shown on the spot.
+The reason is displayed in the notification or Settings row.
 
-### If the update does not go well
+### If an update fails
 
 When the update cannot be offered or did not complete, the reason is followed by the location of the log file and **Show Log**. Clicking **Show Log** shows the log file (`updater/swap.log` in the app's data folder) in the file manager. When reporting a problem, attach this file.
 

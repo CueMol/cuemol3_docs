@@ -12,8 +12,8 @@ Output high-quality images and movies, and export the scene to various file form
 | Movie rendering... *(renamed in CueMol3)* | Opens the rendering window in **movie (Movie) mode**. | |
 
 !!! info "Changes from CueMol2"
-    In CueMol2, these were separate windows named after the Renderer: "POV-Ray rendering..." and
-    "Animation rendering...". In CueMol3 they are merged into a single **rendering window**,
+    In CueMol2, these were separate windows ("POV-Ray rendering..." and
+    "Animation rendering..."). In CueMol3 they are merged into a single **rendering window**,
     and the menu items now represent the **type of output** (still image / movie).
     The rendering backend is selected in the window (the default is Umbreon, the built-in ray tracer).
 
@@ -35,10 +35,8 @@ Writes the current scene to various file formats. Select the format from the sub
 | Metasequoia (MQO)... | Writes a Metasequoia object file (`.mqo`). |
 
 !!! note "When some items are not displayed"
-    Items for exporters that are not built into the library in use are
-    **hidden from the submenu** by a check at startup. The distributed builds include Umbreon,
-    but if you build CueMol yourself without enabling `HAVE_UMBREON`,
-    **Umbreon ray-traced image...** is not displayed.
+    Exporters not compiled into the build are **hidden from the submenu** at startup.
+    The distributed builds include Umbreon.
 
     Export to LuxRender / Warabi / raw format / QSL, which was available in CueMol2, is not provided in CueMol3.
 

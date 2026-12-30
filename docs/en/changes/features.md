@@ -30,7 +30,7 @@ These features are still available, but their names or locations have changed.
 | Window &gt; Show/Hide Topbar | It does not fit the CueMol3 screen layout | The toolbar is always shown. |
 | Window &gt; Clear log contents | Same as above | The log in the Output panel is cleared when the application is restarted. |
 | Window &gt; Restore default panel location | Same as above | Switch the panel layout with the activity bar. |
-| Window &gt; Panels submenu | Same as above. Side panels switch by group, so there is no place for showing or hiding individual panels. | Same as above |
+| Window &gt; Panels submenu | Same as above. Side panels switch by group rather than being toggled individually. | Same as above |
 | Tools &gt; Molecular surface generation with MSMS | The route using the external MSMS binary was not in use | Use **Tools &gt; Mol surface generation...** (built-in SES generation). |
 | Hierarchical editor in the selection panel (Hierarchical / Terminal / Around-Expand) | Writing selection expressions directly covers most uses | The selection expression field in the Selection panel, or tree selection in the Mol Struct panel |
 | Key binding customization | A decision not to port the UXP implementation as it was | Cannot be changed at present. |
@@ -46,10 +46,10 @@ These features are still available, but their names or locations have changed.
 | Tools &gt; Performance measure | Same as above |
 | MolClient (generating a molecule from SMILES) | It requires an external MolServer (XMLRPC) |
 | Export to QSL (lightweight scene) format | Removed from CueMol itself. |
-| Export to LuxRender / LuxCore / Warabi / raw formats | Not included in the CueMol3 Export scene (still available in CueMol2). |
+| Export to LuxRender / LuxCore / Warabi / raw formats | Not included in the **Rendering &gt; Export scene** submenu in CueMol3 (still available in CueMol2). |
 | Coloring by script (Script coloring) | It could not be selected or created from the UI in CueMol2 either |
 | Mouse preset selection | Its role overlaps with the pointing device setting → [Mouse and trackpad input](../ui/mouse-input.md) |
-| HiDPI switching / UI language setting | CueMol3 has no corresponding processing |
+| HiDPI switching / UI language setting | Not supported in CueMol3. |
 | Writing RMSD information of molecular superposition to a file | The RMSD can be checked in the log of the Output panel |
 
 ## Features not yet implemented

@@ -47,11 +47,10 @@ Even when **Embed possible** is OFF, the following Objects are embedded.
 
 Other Objects are saved as references to their original files. If an original file is moved or deleted,
 that Object cannot be loaded when the scene is opened. Turning **Embed possible** ON embeds
-all Objects, so the scene can be carried around as a single scene file.
+all Objects, making the scene portable as a single self-contained file.
 
 Embedded data is written together after the XML of the scene file. **Compression** and
 **Enable text encoding** apply only to this embedded data; the XML part is written as is.
-In a scene with no data to embed, these two settings do not affect the result.
 
 ## Compatibility
 
@@ -72,7 +71,7 @@ QDF0
     Compression and text encoding are not supported, so choosing **Ver 2.2 or later** makes
     **Compression** and **Enable text encoding** unavailable, and the scene is saved without compression or encoding.
 
-A scene file saved with **Ver 3.0 or later** cannot be opened by CueMol2 versions earlier than 3.0.3.565.
+A scene file saved with **Ver 3.0 or later** cannot be opened by CueMol3 versions earlier than 3.0.3.565 or by CueMol2.
 To open it in an old CueMol2, save it with **Ver 2.3 or later** or an earlier setting.
 
 !!! warning "Scenes with embedded density maps"

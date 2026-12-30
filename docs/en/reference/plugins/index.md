@@ -28,8 +28,6 @@ their descriptions begin with *Experimental.*
     **Get PDB** (File &gt; Get PDB... and the toolbar button) and
     **Sequence Panel** (the Sequence tab in the bottom panel) are also plugins internally,
     but they cannot be toggled, so they do not appear in the Installed list.
-    They take the form of plugins only to keep each feature in one place;
-    they are not meant to be removable.
 
 ## How settings are saved
 

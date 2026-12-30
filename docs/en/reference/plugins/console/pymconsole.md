@@ -35,7 +35,7 @@ The prompt is `PyM&gt;`.
 
 - The behavior of ++tab++ follows PyMOL. It does not complete when the command name is already settled,
   and falls back to file name expansion when nothing matches.
-- Confirming a Japanese input conversion with ++enter++ does not run the command.
+- Confirming an IME composition with ++enter++ does not run the command.
 - A line written in the form of a Python function call, such as `util.cbag('ligand')` or `movie.rock(10)`,
   is run as the command with the same arguments (`util.cbag ligand`). `cmd.<name>(...)` is run as
   the command `<name>`.
@@ -107,7 +107,7 @@ The arguments of each command can be checked with `help <command>`.
 - The molecular surface (`show surface`) is computed from proteins and nucleic acids. Ligands and water are not covered.
   `hide surface, sel` only removes the display; the shape of the surface does not change. `show dots` draws the molecular surface as dots.
 - Display names follow PyMOL. PyMOL's `cartoon` is CueMol's ribbon, and PyMOL's
-  `ribbon` is a display that connects Cα atoms with straight lines (tracestick).
+  `ribbon` is rendered as a chain of spheres and cylinders connecting Cα atoms (tracestick).
 - `save` decides the format by the extension. Molecules (optionally only the selected part) are saved as
   `.pdb` / `.sdf` / `.mol` / `.pqr`, scenes as `.qsc`, and views as `.png` / `.pov` / `.stl`.
 - `ray` draws the view with [rendering](../../rendering.md) (GI). It can be stopped with **Stop** while running,

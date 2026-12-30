@@ -9,7 +9,7 @@ for details of each menu item, see the [Menu reference](../menu/index.md).
 ## 1. Launch CueMol3
 
 Launching CueMol3 opens a single window.
-Scenes are lined up as **tabs** at the top of the window.
+Scenes appear as **tabs** across the top of the window.
 
 ![CueMol3 window right after launch (empty scene)](../../assets/images/getting-started/quick-tour/1-startup.webp){ .on-glb }
 
@@ -37,7 +37,7 @@ display method, drawing bonds as lines only, and is well suited for getting an o
 ![1CRN loaded with simple](../../assets/images/getting-started/quick-tour/2-loaded-simple.webp){ .on-glb }
 
 In addition to coordinates, electron density maps (cif.gz from RCSB, MTZ from EBI) can also be fetched.
-A download can be interrupted with Cancel in the progress dialog. To open a local file,
+You can cancel a download with **Cancel** in the progress dialog. To open a local file,
 use **File &gt; Open File...** (the same options dialog appears).
 
 ## 3. Adjust the display
@@ -104,7 +104,7 @@ in the molecular view immediately, and can be undone with ++cmd+z++ / ++ctrl+z++
 
 ### Change the colors
 
-Colors are set in the **Explorer &gt; Color** panel in the left side panel. Coloring can be set
+Colors are set in **Explorer &gt; Color** in the left side panel. Coloring can be set
 for each Renderer or on the molecular Object. The default color of a Renderer refers to
 the color of the Object (`$molcol`), so recoloring the Object is reflected in all
 Renderers that refer to it. Here, recolor the Object.
@@ -118,7 +118,7 @@ Renderers that refer to it. Here, recolor the Object.
     ![Coloring menu](../../assets/images/getting-started/quick-tour/3-coloring-menu.webp){ width="196" .on-glb }
 
 The ribbon is recolored in rainbow colors from the N-terminus to the C-terminus, and the carbon atoms of the ballstick
-follow. Coloring comes in several kinds, such as Paint / CPK / B-factor / electrostatic potential
+follow. Several Coloring modes are available, including Paint, CPK, B-factor, and electrostatic potential
 (→ [Coloring](../reference/coloring.md)).
 
 ![Object Coloring set to Rainbow coloring, with the ribbon and the ballstick carbons following](../../assets/images/getting-started/quick-tour/3-styled.webp){ .on-glb }
@@ -141,8 +141,8 @@ There are two ways, depending on the purpose.
 
 ### Export the screen as is
 
-Choose **Rendering &gt; Export scene &gt; PNG image...** to specify the destination, size, DPI, and background transparency
-and write out a PNG.
+Choose **Rendering &gt; Export scene &gt; PNG image...** to specify the destination, size, DPI, and background transparency,
+and save a PNG file.
 
 ![PNG options dialog](../../assets/images/getting-started/quick-tour/4-png-options.webp){ width="360" .on-glb }
 

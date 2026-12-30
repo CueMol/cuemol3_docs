@@ -46,7 +46,7 @@ created automatically.
 - The eye icon temporarily hides only the measurement display.
 - Select the row and press **Delete** to remove all measurements at once (can be undone)
 
-Opening the **option knob** of the Measure group in the tool palette lets you choose
+Opening the **option handle** of the Measure group in the tool palette lets you choose
 the **label set** to which labels are added. Each set becomes a separate
 atomintr Renderer, so interactions can be grouped, for example as "active-site distances" or "coordination bonds",
 and shown, hidden or deleted group by group.

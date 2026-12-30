@@ -27,15 +27,10 @@ Shows the contents of the scene as a tree. It corresponds to the workspace panel
 - **Node types**: scene / Object / Renderer / Renderer group
 - **Toggling visibility**: The eye icon on each row shows or hides it.
   A row that is not drawn because a parent node is hidden has a grayed-out icon.
-- **Selection**: Click to select; ++cmd++ / ++ctrl++ + click selects multiple rows.
-  ++shift++ + click selects a range from the previously selected row, **in the order rows appear on screen**
-  (the contents of collapsed nodes are not included). The anchor does not move, so repeated
-  ++shift++ + click extends or shrinks the range from the same anchor. ++shift++ + ++cmd++ / ++ctrl++ + click
-  adds a range without replacing the current selection.
-- **Keyboard**: ++up++ / ++down++ move one row at a time, and ++home++ / ++end++ move to the first / last row.
-  Adding ++shift++ extends the selected range, and ++shift++ + ++cmd++ / ++ctrl++ extends it
-  in addition to the current selection. ++left++ / ++right++ collapse / expand a row;
-  when it cannot be collapsed or expanded any further, the focus moves to the parent row / the first child row.
+- **Selection**: Click, ++cmd++ / ++ctrl++ + click, or ++shift++ + click for single, multiple, or range selection
+  (collapsed nodes' contents are excluded).
+- **Keyboard**: Arrow keys and ++home++ / ++end++ move rows (with ++shift++ to extend the selection);
+  ++left++ / ++right++ collapse or expand rows.
 - **Renaming**: Press ++f2++ or choose **Rename...** from the context menu to edit the name in place.
   ++enter++ or moving the focus away confirms, and ++esc++ cancels. Clicking a row only selects it
   and does not start editing the name.
@@ -47,7 +42,7 @@ The toolbar at the top of the panel has **Add** / **Focus** / **Delete** / **Pro
 Property is unavailable while multiple nodes are selected. **Focus** fits all selected nodes in the view
 (for a molecule Object, it fits the atoms drawn by the displayed Renderers; for a density map Object, the displayed contours;
 even for something small, the width of the view is not made narrower than 15 Å), and
-**Delete** removes all selected nodes and can be undone in one step with a single Undo. The ++delete++ / ++backspace++ keys do the same.
+**Delete** removes all selected nodes. The ++delete++ / ++backspace++ keys do the same.
 
 #### Main context menu operations
 
@@ -72,7 +67,6 @@ to choose the Renderer type and target.
 
 - Choosing a **preset** creates a group of several predefined Renderers at once.
 - Creation is performed **immediately with default values**; fine adjustments are made afterwards in the inspector.
-  To cancel, use Undo.
 
 ### Color panel
 
@@ -87,17 +81,14 @@ Rainbow / Potential / Multi-gradient).
 | Solid | Specifies a single default color. |
 | Paint | Specifies pairs of a selection and a color in a table. Rows can be added, deleted, cleared and reordered, and Cut / Copy / Paste are available. |
 | CPK | Color for each element (C / N / O / S / P / H / others) |
-| Rainbow | Mode, quantity to vary, start and end hue, brightness, saturation |
+| Rainbow | Mode, quantity to vary (residue number, chain, etc.), start and end hue, brightness, saturation |
 | B-factor | Mode (B-factor / occupancy / distance), lower and upper colors, lower and upper values (editable only when Auto is set to Manual) |
-| Electrostatic potential | Target potential map, whether to color by SAS, low / middle / high values and colors |
+| Electrostatic potential | Target potential map, whether to color at the solvent-accessible surface (SAS), low / middle / high values and colors |
 | Multi-gradient | Edit the stops (color breakpoints) directly on the map histogram and the gradient bar. |
 
-The Paint table supports multiple selection. ++cmd++ / ++ctrl++ + click adds a row to or removes it from the selection,
-and ++shift++ + click selects a range. Delete, Cut and Copy apply to all selected rows.
+The Paint table supports multiple selection (Delete, Cut, and Copy apply to all selected rows).
 Reordering (Move up / Move down) is available when exactly one row is selected.
-Rows can also be reordered by dragging. Dropping a row below the last row moves it to the end.
-Rows can also be moved and selected with the same keys as the scene tree (++up++ / ++down++ / ++home++ / ++end++ and
-their combinations with ++shift++).
+Rows can also be reordered by dragging; dropping a row below the last row moves it to the end.
 
 The toolbar above the table has four buttons: add a row (**Add**), reorder (**Move up** / **Move down**), and
 delete (**Delete**). **Delete all** and **Cut** / **Copy** /
@@ -105,14 +96,10 @@ delete (**Delete**). **Delete all** and **Cut** / **Copy** /
 the ++delete++ / ++backspace++ keys. The boundary between the Selection column and the Color column
 can be dragged to change the column width.
 
-Clicking a row only selects it. To edit a cell, start with any of double-clicking the cell, ++enter++,
-++f2++, or **Edit selection...** in the right-click menu, and confirm with ++enter++ or cancel with
-++esc++. For colors, click the color swatch to open the color picker.
+Clicking a row only selects it. Edit a cell by double-clicking it, pressing ++enter++ or ++f2++,
+or choosing **Edit selection...** from the right-click menu.
 Because the displayed rows have no text input field, ++cmd+c++ / ++cmd+v++ / ++cmd+z++ act on
 **rows**, not on text.
-
-A Paint Cut can be undone in one step with a single Undo. Paste is unavailable when the clipboard is empty.
-Pasted rows keep the order in which they were copied.
 
 ### Camera panel
 
@@ -165,15 +152,14 @@ Controls the viewpoint numerically. It corresponds to the fake dial (View panel)
 |---|---|
 | Rotation | Rotation about X / Y / Z. Dragging rotates relatively. |
 | Translation | Translation |
-| Zoom / Slab | Zoom, slab (width of the visible depth), **Slab caps** (caps the cross sections cut by the front plane of the slab. → [Slab caps](../reference/renderers/common.md#slab-caps)), distance |
+| Zoom / Slab | Zoom, slab (width of the visible depth), **Slab caps** (caps the cross sections cut by the front plane of the slab. → [Slab caps](../reference/renderers/common.md#slab-caps)), camera distance (Dist) |
 | Projection | Projection mode (Perspective / Orthographic) and the center mark |
 
 - **Slab** can be widened up to 10000 Å regardless of the camera distance (**Dist**). Even a deep structure, such as
-  a large cryo-EM complex, can be put in the slab whole. Changing Slab does not change Dist.
+  a large cryo-EM complex, fits entirely within the slab. Changing Slab does not change Dist.
 - When the view is fitted with **Focus** or the like and the depth of the target exceeds twice Dist, Dist is widened
   so that the whole target stays in front of the camera.
-- Dragging the number of **Zoom** / **Slab** / **Dist**, or pressing its arrows, raises or lowers the current value by
-  that amount. Dragging to the right lowers Zoom and Slab, and raises Dist. A typed value is set as typed.
+- Dragging the **Zoom**, **Slab**, or **Dist** value (or clicking its arrows) adjusts the current value continuously or step by step. Dragging to the right lowers Zoom and Slab, and raises Dist. A typed value is set as typed.
 
 !!! note
     Changes of the view are not subject to Undo.
@@ -196,7 +182,7 @@ buttons. Double-clicking a row or pressing **Style entries** opens the list of s
 
 In addition to the above, the right-click menu offers copy &amp; paste, loading, reloading and saving style files
 (**Style file**), and toggling read-only (**Read-only**). The `global` style sets
-cannot be copied, deleted, saved or toggled read-only.
+cannot be copied, deleted, or saved, and their read-only state cannot be changed.
 
 - The style sets bundled with the app and those loaded from `~/.cuemol/styles/` are read-only.
   The `user` style set can be edited and is saved when CueMol3 quits.

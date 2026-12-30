@@ -88,7 +88,7 @@ The list mainly includes the following.
 - Named selections that could not be created (those whose name is already used by a selection in CueMol, and those that would also select atoms of another Object)
 - Per-atom and per-bond settings (such as `cartoon_transparency`), and settings that change the appearance
 
-If an Object cannot be loaded, only that Object is skipped and the rest is loaded. When the whole file
+If an Object cannot be loaded, it is skipped and the remaining Objects are loaded. When the whole file
 cannot be read, an **Open Scene failed** error is shown.
 
 ## Limitations

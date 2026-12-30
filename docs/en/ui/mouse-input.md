@@ -13,10 +13,6 @@ These are the operations when the **Navigate** tool (the default) is selected in
 | Left drag | Rotate |
 | Wheel | Zoom |
 
-!!! info "Change from CueMol2: the wheel zooms"
-    For a while during the migration, the wheel was assigned to translation.
-    It has now been restored to **wheel = zoom**.
-
 ## Pointing device setting
 
 ![Settings &gt; Input &gt; Mouse &amp; Navigation, with the Pointing device row at the top](../../assets/images/ui/mouse-input/settings-mouse-navigation.webp){ width="975" .on-glb }

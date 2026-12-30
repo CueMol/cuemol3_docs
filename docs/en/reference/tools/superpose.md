@@ -14,7 +14,7 @@ Superpose two molecules. Open the **Molecular superposition** dialog with **Tool
 
 | Method | Applies to | Characteristics |
 |---|---|---|
-| **US-align** (default) | Proteins and nucleic acids (RNA / DNA) | Automatically matches the structurally similar parts and superposes them. No need to worry about the selection ranges. |
+| **US-align** (default) | Proteins and nucleic acids (RNA / DNA) | Automatically matches the structurally similar parts and superposes them. Selection ranges do not need to match manually. |
 | **SSM** | Proteins only | Automatically determines the corresponding parts from the secondary structure and superposes them. |
 | **LSQ** | Any molecule | Pairs the selected atoms in order and superposes them by least squares. The atoms to superpose must be specified correctly. |
 
@@ -39,7 +39,7 @@ Secondary Structure Matching (SSM) determines similar parts from the secondary s
 
 ### LSQ
 
-Superposes by least squares (Least Square Fitting). It works with any molecule, but the Selection of the Reference and the Moving molecule must be specified with the following points in mind.
+Superposes by least squares (least-squares fitting). It works with any molecule, but the Selection of the Reference and the Moving molecule must be specified with the following points in mind.
 
 - The number of selected atoms is the same in both molecules
 - The corresponding parts of each molecule are selected (e.g. `name CA` over the same residue range)

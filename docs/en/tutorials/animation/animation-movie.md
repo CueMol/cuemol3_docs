@@ -108,7 +108,7 @@ You now have a 10-second animation: the molecule makes one turn (5 s), the view 
 retinal ballstick appears (2 s). The target Renderer of Show is not displayed before its strip.
 
 There are also **Slide in / Slide out**, which bring objects in and out with a movement from off-screen
-(→ [SlideInOutAnim](../../reference/animation/slideinout.md)). To leave a span with no elements placed, secure the length with the do-nothing **No operation** element.
+(→ [SlideInOutAnim](../../reference/animation/slideinout.md)). To leave a pause with no active animations, insert a **No operation** element of the desired duration.
 
 ## 7. Add morphing
 

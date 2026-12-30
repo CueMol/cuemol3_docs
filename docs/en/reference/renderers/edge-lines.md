@@ -26,7 +26,7 @@ None
 :   No edge lines (default)
 
 Edges
-:   Draws edge lines.
+:   Draws edge lines along outlines as well as internal creases and sharp corners.
 
 Silhouette
 :   Draws silhouette lines. Lines are drawn only along the outline.

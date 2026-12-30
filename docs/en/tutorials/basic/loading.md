@@ -45,7 +45,7 @@ The molecule is displayed as a line drawing (stick model).
 Commonly used display styles include the following.
 
 simple
-:   Line-drawing stick model. Second fastest after trace. Suited to viewing details
+:   Line-drawing stick model. Fastest after trace; suited for viewing atomic details
 
 trace
 :   Line-drawing Cα trace (for proteins) or phosphorus-atom trace (for nucleic acids).
@@ -58,7 +58,7 @@ cpk
 :   CPK model, also called a space-filling model
 
 tube
-:   Tube model of the main chain. A kind of extension of trace
+:   A smooth tubular model of the main chain
 
 ribbon / cartoon
 :   The so-called ribbon model. cartoon draws helices as cylinders
@@ -96,7 +96,7 @@ Look at the loaded molecule from various directions.
 
 1. **Left-drag** on the molecular view. The molecule rotates in the direction of the drag.
 2. Turn the **wheel** to zoom the display in and out.
-3. In the **Explorer &gt; View** panel in the left side panel, click the **Zoom** value under.
+3. In the **Explorer &gt; View** panel in the left side panel, click the **Zoom** value under
    **Zoom / Slab**, enter `40`, and press ++enter++. Zoom is set to 40.
 
     ![Zoom in the View panel](../../../assets/images/tutorials/basic/loading/2-view-zoom.webp){ width="304" .on-glb }
@@ -124,7 +124,7 @@ item of the View panel, see [Side panels](../../ui/side-panels.md).
 
 ### Show atom names and information
 
-Click at an atom's position to show the name of that atom in the molecular view
+Click an atom to show its name label in the molecular view
 (click again to hide it).
 
 ![The name is shown for the clicked atom](../../../assets/images/tutorials/basic/loading/2-atom-label.webp){ width="400" .on-glb }

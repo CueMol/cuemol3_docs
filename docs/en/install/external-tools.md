@@ -18,8 +18,6 @@ Settings does not open as a separate window. It opens as a **tab** in the conten
 | Windows / Linux | **Edit &gt; Options** (++ctrl+k++) |
 | All | Gear icon at the bottom of the activity bar on the far left |
 
-If a Settings tab is already open, that tab becomes active.
-
 ## External tools and settings
 
 ### Display &gt; Rendering
@@ -34,7 +32,7 @@ Tools used by the rendering window.
 
 | Setting | Target | Purpose |
 |---|---|---|
-| POV-Ray Executable | POV-Ray itself | Ray tracing with the POV-Ray backend |
+| POV-Ray Executable | POV-Ray executable | Ray tracing with the POV-Ray backend |
 | POV-Ray Include Directory | Directory of the standard POV-Ray include files | Same as above |
 | blendpng Executable | blendpng | Layer compositing of rendering results with the POV-Ray backend |
 | ffmpeg Executable | ffmpeg | Encoding of movie output. Required regardless of the backend. |
@@ -45,18 +43,17 @@ Used for the electrostatic potential map calculation (**Tools &gt; APBS elepot c
 
 | Setting | Purpose |
 |---|---|
-| APBS Executable | Path to APBS itself |
+| APBS Executable | Path to the APBS executable |
 | pdb2pqr Executable | Path to pdb2pqr (assigns charges and radii) |
 | pdb2pqr Force Field | Default force field used by pdb2pqr |
 
 !!! warning
-    If the paths to APBS and pdb2pqr are not set, the **Start** button in the APBS dialog cannot be pressed.
+    If the paths to APBS and pdb2pqr are not set, the **Start** button in the APBS dialog is disabled.
 
 ## Specifying paths
 
 Each input field has a file selection button. Use the button to choose a file (or a directory
 for POV-Ray Include Directory), or type the path directly.
-Settings are persisted in the application and kept the next time you start it.
 
 ## What is bundled
 

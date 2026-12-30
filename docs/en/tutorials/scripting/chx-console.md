@@ -43,7 +43,7 @@ distance :BTN@O3 :43@OH
 view :BTN :<5
 ```
 
-![After running the commands in 2.](../../../assets/images/tutorials/scripting/chx-console/2-figure.webp){ .on-glb }
+![After running the commands in Step 2](../../../assets/images/tutorials/scripting/chx-console/2-figure.webp){ .on-glb }
 
 | Command | Result |
 |---|---|
@@ -89,11 +89,11 @@ are skipped with a warning like this, and the rest of the script runs. On the ot
 and syntax errors (such as a typo like `colr`), produce an error and stop the script there.
 For the list of supported commands, see [ChX console](../../reference/plugins/console/chx_console.md#supported-commands).
 
-Hydrogen bond candidates are shown in 5. with the Interaction tool in the GUI.
+Hydrogen bond candidates are shown in Step 5 with the Interaction tool in the GUI.
 
 ## 4. Collect the commands in a script
 
-Save the commands from 2. and 3. in a text file named `binding-site.cxc`
+Save the commands from Steps 2 and 3 in a text file named `binding-site.cxc`
 (here it is placed in the home directory). Everything from `#` to the end of the line is a comment.
 
 ```

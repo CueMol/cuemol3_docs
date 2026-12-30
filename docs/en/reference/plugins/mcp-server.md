@@ -21,7 +21,7 @@ The settings are in **Settings &gt; Plugins &gt; MCP Server**.
 |---|---|---|
 | Accept connections | ON | Accepts connections. Turning it OFF closes the port (MCP stays in the status bar, and you can turn it back ON from there). |
 | Clients | — | **Connect a client...** opens the dialog for registering a client (see [Registering a client](#registering-a-client)). |
-| Port | 27182 | The port to listen on (1024-65535). The value is applied when you press ++enter++ or move focus away (++esc++ restores the original value). A value out of range shows an error and is not applied. The listening state is shown below the field, and when the value is not the default you can restore it with **Reset to 27182**. After changing it, register the client again. |
+| Port | 27182 | The port to listen on (1024-65535). When the value is not the default, you can restore it with **Reset to 27182**. After changing it, register the client again. |
 | Token | — | **New token...** regenerates the token used for connections (see [Registering a client](#registering-a-client)). |
 
 ## MCP in the status bar
@@ -124,7 +124,7 @@ Claude Desktop. The `"command"` is a macOS example; the path of tritium_cli can 
   is running (`CueMol is busy`).
   If the client cancels a call, the running operation stops as well.
 - While a call is running, the target scene cannot be edited in the GUI (changing the view is possible).
-- Errors are returned in a form the client can read (`{ok: false, error}`).
+- Errors are returned as `{ok: false, error}`.
 
 !!! note "Argument names changed in 2.4.0.546"
     Coloring and Paint operations (`add_paint` / `set_paint` / `clear_paint` / `set_default_color` /
@@ -134,7 +134,7 @@ Claude Desktop. The `"command"` is a macOS example; the path of tritium_cli can 
 
 ## Security
 
-- The server listens only on `127.0.0.1` (inside this computer).
+- The server listens only on `127.0.0.1` (localhost).
 - A token is required to connect. The token is stored in CueMol3's user data folder as a file
   readable only by the user.
 - Requests from web pages are rejected.

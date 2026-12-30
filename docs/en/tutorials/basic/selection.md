@@ -5,7 +5,7 @@
 In CueMol, to operate on part of a molecule (for example, to change the display
 style of only that part or to color it), first **select** that part and then
 apply the operation. There are several ways to make a selection, and this page
-practices them together.
+walks through each of them.
 It uses `lysozyme` from the previous page ([Loading and displaying a structure](loading.md)).
 
 !!! abstract "About this tutorial"
