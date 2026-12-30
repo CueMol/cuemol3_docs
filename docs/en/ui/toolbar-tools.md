@@ -85,10 +85,10 @@ Measurements can span multiple molecules.
 
 ### Add Bond tool
 
-Clicking 2 atoms **in the same molecule** in turn adds a bond. The addition can be undone with Undo.
+Click 2 atoms **in the same molecule** to add a bond.
 
 Opening the option handle of the group shows a list of the non-standard bonds of that molecule,
-and each row can be deleted. Even when several bonds are deleted together, a single Undo restores them.
+and each row can be deleted.
 
 !!! info "Replaces the CueMol2 Mol bond editor"
     In CueMol2, a modal dialog was opened from the Tools menu, and atom IDs were entered into the input fields

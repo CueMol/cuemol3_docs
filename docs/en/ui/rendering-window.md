@@ -92,8 +92,8 @@ each with its own dropdown, and usually choosing here is all you need to do.
 The accordion below lists the individual settings. For details and default values, see
 [Rendering](../reference/rendering.md).
 
-For Umbreon (NPR), a **Hatching** section is added at the top, where you specify the drawing feel (Style), the
-combination of ink and paper (Coloring), and the density and thickness of lines and dots. Global Illumination
+For Umbreon (NPR), a **Hatching** section is added at the top, where you choose the drawing style (**Style**), the
+ink and paper colors (**Coloring**), and the density and thickness of lines and dots. Global Illumination
 is no longer available under Lighting in Quality. For the **Detail** tab, which allows finer adjustment, see
 [NPR](../reference/rendering-npr.md).
 

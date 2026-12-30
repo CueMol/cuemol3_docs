@@ -29,7 +29,7 @@ CueMol3 drops "everything is a modal dialog" and **chooses the location accordin
 | Options in the middle of an open or save flow | **Modal dialog** (as before) | Format options when opening a file, options when saving a scene |
 | A one-time confirmation or a destructive operation | **Modal dialog** (as before) | Confirmation when closing an unsaved scene, deleting atoms |
 
-Modal dialogs have not been abolished entirely. They are still used **where interrupting the flow makes sense**.
+Modal dialogs have not been removed entirely. They are still used **when interrupting the flow makes sense**.
 
 ## Principle: create with default values, adjust afterwards
 
@@ -38,7 +38,7 @@ This is the central principle of CueMol3.
 In CueMol2, even creating a single Renderer required deciding every field in a dialog first.
 CueMol3 works as follows.
 
-1. Only **what is minimally required to create it** is asked, through a light UI (the Renderer type, the target Object, and so on).
+1. A lightweight UI asks only for the **minimum required information** (the Renderer type, the target Object, and so on).
 2. Everything else is **created immediately with default values**.
 3. Fine adjustments are made afterward in the inspector, **while watching the result**.
 4. If the result is not what you wanted, **Undo** (++cmd+z++ / ++ctrl+z++) reverts the whole creation.

@@ -35,10 +35,10 @@ The settings are in **Settings &gt; Plugins &gt; AI Agent** (this page appears w
 
 - Type an instruction such as "Load 1CRN and show it as a cartoon" in the input box and send it. By default, ++enter++ inserts a line break and ++cmd+enter++ / ++ctrl+enter++ sends (this can be swapped with **Pressing Enter** above).
 - While a task is running, **Send** changes to **Stop**, which stops it midway.
-- The **Model** at the top of the panel switches the model to use. It is the same setting as **Model** in Settings. The list shows only the models that can be used with the saved keys, among the providers whose API key is saved, and is updated immediately when a key is saved or cleared. The model cannot be switched while a task is running.
+- The **Model** at the top of the panel switches the model to use. It is the same setting as **Model** in Settings. The list shows only models from providers with a saved API key, and updates immediately when a key is saved or cleared. The model cannot be switched while a task is running.
   For each provider, the list shows candidates with a description of their use (GPT-6.x for OpenAI, Claude 5.x for Anthropic, and Gemini for Google), and **&lt;provider&gt;: other models** (the other chat models available with that key, newest first).
 - ++up++ / ++down++ recall previously sent instructions.
-- **One instruction is grouped into one Undo.** A single ++cmd+z++ undoes all the changes made by that instruction. The operations performed by an instruction are recorded in the [History panel of the Actions view](../actions.md).
+- **One instruction is grouped into one Undo.** The operations performed by an instruction are recorded in the [History panel of the Actions view](../actions.md).
     - If the scene is saved during an instruction, only the changes after the save can be undone (you cannot go back to before the save).
     - If an instruction operates on several scenes, each scene gets one Undo.
 - **Clear chat** at the top right of the panel clears the conversation.
@@ -83,11 +83,11 @@ The model can view the current view as an image (`capture_view`) and proceeds wh
 
 ### Scene tabs
 
-With an instruction such as "in a new scene", a new scene tab is created and the following operations continue in that scene. Instructions to switch or close scenes work the same way. When a scene file (`.qsc`) is opened, the opened scene also becomes the target of the following operations.
+With an instruction such as "in a new scene", a new scene tab is created and the following operations continue in that scene. Instructions to switch or close scenes work the same way.
 
 ### Where files are saved
 
-Files such as images and scenes are saved to **the path written in the instruction** (for example, "save it to ~/work/fig1"; the extension is added). Paths containing Japanese characters should be enclosed in quotes. If only a file name is written, the file is saved to the desktop. Files are not saved to folders not written in the instruction. The full path of a saved file is reported in the reply.
+Files such as images and scenes are saved to **the path written in the instruction** (for example, "save it to ~/work/fig1"; the extension is added). Enclose paths containing spaces or non-ASCII characters in quotes. If only a file name is written, the file is saved to the desktop. CueMol3 only saves files to locations explicitly named in your instruction. The full path of a saved file is reported in the reply.
 
 ## Limitations
 

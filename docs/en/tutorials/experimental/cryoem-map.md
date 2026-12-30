@@ -48,7 +48,7 @@ The **Level** input field shows a value around 4, and the unit menu to its right
 
     ![The Density map panel with the unit of Level set to %](../../../assets/images/tutorials/experimental/cryoem-map/2-level-unit.webp){ width="304" .on-glb }
 
-The input field changes to a top-percentage value (around 0.9). The unit means "what top percentage of grid point values to enclose", and the **smaller the value,
+The input field changes to a top-percentage value (around 0.9). This unit specifies the top percentage of grid-point values enclosed by the surface, and the **smaller the value,
 the narrower the enclosed range** (the higher the level). Even when the magnitude of density values differs between maps, they can be compared on the same scale
 (→ [DensityMap](../../reference/objects/densitymap.md#map-type)).
 
@@ -92,7 +92,7 @@ compare how far the side chains are enclosed by the density.
 |---|---|
 | 0.3 | The density becomes thin, and the tips of side chains such as leucine stick out. The tyrosine rings remain mostly enclosed. |
 | 0.9 (near the recommended level) | The tyrosine rings are enclosed by the density, and the main chain of the helix also appears continuous. |
-| 3 | The density thickens and connects to other density, and the shapes of the side chains can no longer be read. |
+| 3 | The density thickens and connects to other density, and individual side-chain shapes can no longer be distinguished. |
 
 **Top 0.3 %**
 

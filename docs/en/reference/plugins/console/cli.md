@@ -31,7 +31,7 @@ tritium_cli <command> [ARGS]
     | `.pml` / `.cxc` | Runs it as a PyM console / ChX console script. |
     | `.txt` | Runs it as a text file of commands in the current mode. |
 
-    Data files and `-c` are grouped into one Undo together. A script cannot be passed together with other files or `-c`.
+    Data files and `-c` commands are grouped into a single Undo step. A script cannot be passed together with other files or `-c`.
 - `--dialect` chooses the mode (`native` / `pymol` / `chimerax`). The mode of a disabled plugin cannot
   be chosen.
 - The exit status is 0 on success, 1 when a command fails, 2 for invalid arguments, and 130 when interrupted.
@@ -94,7 +94,7 @@ communication protocol between it and CueMol3 does not match, a warning to updat
 (some commands may not work).
 
 !!! note
-    The npm version has been verified only in combination with an installed CueMol3 on macOS.
+    The npm package has been tested only with CueMol3 on macOS.
 
 ## CLI in the status bar
 

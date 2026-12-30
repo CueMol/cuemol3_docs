@@ -25,17 +25,17 @@ Selects how the mark that indicates the rotation center is displayed.
 
 | Item | Description | Shortcut |
 |---|---|---|
-| Tool palette | Collapses / opens the tool palette on the molecular view. Checked while it is shown. | ++cmd+shift+p++ |
+| Tool palette | Collapses or expands the tool palette on the left edge of the molecular view. | ++cmd+shift+p++ |
 
-When collapsed, only the handle at the top edge of the palette remains. Clicking the handle toggles it in the same way.
-The state is kept for the next launch
+When collapsed, click the handle at the top edge to expand it again.
+The state persists across restarts
 (→ [Toolbar and tool palette](../ui/toolbar-tools.md#tool-palette)).
 
 ## View properties
 
 | Item | Description | Shortcut |
 |---|---|---|
-| View property... | Opens the current view on the Generic tab of the [property inspector](../ui/inspector.md). | |
+| View property... | Opens the current view on the Generic tab (raw property list) of the [property inspector](../ui/inspector.md). | |
 
 ## For developers
 
@@ -44,7 +44,7 @@ The state is kept for the next launch
 | Toggle Developer Tools | Opens / closes the developer tools. Used when investigating problems. | |
 
 !!! tip "Also available from the side panel"
-    The projection mode and center mark can also be switched from **View &gt; View** in the left side panel.
+    The projection mode and center mark can also be switched from **Explorer &gt; View** in the left side panel.
     This panel also provides numeric controls for view operations such as rotation, translation, zoom and slab
     (→ [Side panels](../ui/side-panels.md)).
 

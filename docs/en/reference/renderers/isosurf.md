@@ -22,8 +22,8 @@ For the common properties, see [Common Renderer properties](common.md).
      description) from the isosurf inspector section and the C++ definition -->
 
 Map kind
-:   The kind of this map (*Crystallographic* / *Cryo-EM*). Read-only; it shows the result of the.
-    **Map type** detection of the [DensityMap](../objects/densitymap.md#map-type)
+:   The kind of this map (*Crystallographic* / *Cryo-EM*). Read-only; displays the detected
+    **Map type** of the [DensityMap](../objects/densitymap.md#map-type).
 
 Region
 :   The range to display. *Auto* (default) becomes *Box around center* for crystallographic maps

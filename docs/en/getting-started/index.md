@@ -101,7 +101,7 @@ Ray tracing is done by the built-in Umbreon, so no external program is needed.
 CueMol is distributed under the **MIT License**. It comes with **no warranty**, and use is at your own risk.
 
 - Users at non-profit (academic) organizations can use both the binaries and the source code free of charge.
-- Users at commercial organizations can also use it free of charge, but we would appreciate being informed of the main purpose of use.
+- Users at commercial organizations can also use it free of charge, but we would appreciate knowing how you primarily use CueMol.
 
 ## Citing CueMol3
 

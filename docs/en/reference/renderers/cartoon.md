@@ -65,8 +65,7 @@ Smoothing
     ![Smoothing = 1.0](../../../assets/images/reference/renderers/cartoon/cartoon_helix_smooth_1.png){ .on-glb }
     ![Smoothing = 2.0](../../../assets/images/reference/renderers/cartoon/cartoon_helix_smooth_2.png){ .on-glb }
     ![Smoothing = 4.0](../../../assets/images/reference/renderers/cartoon/cartoon_helix_smooth_4.png){ .on-glb }<br/>
-    At 4 and above the cylinder is almost straight and there is little difference. At 1 and below it takes on
-    a twisted, wrung-out shape. Negative and fractional values can also be specified, but the reasonable range is about 2 to 4
+    At 4 and above the cylinder is almost straight and there is little difference. At 1 or below, the cylinder becomes noticeably twisted. Negative and fractional values can also be specified, but the reasonable range is about 2 to 4
 
 Width mode
 :   By default the cylinder has a constant thickness equal to the average.

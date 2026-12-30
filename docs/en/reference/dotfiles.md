@@ -96,13 +96,13 @@ Paint coloring submenu of the Color panel.
 | `brewerset2` / `brewerdark2` | Brewer Set2 / Brewer Dark2 |
 | `tableau10` | Tableau 10 |
 
-- Only the colors of molecules loaded from now on change. The colors of molecules already painted, or of molecules in saved scenes,
+- This affects only newly loaded molecules. The colors of molecules already painted, or of molecules in saved scenes,
   do not change (the colors used are saved in the scene).
 - The specified theme is listed first in the Paint coloring submenu.
 - In a [Legacy mode](scene.md#compatibility) scene, molecules are painted with the four CueMol2 colors regardless of the palette.
 - To revert, delete the file and restart CueMol3.
 
-## Settings for judging bonds
+## Bond-detection settings
 
 The `.xml` files placed in `~/.cuemol/toppar/` can change the upper limits of the distance used to decide the bonds of residues not in the
 dictionary, such as ligands. For how to write them, see [Residue dictionary (topology)](topology.md#bond-distances-for-residues-not-in-the-dictionary).

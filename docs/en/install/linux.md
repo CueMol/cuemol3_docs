@@ -47,7 +47,7 @@ sudo apt remove cuemol3
 
 ## Code signing
 
-Linux release assets are not signed, but no startup warning caused by code signing appears.
+Linux release assets are not signed, but no code-signing warning appears on launch.
 
 ## Configuring external tools
 

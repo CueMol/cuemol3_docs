@@ -88,13 +88,12 @@ A numeric setting field can be changed in three ways.
   (cancel with ++esc++). Values outside the allowed range are clamped into the range.
 
 The polygon subdivision settings (**Detail** / **Axial detail** / **Section detail**) are not numeric
-input fields but drop-downs offering a set of levels. What is visible is the difference between 4 and 8,
-not between 8 and 9, hence this form. The levels are basically powers of 2 (2 / 4 / 8 / 16 / 32), but
-only the Detail of [dsurface](../reference/renderers/dsurface.md) also offers 1 and 24.
+input fields but drop-downs offering discrete levels (powers of 2: 2 / 4 / 8 / 16 / 32;
+**Detail** of [dsurface](../reference/renderers/dsurface.md) also offers 1 and 24).
 The list also includes the current value and the default value.
 
-The [selection builder](selection-builder.md) can also be opened from the Selection field.
-The number of atoms shown beside the apply button is also displayed here.
+The [selection builder](selection-builder.md) can also be opened from the Selection field,
+which also displays the atom count beside its apply button.
 
 ## Entering times
 
@@ -111,8 +110,7 @@ and are edited segment by segment.
   a value with a unit such as `250ms` / `1.5s`, or a relative value such as `+2s` can be entered.
   ++esc++ cancels.
 
-For Start time / Duration in the inspector, the timeline strip follows the drag,
-and releasing the mouse button counts as a single Undo.
+For Start time / Duration in the inspector, the timeline strip follows the drag.
 
 ## Generic tab
 
@@ -122,12 +120,9 @@ Shows the properties of the element as a list of names and values.
 - A color can be chosen either as a named color of the scene or as a color relative to the molecule.
   A vector is edited component by component (x / y / z / w), and a time with a timecode input field (→ [Entering times](#entering-times)).
 - Nested properties are also expanded as dot-separated keys and can be edited.
-- A number is committed when focus leaves the input field or ++enter++ is pressed.
-  Retyping a number can still be reverted with a single Undo.
 - Each item can be reset to its default value. **Reset all to default** resets everything at once
-  (a confirmation is shown; properties that no longer exist are skipped). The name (`name`) and the selection
+  (a confirmation dialog is shown). The name (`name`) and the selection
   (`sel`) are exceptions: neither method resets them to their default values.
-- Changes can be undone.
 
 ---
 

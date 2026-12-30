@@ -43,7 +43,7 @@ store pLDDT in the B-factor field, and CueMol3 colors by that value as follows
 | pLDDT | Color |
 |---|---|
 | 100 | Blue |
-| 90 | Light-tinged blue |
+| 90 | Light blue |
 | 70 | Yellow |
 | 50 | Orange |
 | 0 | Red |
@@ -63,7 +63,7 @@ Rotating the P04637 model shows that the colors are divided by region as follows
 ![The predicted structure of P04637 displayed in pLDDT colors](../../../assets/images/tutorials/prediction/alphafold/2-plddt.webp){ .on-glb }
 
 The DNA-binding domain is predicted as a compact three-dimensional structure.
-The orange and yellow parts, on the other hand, form string-like shapes that loop widely around the molecule.
+The orange and yellow parts, on the other hand, form extended, rope-like loops around the molecule.
 
 !!! warning "Interpreting pLDDT"
     - A low pLDDT indicates that AlphaFold could not predict the shape of that region with confidence.

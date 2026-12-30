@@ -66,13 +66,13 @@ regardless of **Color**.
 
 ### Outline / Shadow / Background
 
-Outline, shadow, and background box of the text. None of them is shown by default, so existing scenes look the same.
+Outline, shadow, and background box of the text. All three are off by default, so existing scenes remain unchanged.
 Lengths are in screen pixels.
 
 | Section | Item | Default | Description |
 |---|---|---|---|
-| Outline | Width | 0 px | Width of the outline around the outside of the text (0-10 px). At 0, no outline is drawn. |
-| Outline | Color | Black | Color of the outline. Can be changed only when **Width** is greater than 0. |
+| Outline | Width | 0 px | Width of the outline around the outside of the text (0-10 px) |
+| Outline | Color | Black | Color of the outline |
 | Shadow | Shadow | OFF | When ON, a shadow is added to the text. |
 | Shadow | Color / Opacity | Black / 0.5 | Color and opacity (0-1) of the shadow |
 | Shadow | Offset X / Offset Y | 2 px / 2 px | Amount by which the shadow is shifted (-20 to 20 px). A positive **Offset Y** shifts it down. Setting both to 0 gives a soft glow around the text. |

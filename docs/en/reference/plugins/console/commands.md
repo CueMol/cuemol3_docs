@@ -17,7 +17,7 @@ Prefix abbreviations (such as `open` for `open_log`) are not run (++tab++ comple
 | Objects and the scene tree (`nodes`) | `get_scene_state` (`scene`) / `set_visible` (`show` / `hide`) / `delete_node` (`delete`) / `rename_node` (`rename`) / `focus_node` / `focus_nodes` (`focus`) / `move_node` / `copy_node` / `paste_node` |
 | Undo and actions (`edit`) | `undo` / `redo` / `clear_undo` / `list_actions` / `export_actions` |
 | Renderers (`renderers`) | `list_renderer_types` / `create_renderer` / `create_preset_renderer` / `set_renderer_selection` / `set_renderer_type` (`retype`) / `list_renderer_styles` / `apply_renderer_style` (`style`) / `set_renderer_styles` / `create_group` / `clip_renderer` / `remove_clip_plane` |
-| Colouring (`coloring`) | `list_coloring_styles` / `set_renderer_coloring` / `set_coloring_prop` / `add_paint` / `add_paint_at` / `list_paint` / `set_paint` / `remove_paint` / `move_paint` / `clear_paint` / `set_default_color` / `set_elepot_coloring` / `set_multigrad_nodes` |
+| Coloring (`coloring`) | `list_coloring_styles` / `set_renderer_coloring` / `set_coloring_prop` / `add_paint` / `add_paint_at` / `list_paint` / `set_paint` / `remove_paint` / `move_paint` / `clear_paint` / `set_default_color` / `set_elepot_coloring` / `set_multigrad_nodes` |
 | Style sets (`styles`) | `create_style_set` / `delete_style_set` / `set_style_readonly` / `load_style_file` / `save_style_file` / `define_color` / `remove_color` / `remove_selection` / `remove_style` |
 | Selections (`selections`) | `list_chains` / `list_residues` / `count_selection` (`count`) / `set_mol_selection` (`select`) / `define_selection` (`define`) |
 | View and cameras (`viewing`) | `rotate_view` (`turn`) / `set_view` (`view` / `slab` / `fit_slab`) / `set_bgcolor` / `focus_selection` (`zoom` / `center`) / `orient_view` / `pan_view` (`pan`) / `set_projection` (`projection`) / `list_cameras` (`cameras`) / `save_camera` (`save_view`) / `apply_camera` (`restore_view`) / `delete_camera` / `rename_camera` / `move_camera` / `set_camera_visibility` / `clear_camera_visibility` / `load_camera_file` / `save_camera_file` / `reload_camera` |
@@ -46,7 +46,7 @@ The MD trajectory commands (`load_trajectory` and so on) are available only when
 - `save` accepts the same save options as **Save As** (`embedAll` / `version` / `compress` / `base64`).
   When several commands are run together, putting `save` last saves the scene after the earlier changes are committed.
   No other command can follow `save`.
-- `set_bgcolor` sets the background colour (`set_bgcolor white`; the same as `set bgcolor, white`).
+- `set_bgcolor` sets the background color (`set_bgcolor white`; the same as `set bgcolor, white`).
 - `focus` (`focus_nodes`), given several Objects or Renderers, fits all of them in the view
   (the same as selecting several in the scene tree and pressing **Focus**). `zoom` / `center` (`focus_selection`)
   fit the view to the atoms matching a selection expression. They do not change the selection of the Object.
@@ -83,7 +83,6 @@ The MD trajectory commands (`load_trajectory` and so on) are available only when
   and the rotation angle. With US-align it also prints the TM-score and the sequence identity.
 - `animate` plays, pauses and stops an animation and moves to a given time.
 - `list_anim_props` lists the properties of an animation element, with the names and values that `set_anim_prop` takes.
-  Giving `set_anim_prop` a name that does not exist for `rend` / `endcam` / `mol` is an error.
   `list_anims` marks an element whose target Renderer or the like cannot be found.
 - The scene commands (`create_scene` / `switch_scene` / `close_scene`) open, close and switch tabs.
   `close_scene` does not close a scene with unsaved changes. Add `discardChanges=true` to

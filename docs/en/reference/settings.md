@@ -79,8 +79,6 @@ Specifies, for each route, whether a loaded file is added to the current scene o
 | File manager opens into | Current scene | Destination of files opened from the file manager (Finder / Explorer), specified on the command line, or passed from another instance while CueMol3 is running |
 
 - **File &gt; Open File... and Open Recent always load into the current scene, regardless of this setting.**
-  When choosing from the menu you are looking at the scene, so a different destination would be
-  more surprising than helpful.
 - Scene files (`.qsc`) are not affected by this setting and are opened by the usual rules.
 - Even when **New scene** is selected, if the active scene is empty (nothing has been loaded
   and nothing has been changed), the file is loaded into that scene.

@@ -22,7 +22,7 @@ Target: **macOS / Apple Silicon (arm64)**. The release asset is `CueMol3-<versio
 
 ## Working around the first-launch warning
 
-On first launch, a dialog appears saying, in essence, that "CueMol3" was not opened, and
+On first launch, a dialog appears saying that "CueMol3" cannot be opened, and
 **the only choices are "Move to Trash" and "Done"**. Either of the following methods launches the app.
 
 !!! warning "\"Open\" from the right-click menu does not work"
@@ -41,8 +41,8 @@ On first launch, a dialog appears saying, in essence, that "CueMol3" was not ope
 5. Authenticate with Touch ID or your login password
 6. If a confirmation dialog appears, click **Open Anyway** again
 
-The button in step 4 does not appear unless step 1 has been done. If the button is not
-visible, start over from the launch attempt.
+**Open Anyway** does not appear unless you try launching the app once. If it is missing,
+repeat step 1.
 
 Once the app has been launched this way, it can be launched by double-clicking as usual from then on.
 
@@ -58,7 +58,7 @@ This method also works when the message "CueMol3 is damaged and can't be opened"
 and the button of Method A does not appear.
 
 !!! note
-    A dmg built locally by yourself does not get the quarantine attribute, so this warning does not appear.
+    A dmg you build yourself does not get the quarantine attribute, so this warning does not appear.
 
 ## Bundled external tools
 

@@ -160,7 +160,7 @@ If changing the request does not help, switching to another model in the client 
 
 Undo is done on the CueMol3 side. The AI client cannot undo.
 When you continue asking after undoing, telling the AI to re-check the current state,
-for example "check the current screen first", makes it reliable.
+for example "check the current screen first", helps avoid errors.
 
 ## 6. Saving the image and the scene
 
@@ -169,8 +169,6 @@ When writing to a file, ask with the output path.
 > Save the current screen as a 1600×1200 PNG to 1ema_chromophore.png on the desktop.
 
 > Save this scene to 1ema_mcp.qsc on the desktop.
-
-The AI writes files only when asked. It tells you in its reply where the saved file went.
 
 To repeat these operations without the AI, select the lines in the **History** panel and press **Save as qax**
 to save them to a qax file (→ [Recording and replaying operations (Actions)](../../reference/actions.md)).
@@ -187,7 +185,7 @@ MCP in the status bar shows **Error**
     (→ [MCP Server](../../reference/plugins/mcp-server.md#enabling-it)).
 
 It no longer connects after the token or port changed
-:   Register again the clients registered with what the **Connect a client** dialog showed (Claude Code / Codex / Antigravity CLI).
+:   Re-register any client configured via the **Connect a client** dialog (Claude Code / Codex / Antigravity CLI).
     Those registered with tritium_cli (Claude Desktop, and the method in the Claude Code tip)
     do not need to be registered again.
 

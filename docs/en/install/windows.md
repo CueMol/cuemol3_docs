@@ -16,7 +16,7 @@ Target: **Windows (x64)**. The release asset is `CueMol3-<version>-Windows-x64-S
 
 ## Steps
 
-`CueMol3-<version>-Windows-x64-Setup.exe` is a wizard-style NSIS installer. When run, it proceeds as follows.
+`CueMol3-<version>-Windows-x64-Setup.exe` is a wizard-style NSIS installer. The installer walks through these steps:
 
 1. Welcome page
 2. Choose the install location
@@ -43,7 +43,7 @@ When an unsigned `.exe` is run, **"Windows protected your PC"** (unknown publish
 
 !!! info "Future plans"
     This warning will go away once code signing is introduced (an EV/OV certificate or Azure Trusted Signing).
-    Introduction is planned as future work.
+    Code signing is planned for a future release.
 
 ## Bundled external tools
 

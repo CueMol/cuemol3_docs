@@ -42,12 +42,6 @@ showing which algorithm ran, the elapsed time, and the numbers of vertices and f
 !!! tip "Regeneration that changes only the density is faster"
     On regeneration, the results of the density-independent part of the calculation are cached.
     If you change **only the density** in the Regenerate dialog, only the meshing is redone.
-    The cache is invalidated when any of the coordinates, the selection, or the atomic radii
-    change, so an outdated surface is never reused.
-
-!!! note "Existing scenes look the same"
-    The scene file format has not changed, so saved scenes are loaded as before.
-    The surface changes only when it is regenerated.
 
 ## Properties
 

@@ -6,9 +6,9 @@ Settings that affect the whole scene.
 
 | Item | Description | Shortcut |
 |---|---|---|
-| Background &gt; White | Sets the background color to white. A color swatch is shown next to the item, and the check mark follows the current background color. | |
-| Background &gt; Black | Sets the background color to black. A color swatch is shown next to the item, and the check mark follows the current background color. | |
-| Use color proofing | Toggles color proofing (simulation of color reproduction in CMYK output). The check mark follows the current state. If no ICC profile is set, enabling it assigns the default profile; disabling it keeps the profile setting. | |
+| Background &gt; White | Sets the background color to white. A color swatch indicates the active color. | |
+| Background &gt; Black | Sets the background color to black. A color swatch indicates the active color. | |
+| Use color proofing | Toggles color proofing (simulation of color reproduction in CMYK output). | |
 | Properties... | Opens the current scene in the property inspector. | |
 
 !!! tip "The background color can also be changed from the right-click menu"
@@ -22,7 +22,7 @@ Settings that affect the whole scene.
     and changes are reflected in the molecular view immediately. For the list of items, see the
     [Scene reference](../reference/scene.md).
 
-    Use this also to specify an arbitrary background color
+    Use this to choose a custom background color
     (the Background menu items only switch between white and black).
 
 ---

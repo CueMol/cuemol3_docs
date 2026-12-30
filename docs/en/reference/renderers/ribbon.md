@@ -153,7 +153,7 @@ Smoothness
 Head type = Arrow
 :   The tip of the β sheet becomes arrow-shaped (you will rarely make the Tail an arrow).
     In this case Head power affects how sharp the arrow tip is.
-    The figure below shows 0.5 on the right, 1 in the center and 2 on the left<br/>
+    The figure below shows 2 on the left, 1 in the center, and 0.5 on the right.<br/>
     ![power = 2](../../../assets/images/reference/renderers/ribbon/26-prop-shead-pow1.png){ .on-glb }
     ![power = 1](../../../assets/images/reference/renderers/ribbon/27-prop-shead-pow2.png){ .on-glb }
     ![power = 0.5](../../../assets/images/reference/renderers/ribbon/28-prop-shead-pow3.png){ .on-glb }
