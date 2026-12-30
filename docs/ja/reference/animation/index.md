@@ -6,7 +6,7 @@
 (→ [Animation パネル](../../ui/bottom-panels/animation.md))。
 
 作成したアニメーションは、レンダリングウィンドウの動画モードで
-動画として書き出せます (→ [レンダリングウィンドウ](../../ui/rendering-window.md))。
+動画として書き出すことができます (→ [レンダリングウィンドウ](../../ui/rendering-window.md))。
 
 ## 種類の一覧
 

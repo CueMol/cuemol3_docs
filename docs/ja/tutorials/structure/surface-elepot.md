@@ -29,7 +29,7 @@ Renderer は **cartoon** を選んでおきます。
    ままの方が軽快です)。
 4. **Object name** と **Probe radius (A)** (水分子の半径 1.4 Å) は既定のままで構いません。
 5. **Algorithm** も既定の **Auto** のままで構いません (→
-   [MolSurfObj (分子表面)](../../reference/objects/molsurf.md#生成アルゴリズム-algorithm))
+   [MolSurfObj (分子表面)](../../reference/objects/molsurf.md#生成アルゴリズム-algorithm))。
 6. OK を押すと、分子表面の Object と molsurf Renderer が作られ、表面が表示されます。
 
 ![Mol surface generation ダイアログ。Use selection に protein、Point density を 5 にした](../../../assets/images/tutorials/structure/surface-elepot/2-molsurf-dialog.webp){ width="380" .on-glb }

@@ -28,7 +28,7 @@
 | Files and images (`files`) | `fetch_pdb` (`fetch`) / `fetch_entry` / `fetch_url` / `load_file` (`load`) / `load_pdb` / `load_mmcif` / `load_msms` / `load_psf` / `load_amber` / `load_trajectory` / `add_traj_block` / `save_scene` (`save`) / `save_object` (`write`) / `export_scene` / `export_image` / `render_image` (`render`) / `set_render_settings` |
 | Console (`console`) | `cd` / `pwd` / `ls` / `run` / `open_log` / `close_log` / `log` / `help` / `quit` / `exit` |
 
-MD トラジェクトリのコマンド (`load_trajectory` など) は、**MD Tools** プラグインを有効にしたときだけ使えます
+MD トラジェクトリのコマンド (`load_trajectory` など) は、**MD Tools** プラグインを有効にしたときだけ使用できます
 (→ [MD トラジェクトリ](#md-トラジェクトリ))。
 
 ## コマンドごとの補足
@@ -49,7 +49,7 @@ MD トラジェクトリのコマンド (`load_trajectory` など) は、**MD To
   (シーンツリーで複数選んで **Focus** を押したときと同じです)。`zoom` / `center` (`focus_selection`)
   は、選択式に一致する原子に合わせて表示します。Object の選択は変えません。
 - `orient_view` は、選択式に一致する原子の主軸が画面の軸に沿うように向きを変えて表示します。
-- `copy_node` は Object・Renderer・Renderer グループの内容を取り出し、`paste_node` で別の Object に
+- `copy_node` は Object・Renderer・Renderer グループをクリップボードにコピーし、`paste_node` でシーンや別の Object に
   貼り付けることができます (GUI のコピー &amp; ペーストと同じです)。`paste_node` はアニメーションの要素の
   貼り付けにも対応しています (`before` で挿入位置の要素を指定します。省略すると末尾)。
 - `load_psf` は CHARMM / NAMD のトポロジー (`.psf`) を開きます。`coordFile` で NAMD の座標 (`.coor`) を
@@ -58,7 +58,7 @@ MD トラジェクトリのコマンド (`load_trajectory` など) は、**MD To
 - `set_frame` は、モーフィングや MD トラジェクトリの 1 フレームを表示します (Undo には残りません)。
 - `fetch_emdb` は EMDB の電顕マップを取得します。EMDB ID (`EMD-11638` など) か、電顕構造の
   PDB ID を指定します (PDB ID の場合は、そのエントリの最初のマップ)。取得元は wwPDB (既定) /
-  EBI / PDBj から選べます。表示は **Get PDB** で取得したときと同じです
+  EBI / PDBj から選択できます。表示は **Get PDB** で取得したときと同じです
   (→ [PDB からの取得](../../get-pdb.md#cryo-em-maps))。
 - `fetch_entry` は、データベース (`pdb` (RCSB) / `pdbe` / `pdbj` / `redo` (PDB-REDO) / `alphafold` /
   `pubchem` / `ccd`) と ID を指定して構造を取得します。`alphafold` は UniProt accession、`pubchem` は
@@ -74,14 +74,13 @@ MD トラジェクトリのコマンド (`load_trajectory` など) は、**MD To
   `remove_clip_plane` は Renderer を切る面の付け外し
   (→ [スラブ面での切断](../../tools/surface-cutter.md))、`add_morph_frame` などはモーフィングの
   アニメーションを作るツールと同じ処理です。
-- `superpose` は既定で US-align により重ね合わせます (`algo` で `SSM` / `LSQ` も選べます)。
+- `superpose` は既定で US-align により重ね合わせます (`algo` で `SSM` / `LSQ` も選択できます)。
   `recenter=true` を付けると、重ね合わせたあと、動かした分子の重ね合わせた原子に合わせて表示します。
   `pivot` で、US-align が残基の代表に使う原子 (`auto` / `CA` / `C3'` / `C4'` / `P`) を指定します
   (→ [分子の重ね合わせ](../../tools/superpose.md))。結果として、RMSD と対応づけた残基の数 (LSQ では原子の数)、
   回転の角度を表示します。US-align では TM-score と配列の一致率も表示します。
 - `animate` はアニメーションの再生・一時停止・停止・時刻の移動を行います。
 - `list_anim_props` は、アニメーションの要素のプロパティを、`set_anim_prop` で指定する名前と値で表示します。
-  `set_anim_prop` で `rend` / `endcam` / `mol` に存在しない名前を指定すると、エラーになります。
   `list_anims` は、対象の Renderer などが見つからない要素に、その旨を表示します。
 - シーンのコマンド (`create_scene` / `switch_scene` / `close_scene`) はタブを開閉・切り替えます。
   `close_scene` は、変更が保存されていないシーンは閉じません。`discardChanges=true` を付けると
@@ -113,7 +112,7 @@ MD トラジェクトリのコマンド (`load_trajectory` など) は、**MD To
 ## 関連項目
 
 - [Console](index.md) / [tritium_cli](cli.md) / [PyM console](pymconsole.md) / [ChX console](chx_console.md)
-- [MCP Server](../mcp-server.md) — 同じ操作をツールとして呼び出せます。
+- [MCP Server](../mcp-server.md) — 同じ操作をツールとして呼び出すことができます。
 - [操作の記録と再生](../../actions.md)
 
 ---

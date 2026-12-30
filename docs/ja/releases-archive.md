@@ -116,7 +116,7 @@
   CueMol2 で作ったシーンファイルは、CueMol2 で表示したときと同じ見た目 (ribbon と nucl の形、
   既定の色) で開きます。新しいシーンは CueMol3 の見た目で作られます。
 - 開いているシーンは、Scene のプロパティの **Compatibility &gt; Legacy mode (CueMol2 look)** で
-  切り替えることができます (1 回の Undo で戻せます)。既にある Renderer の形もすぐに変わり、以後に
+  切り替えることができます (1 回の Undo で戻すことができます)。既にある Renderer の形もすぐに変わり、以後に
   読み込む分子の色も見た目に従います。→ [Scene](reference/scene.md#compatibility)
 - New Tab ダイアログと **Settings &gt; Display &gt; Compatibility** で、新しいシーンを Legacy mode で
   作るように設定できます。→ [設定項目](reference/settings.md#compatibility)
@@ -149,7 +149,7 @@
 !!! warning "以前のバージョンから変わる点"
     - **3.0.2.560 以前の CueMol3 で保存したシーンは、Legacy mode (CueMol2 の見た目) で開きます。**
       CueMol3 の見た目に戻すには、Scene のプロパティで **Legacy mode** を OFF にしてください。
-    - **Ver 3.0 or later で保存したシーンファイルは、3.0.3.565 より前の CueMol2 では開けません。**
+    - **Ver 3.0 or later で保存したシーンファイルは、3.0.3.565 より前の CueMol2 では開くことができません。**
       古い CueMol2 で開く必要があるときは、保存オプションで **Ver 2.3 or later** を選んでください。
       また、このシーンを CueMol2 で保存し直すと、Ver 3.0 の形式のまま保存されることがあります。
 
@@ -217,7 +217,7 @@
 ### PDB からの取得
 
 - **Get PDB で、取得元のデータベースを選べるようになりました** (**Database**)。PDB / EMDB に加えて、
-  **AlphaFold DB** (UniProt accession で予測構造を取得) と **PubChem** (CID で化合物の 3D 配座を取得) を選べます。
+  **AlphaFold DB** (UniProt accession で予測構造を取得) と **PubChem** (CID で化合物の 3D 配座を取得) を選択できます。
   入力すると、タンパク質名・生物種・平均の pLDDT や、化合物名・分子式・分子量が表示されます。
 - **PDB のエントリの座標を、RCSB のほか PDBe / PDBj / PDB-REDO から取得できるようになりました** (**Server**)。
   電顕マップの取得元にも **PDBj** が加わりました。
@@ -289,9 +289,9 @@
 - **ChimeraX 互換の console、ChX console が Console に加わりました** (プロンプトは `ChX>`)。`open` / `show` /
   `hide` / `cartoon` / `style` / `color` / `rainbow` / `surface` / `label` / `view` / `turn` /
   `select` / `name` / `info` / `distance` / `matchmaker` / `save` などの ChimeraX のコマンドと、
-  原子の指定 (`#1/A:10-20@CA`、`@<5`、`@@bfactor>50` など) を使えます。
+  原子の指定 (`#1/A:10-20@CA`、`@<5`、`@@bfactor>50` など) を使用できます。
 - コマンドは CueMol の操作に翻訳されて実行されるので、ほかの編集と同じように History に記録され、
-  Undo で戻せます。`open` で開いた分子は、ChimeraX の自動の表示に倣って描かれます。
+  Undo で戻すことができます。`open` で開いた分子は、ChimeraX の自動の表示に倣って描かれます。
   `.cxc` のスクリプトも実行できます。
   → [ChX console](reference/plugins/console/chx_console.md)
 
@@ -327,7 +327,7 @@
       実行している間に、ほかの tritium_cli や MCP クライアントから送った操作は `CueMol is busy` で
       拒否されます。
     - **Console の `center_view` は `focus_selection` に変わりました** (`zoom` / `center` はそのまま
-      使えます)。分子の選択は変えなくなりました。
+      使用できます)。分子の選択は変えなくなりました。
     - **tritium_cli の PyM console のプロンプトが `PyMOL <ディレクトリ> ❯` になりました**
       (以前は `pymol`)。
 
@@ -342,20 +342,20 @@
 - 今回の実装では色は qsc ファイル内に保存されるようになったため、もし今後 CueMol3 側の
   既定色が変更になったとしても、保存時と同じ色で開かれます。
 - パレットは、スタイルファイルに `<palette id="default_paint" value="tolbright"/>` と書くと
-  切り替えられます (`tolbright` / `tolvibrant` / `tolmuted` / `tollight` / `brewerset2` /
-  `brewerdark2` / `tableau10`)。GUI からは切り替えられません。
+  切り替えることができます (`tolbright` / `tolvibrant` / `tolmuted` / `tollight` / `brewerset2` /
+  `brewerdark2` / `tableau10`)。GUI からは切り替えることができません。
 - 既定の ribbon と nucl の表示設定が若干変更となりました。
 
 ### PDB からの取得 (Get PDB)
 
 - **EMDB の電顕マップを取得できるようになりました。** ID 欄に EMDB ID (`EMD-11638` /
   `emd_11638`) も入力できます。電顕構造の PDB ID を入れると、2Fo-Fc / Fo-Fc の代わりに、
-  そのエントリの EMDB のマップを選べます (サイズ・格子・推奨レベルを表示、取得元は wwPDB / EBI)。
+  そのエントリの EMDB のマップを選択できます (サイズ・格子・推奨レベルを表示、取得元は wwPDB / EBI)。
   マップは登録者の推奨レベル (無ければ上位 1 %) の等値面で表示されます。
 - **入力中に、エントリのタイトル・手法・分解能・EMDB ID が表示されるようになりました。**
 - **キーワードでエントリを探せるようになりました。** ID 欄に ID 以外の文字列を入れて
   ++enter++ (または **Search**) を押します。手法で絞り込み、関連度・分解能・新しい順に
-  並べ替えられ、**More** で続きを読み込めます。行を選ぶと、その ID を入力したのと同じ状態に
+  並べ替えられ、**More** で続きを読み込むことができます。行を選ぶと、その ID を入力したのと同じ状態に
   なります。検索した語も入力の履歴に残ります。
 - ID 欄のラベルは **PDB or EMDB ID, or keywords** になり、取得の項目は **Coordinates** /
   **Density maps** / **Cryo-EM maps** の節に分かれました。→ [PDB からの取得](reference/get-pdb.md)
@@ -363,7 +363,7 @@
 ### Console と MCP
 
 - **`fetch_emdb` で EMDB の電顕マップを取得できるようになりました** (AI Agent と MCP からも
-  使えます)。EMDB ID か、電顕構造の PDB ID を指定します。PyM console では
+  使用できます)。EMDB ID か、電顕構造の PDB ID を指定します。PyM console では
   `fetch EMD-3489` / `fetch 3489, type=emd` です。
 - **Renderer を指定せずに読み込んだ分子が、PyMOL に近い表示で描かれるようになりました**
   (`load` / `fetch`、PyM console、MCP、AI Agent)。タンパク質は ribbon、核酸は nucl、
@@ -428,10 +428,10 @@
 ### 重ね合わせ
 
 - **重ね合わせの既定の手法が US-align になりました。** **Tools &gt; Molecular superposition...** の
-  **Method** で US-align / SSM / LSQ を選べます。US-align はタンパク質のほか
+  **Method** で US-align / SSM / LSQ を選択できます。US-align はタンパク質のほか
   **RNA / DNA** も重ね合わせられます (SSM はタンパク質専用です)。SSM と LSQ は従来どおりです。
   → [Tools メニュー](menu/tools.md)
-- **US-align では Pivot atom で残基の代表にする原子を選べます。** 既定の Auto (CA / C3') は
+- **US-align では Pivot atom で残基の代表にする原子を選択できます。** 既定の Auto (CA / C3') は
   アミノ酸に CA、ヌクレオチドに C3' を使います。ダイアログの設定は次回に引き継がれます。
 - **Console の `superpose` は `pivot` を取ります。** PyM console の `align` / `super` も
   US-align になり、RMSD とあわせて対応づけた残基の数と TM-score を表示します。
@@ -460,7 +460,7 @@
   行全体は 1 回の Undo のままです。
   → [Console](reference/plugins/console/index.md#複数の対象とワイルドカード)
 - **++tab++ の補完がメニューになりました。** 候補が出ているときにもう一度 ++tab++ を押すと、
-  ++tab++ / ++shift+tab++ / 矢印キーで候補を選べます。tritium_cli でも同じです。
+  ++tab++ / ++shift+tab++ / 矢印キーで候補を選択できます。tritium_cli でも同じです。
 - **`help` の表示が整理されました。** `help` で項目の一覧、`help <項目>` でコマンドの一覧、
   `help <コマンド>` で書式と引数の表、`help syntax` で書き方の説明が出ます。
   `props` / `get` の結果も表で表示されます。
@@ -505,8 +505,8 @@
 - **PyM console は Console になり、既定で有効になりました。** 下部パネルの Output の隣に
   **Console** タブがあります。モードは 2 つあり、ツールバーで切り替えます。
   既定の **native モード** (ツールバーの表示は **CueMol**) は CueMol 自身の操作のコマンドで、
-  従来の PyMOL 互換のコマンドは **PyM console** でそのまま使えます。→ [Console](reference/plugins/console/index.md)
-- **native モードでは、GUI で行う編集の大部分をコマンドで行えます。** シーン (タブ) の作成と
+  従来の PyMOL 互換のコマンドは **PyM console** でそのまま使用できます。→ [Console](reference/plugins/console/index.md)
+- **native モードでは、GUI で行う編集の大部分をコマンドで行うことができます。** シーン (タブ) の作成と
   切り替え、視点とカメラ、Renderer とスタイル、着色と Paint、密度マップ、重ね合わせなどの
   分子の編集、レンダリング、静電ポテンシャルの計算、分子表面の切断、モーフィングなどです。
   Object は `1crn`、Renderer は `1crn/cartoon1` のように指定し、プロパティは
@@ -586,7 +586,7 @@
   `.pml` と URL を、`fetch` は密度マップ (`type=2fofc`) と生物学的集合体 (`type=pdb1`)、
   チェーンの指定 (`1abcA`) を受け付けます。
   → [PyM console](reference/plugins/console/pymconsole.md#対応コマンド)
-- **書き方が PyMOL に近づきました。** 選択式の中で Object 名が使えます
+- **書き方が PyMOL に近づきました。** 選択式の中で Object 名が使用できます
   (`1abc and chain A`)。`show` / `hide` は引数なしや `everything`、略した表現名も
   受け付け、`quiet=1` のような PyMOL のキーワード引数も通ります。`stick_radius` などの
   PyMOL の設定は、CueMol に同じ量があるものが対応するプロパティに割り当てられます。
@@ -606,7 +606,7 @@
 ### ファイルを開く
 
 - **MD トラジェクトリのファイルをドロップしたときの案内が正しくなりました。**
-  `.xtc` / `.dcd` / `.trr` はフレームしか持たず単独では開けませんが、これまでは
+  `.xtc` / `.dcd` / `.trr` はフレームしか持たず単独では開くことができませんが、これまでは
   「壊れているか、対応していない形式」と表示されていました。今は **File &gt; Open MD
   Trajectory...** で開くよう案内し、MD Tools が無効のときは先に **Settings &gt; Plugins**
   で有効にするよう案内します。→ [File メニュー](menu/file.md#object-の読み込み)
@@ -623,11 +623,11 @@
   → [プラグイン](reference/plugins/index.md)
 - **文章で指示するとシーンを組み立てる AI Agent パネルが追加されました** (既定は無効)。
   「1CRN を読み込んで cartoon で表示して」のように書くと、モデルが GUI と同じ操作を順に
-  呼び出します。1 回の指示は 1 回の Undo で戻せます。OpenAI と Anthropic のどちらでも動き、
+  呼び出します。1 回の指示は 1 回の Undo で戻すことができます。OpenAI と Anthropic のどちらでも動き、
   API キーは OS の安全な保管領域に保存されます。
   → [AI Agent](reference/plugins/ai-agent.md)
 - **PyMOL 互換のコマンドライン PyM console が追加されました** (既定は無効)。
-  `fetch 1crn` や `bg_color white` のような、PyMOL で使っていたコマンドをそのまま打てます。
+  `fetch 1crn` や `bg_color white` のような、PyMOL で使っていたコマンドをそのまま入力できます。
   コマンドの解析と ++tab++ 補完は PyMOL の実装を移植したものです。
   → [PyM console](reference/plugins/console/pymconsole.md)
 - **MD トラジェクトリの GUI が既定で無効になりました。** **File &gt; Open MD
@@ -690,7 +690,7 @@
   → [ツールバーとツールパレット](ui/toolbar-tools.md#ツールパレット)
 - **ファイルを新しいシーンで開けるようになりました。** これまで Object のファイルは
   必ず現在のシーンに加えられていました。**Settings &gt; General &gt; Files** の
-  **Drag and drop opens into** と **File manager opens into** で、経路ごとに選べます
+  **Drag and drop opens into** と **File manager opens into** で、経路ごとに選択できます
   (どちらも既定は現在のシーン)。**Open File...** と **Open Recent** は常に現在のシーン、
   `.qsc` は対象外です。→ [設定項目](reference/settings.md#files)
 
@@ -719,7 +719,7 @@
   チェインと残基 (原子単位の Renderer では原子名も)、それが属する Object と Renderer が
   出ます。強調表示のためにシーンを描き直さないので、アンビエントオクルージョンや
   アンチエイリアシングの蓄積は巻き戻りません。**Settings &gt; Input &gt; Mouse &amp; Navigation** の
-  **GPU Picking** / **Hover Info** / **Hover Highlight** で切り替えられます。
+  **GPU Picking** / **Hover Info** / **Hover Highlight** で切り替えることができます。
   → [設定項目](reference/settings.md#mouse--navigation)
 
 ### 描画 (レンダリング)
@@ -733,7 +733,7 @@
   一度遅くなるとアプリケーションを再起動するまで戻りませんでした。レンダリング中は
   システムがスリープしないようにもなりました。
 - **レンダリングウィンドウが、レンダリングをまたいで表示倍率とスクロール位置を保つように
-  なりました。** 履歴を行き来しても保たれるので、2 つの結果を同じ倍率で見比べられます。
+  なりました。** 履歴を行き来しても保たれるので、2 つの結果を同じ倍率で見比較できます。
   `+` / `-` / `100%` / `Fit` は表示領域の中心を基準に拡大縮小します。
   → [レンダリングウィンドウ](ui/rendering-window.md#画像領域)
 - **大域照明の光の配分の段を引き直しました。** 段が動かすのは正面からの光と照り返しの配分
@@ -773,7 +773,7 @@
   設定がメモリ上にしかなく、すべてのシーンで共有され、ウィンドウを閉じると失われて
   いました。シーンファイルに書き込まれ、シーンごとに復元されます。設定の変更は Undo の
   対象で、レンダリングウィンドウ内でも ++cmd+z++ で取り消すことができます。結果の履歴からは
-  **Use settings** でそのときの設定に戻せます。→ [レンダリング](reference/rendering.md#設定の保存)
+  **Use settings** でそのときの設定に戻すことができます。→ [レンダリング](reference/rendering.md#設定の保存)
 - **大域照明の光の配分が見直されました。** Global Illumination では開けた面が明るく平坦に
   なり、白いチューブの陰影が消えていました。Quality に **GI lighting** の 5 段階が加わり、
   0 はレイトレースと同じ配光、4 (既定) は正面光をキーライトと照り返しに移した配光です。
@@ -825,7 +825,7 @@
 - **アニメーションの時刻を、タイムコードの桁ごとに編集できるようになりました** (Blender /
   After Effects 風)。桁をクリックしてドラッグ、++up++ / ++down++、数字の打ち込み、++enter++ で
   式の入力ができます。インスペクタの Start time / Duration はドラッグ中にストリップが追従し、
-  1 回の Undo で戻せます。Animation パネルの現在時刻も打ち込んで移動できます。開始時刻の
+  1 回の Undo で戻すことができます。Animation パネルの現在時刻も打ち込んで移動できます。開始時刻の
   基準が循環したり、名前が重複・欠落したりする指定は理由を示して拒否され、解決できない要素は
   斜線付きで表示されて直すまで再生できません。→ [時刻の入力](ui/inspector.md#時刻の入力)
 - **New Tab ダイアログで、新しいシーンの表示設定を決められるようになりました。**
@@ -880,7 +880,7 @@
 ### ファイルを開く
 
 - **圧縮された `.pdb.gz` / `.cif.gz` が開けるようになりました。** 拡張子の照合が
-  最後のドット以降しか見ていなかったため、対応する読み込み処理が見つからず開けません
+  最後のドット以降しか見ていなかったため、対応する読み込み処理が見つからず開くことができません
   でした。同じ理由で、名前にドットを含むフォルダに Object を保存すると、
   選んだ形式と違う形式で書き出されることがありました。
   → [File メニュー](menu/file.md)
@@ -954,11 +954,11 @@
   全体は粗く描き、拡大した部分だけを細かく描き直します (**Level of detail** /
   **Refine on zoom**)。等値面でも等高線メッシュでも働きます。
 - **大きなマップを開けるようになりました。** メモリの使い方を改めたことで、一辺 1300 格子
-  ほどのマップも読み込めます。CCP4/MRC を開くときは、ダイアログにマップの大きさと必要な
+  ほどのマップも読み込むことができます。CCP4/MRC を開くときは、ダイアログにマップの大きさと必要な
   メモリが表示され、大きすぎる場合は **Subsample** (格子の間引き) が提案されます。
-- **判別の結果と表示範囲は手で変えられます。** ファイルを開くときの **Map type** で
+- **判別の結果と表示範囲は手で変更できます。** ファイルを開くときの **Map type** で
   結晶学的マップかクライオ電顕マップかを指定でき、表示範囲は Renderer の **Region** で
-  **Box around center** (中心の周りだけ) と **Full map** (全体) を選べます。
+  **Box around center** (中心の周りだけ) と **Full map** (全体) を選択できます。
 - **MRC の ORIGIN を読むようになりました。** 原点が 0 でないマップが、そこに当てはめた
   モデルと正しく重なるようになりました。
 - **クライオ電顕マップは、読み込んだ時点で見える状態になります。** 等値レベルが自動で
@@ -997,7 +997,7 @@
   半分の解像度で計算し、止めると元の解像度で描き直します。書き出す画像は常に元の解像度です。
   → [Scene](reference/scene.md#ambient-occlusion)
 - **待機カーソルがちらつかなくなりました。** すぐ終わる処理では出なくなりました。
-- **数値の設定がスライダーになりました。** レイトレーサのアンビエントオクルージョン
+- **数値の設定がスライダになりました。** レイトレーサのアンビエントオクルージョン
   (サンプル数・距離・強さ・直接光の割合)、分子表面 Renderer の **Detail**、
   Tools &gt; **Mol surface generation...** の **Probe radius** です。
 
@@ -1021,7 +1021,7 @@
 
 - **CueMol2 との間でコピー &amp; ペーストができるようになりました。** OS のクリップボードを
   経由するようになったためです。Renderer・Object・カメラ・スタイル・Paint の行を、
-  一方のアプリでコピーしてもう一方に貼り付けられます。
+  一方のアプリでコピーしてもう一方に貼り付けることができます。
   → [Edit メニュー](menu/edit.md#クリップボード)
 - **++cmd+c++ / ++cmd+x++ / ++cmd+v++ がフォーカスに応じて働くようになりました。**
   テキスト入力欄ではテキスト、シーンツリーではノード、Paint の表では行に作用します。
@@ -1032,7 +1032,7 @@
 ### 画面と操作
 
 - **シーンツリーで ++shift++ + クリックの範囲選択**ができるようになりました。
-  複数選択したままコピーも行えます。→ [サイドパネル](ui/side-panels.md)
+  複数選択したままコピーも行うことができます。→ [サイドパネル](ui/side-panels.md)
 - **Paint の表に Delete all と Cut / Copy / Paste** が加わりました。
 - **プロパティインスペクタの Generic タブ**で、色・ベクトル・時刻の値を編集できる
   ようになりました。→ [プロパティインスペクタ](ui/inspector.md)
@@ -1043,7 +1043,7 @@
 ### 分子ツール
 
 - **Create SYMM mol** を 3D ビューから使えるようになりました。対称分子の原子を
-  右クリックすると、その対称コピーを新しい分子として取り出せます。
+  右クリックすると、その対称コピーを新しい分子として取り出すことができます。
   → [対称分子・単位格子の表示](tutorials/experimental/symmetry.md)
 - **Mol morphing animation** のダイアログが使えるようになりました。対象を MorphMol に
   変換してから、PDB ファイルやシーン中の分子をフレームとして追加します。
@@ -1051,7 +1051,7 @@
 
 ### 配布物
 
-- **ファイル名から対象の OS と役割が分かる**ようになりました
+- **ファイル名から対象の OS と役割がわかる**ようになりました
   (例: `CueMol3-2.3.10.504-macOS-arm64-Installer.dmg`)。→ [インストール](install/index.md#配布物一覧)
 - **Windows と Linux でもファイルの関連付けが登録される**ようになりました。
   エクスプローラーの「プログラムから開く」やファイルマネージャの "Open With" に
@@ -1071,16 +1071,16 @@
 - **インク画風の Umbreon (NPR) バックエンド**が追加されました。
   → [NPR (インク画風レンダリング)](reference/rendering-npr.md)
 - **動画の出力が復活しました。** レンダリングウィンドウに Still / Movie のモードが
-  でき、ffmpeg でのエンコードまで行えます (配布物に同梱)
+  でき、ffmpeg でのエンコードまで行うことができます (配布物に同梱)
   → [レンダリングウィンドウ](ui/rendering-window.md)
-- レンダリング結果は直近 50 件が履歴として残り、そのときの設定ごと呼び出せます。
-- アンビエントオクルージョンがほとんど効かない、アンチエイリアシングが AO を有効に
+- レンダリング結果は直近 50 件が履歴として残り、そのときの設定ごと呼び出すことができます。
+- アンビエントオクルージョンがほとんど反映されない、アンチエイリアシングが AO を有効に
   しないと働かない、エッジ線が 2 倍の太さで描かれる、といった不具合が修正されました。
 
 ### 分子動力学 (MD)
 
 - **MD トラジェクトリの読み込みと再生**に対応しました。DCD / GROMACS XTC・TRR /
-  AMBER NetCDF を読み込めます。**File &gt; Open MD Trajectory...** で開き、下部パネルの
+  AMBER NetCDF を読み込むことができます。**File &gt; Open MD Trajectory...** で開き、下部パネルの
   **Trajectory** タブで再生します。→ [下部パネル](ui/bottom-panels/index.md)
 
 ### 表示と着色
@@ -1094,7 +1094,7 @@
 ### ファイルと画面
 
 - **ファイルをウィンドウにドラッグ &amp; ドロップ**して開けるようになりました。
-  シェルやコマンドラインからも開けます。→ [File メニュー](menu/file.md)
+  シェルやコマンドラインからも開くことができます。→ [File メニュー](menu/file.md)
 - **選択ビルダー**が Named / History / Term / Mod の 4 タブになり、`protein` のような
   定義済みの選択を 1 クリックで適用できるようになりました。
   → [選択ビルダー](ui/selection-builder.md)

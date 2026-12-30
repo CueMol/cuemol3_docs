@@ -39,7 +39,7 @@
   `resi` (残基番号)・`chain` (チェイン名)・`elem` (元素記号)・`bfac` (B-factor)・
   `occ` (占有率)・`alt` (altloc)・`aid` (原子 ID)・`molname` (分子名) です。
   `{altsfx}` は、代替配座 (altloc) を持つ原子のときだけ `:` と altloc の ID を出します。
-  `{bfac:.2f}` のように、`:` の後ろに数値の書式を付けられます。
+  `{bfac:.2f}` のように、`:` の後ろに数値の書式を付けることができます。
 - **Format** は、書式を持たないラベルの既定の文字です。ラベルが個別に書式や文字を
   持っている場合 (Console の `label` コマンドで付けたものや、PyMOL セッションから読み込んだものなど) は、
   そちらが使われます。インスペクタで **Format** を変更すると、各ラベルが個別に持つ書式と文字は
@@ -61,25 +61,25 @@
 
 ### Outline / Shadow / Background
 
-文字の縁取り・影・背景の箱です。どれも既定では表示されないので、既存のシーンの見え方は変わりません。
+文字の縁取り・影・背景の枠です。どれも既定では表示されないので、既存のシーンの見え方は変わりません。
 長さの単位は画面のピクセルです。
 
 | セクション | 項目 | 既定値 | 説明 |
 |---|---|---|---|
-| Outline | Width | 0 px | 文字の外側の縁取りの幅 (0〜10 px)。0 のときは縁取りを描きません。 |
-| Outline | Color | 黒 | 縁取りの色。**Width** が 0 より大きいときだけ変更できます。 |
+| Outline | Width | 0 px | 文字の外側の縁取りの幅 (0〜10 px) |
+| Outline | Color | 黒 | 縁取りの色 |
 | Shadow | Shadow | OFF | ON にすると、文字に影を付けます。 |
 | Shadow | Color / Opacity | 黒 / 0.5 | 影の色と不透明度 (0〜1) |
 | Shadow | Offset X / Offset Y | 2 px / 2 px | 影をずらす量 (-20〜20 px)。**Offset Y** は正の値で下にずれます。両方を 0 にすると、文字の周りがぼんやり光る表示になります。 |
 | Shadow | Blur | 2 px | 影のぼかしの幅 (0〜20 px) |
-| Background | Background | OFF | ON にすると、文字の後ろに箱を描きます。 |
-| Background | Color / Opacity | 黒 / 0.7 | 箱の色と不透明度 (0〜1) |
+| Background | Background | OFF | ON にすると、文字の後ろに背景の枠を描きます。 |
+| Background | Color / Opacity | 黒 / 0.7 | 背景の色と不透明度 (0〜1) |
 | Background | Padding | 2 px | 文字の周りの余白 (0〜20 px) |
-| Background | Corner radius | 3 px | 箱の角の丸み (0〜20 px) |
+| Background | Corner radius | 3 px | 背景の枠の角の丸み (0〜20 px) |
 
 縁取り・影・背景を付けても、**Horizontal align** / **Vertical align** で揃える位置は文字の部分のままで、変わりません。
 
-新しく作られるラベルの色とフォントの既定は、**Settings** の **Atom Labels** で変えられます
+新しく作られるラベルの色とフォントの既定は、**Settings** の **Atom Labels** で変更できます
 (→ [設定項目](../settings.md#atom-labels))。
 
 ## 制限事項

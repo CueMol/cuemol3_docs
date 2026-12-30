@@ -30,13 +30,13 @@ CueMol では、分子の一部分に対して操作を行うとき (一部だ�
 |---|---|
 | **Select Atom** / **Select Residue** / **Select Chain** | クリックした原子 / 残基 / チェイン |
 | **Select Molecule** | クリックした分子の全体 |
-| **Add Select Atom / Residue / Chain** | 現在の選択を保ったまま追加 |
+| **Add Select Atom / Residue / Chain** | 現在の選択を保ったまま、クリックした原子 / 残基 / チェインを追加します。 |
 | **Unselect** | 選択をすべて解除 |
 | **Invert Selection** | 選択を反転 |
 | **Toggle Sidechain** | 現在の選択を側鎖だけに限定 (もう一度選ぶと元に戻る。→ [BYSIDECH 演算子](../../reference/selection.md#bysidech-演算子)) |
-| **Around** / **Around Byres** | クリックした位置の周囲 (3〜10 Å) を原子単位 / 残基単位で |
+| **Around** / **Around Byres** | クリックした位置の周囲 (3〜10 Å) を原子単位 / 残基単位で選択します。 |
 
-「ともかく分子全体を選択したい」ときは **Select Molecule**、
+「手早く分子全体を選択したい」ときは **Select Molecule**、
 「まっさらに戻したい」ときは **Unselect** が手早い方法です。
 
 ![分子ビューで原子を右クリックしたときのメニュー。先頭に原子と Renderer の名前、その下に Center at this atom と Select 系の項目が並ぶ](../../../assets/images/tutorials/basic/selection/2-context-menu.webp){ width="300" .on-glb }
@@ -49,7 +49,7 @@ CueMol では、分子の一部分に対して操作を行うとき (一部だ�
 
 1. パネル上部で対象の分子 (`lysozyme`) を選びます。
 2. ツリーがチェイン → 残基 → 原子の階層で表示されるので、残基 Val2 と Phe3 を
-   選びます (++cmd++ / ++ctrl++ + クリックで複数選択、++shift++ + クリックで範囲選択)
+   選びます (++cmd++ / ++ctrl++ + クリックで複数選択、++shift++ + クリックで範囲選択)。
 3. パネルの見出しの右にある **Select atoms** ボタンを押すと、分子の対応する部分が選択されます。
 
     ![Mol Struct パネルで Val2 と Phe3 を選び、Select atoms ボタンを押す](../../../assets/images/tutorials/basic/selection/3-molstruct.webp){ width="304" .on-glb }
@@ -69,7 +69,7 @@ CueMol では、分子の一部分に対して操作を行うとき (一部だ�
 2. **Selection** 欄に、その分子の**現在の選択**が選択式として表示されます。
    ここまでの手順で作った選択も、式になって入っているはずです。
 
-このパネルでの操作は分子の選択に即座に反映され、Undo で戻せます。
+このパネルでの操作は分子の選択に即座に反映され、Undo で戻すことができます。
 
 ### 選択ビルダーで組み立てる
 

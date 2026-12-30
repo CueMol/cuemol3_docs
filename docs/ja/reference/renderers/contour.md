@@ -47,7 +47,7 @@ Refine on zoom
 
 Hide dust
 :   ON にすると、メッシュのうち本体から離れた小さな破片 (dust) を隠します (既定は OFF)。
-    ON にしたときの **Dust size** は 5 です。OFF に戻すと、すべての破片が表示されます。
+    ON にしたときの **Dust size** は 5 (既定の *Size* では 5 Å) です。
 
 Dust size / Dust metric
 :   隠す破片の大きさと、その測り方。**Hide dust** が ON のときだけ変更できます。

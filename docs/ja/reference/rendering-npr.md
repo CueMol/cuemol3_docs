@@ -96,8 +96,7 @@ Render タブで選んだ Style を**テンプレートとして読み込み**�
 
 !!! note "編集内容はシーンに保存されます"
     Detail タブの編集内容は、ほかのレンダリング設定と同じくシーンに保存されます
-    (→ [設定の保存](rendering.md#設定の保存))。未編集のスタイルは、この機能が無かったときと
-    まったく同じ経路で描画されます。
+    (→ [設定の保存](rendering.md#設定の保存))。
 
 ![Detail タブ。スタイルを編集したので Style に Edited と表示されている。Layers の先頭のレイヤを開いたところ](../../assets/images/reference/rendering-npr/detail.webp){ width="260" .on-glb }
 
@@ -166,9 +165,7 @@ Tone fog / Fill posterize) が入っています。
 
 ### 実効値の表示
 
-Mark density と Mark width は Render タブ側の倍率のままで、レイヤの値には焼き込まれません。
-倍率が 1 でないとき、Detail タブは**倍率を掛けたあとの値**を併せて表示します。
-編集を巻き戻せる形にするためです。
+倍率が 1 でないとき、Detail タブには**倍率適用後の値**も併記されます。
 
 ## 関連項目
 

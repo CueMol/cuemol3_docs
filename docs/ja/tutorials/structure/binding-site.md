@@ -104,7 +104,7 @@ cartoon を半透明にすると、シートの位置を残したまま内側が
 ビオチンの硫黄の組のように、N・O 以外の原子との組も残ります。
 
 点線と距離のラベルは、`1stp` の atomintr Renderer (`measure`) に追加されます。
-線の色やラベルの大きさは、この Renderer のプロパティで変えられます
+線の色やラベルの大きさは、この Renderer のプロパティで変更できます
 (→ [atomintr (計測表示)](../../reference/renderers/atomintr.md))。
 
 !!! tip "Second selection を使わない場合"

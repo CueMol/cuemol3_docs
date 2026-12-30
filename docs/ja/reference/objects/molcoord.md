@@ -37,7 +37,7 @@ File メニューの **Open File...** で分子座標ファイルを読み込む
 
 ## 書き出せる形式
 
-PDB / MOL・SDF / PQR / XYZR 形式で書き出せます
+PDB / MOL・SDF / PQR / XYZR 形式で書き出すことができます
 (File &gt; Save File As...)。
 
 ## 関連項目

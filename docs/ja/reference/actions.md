@@ -31,9 +31,9 @@ Undo / Redo の表示 (ツールバーの Undo / Redo のドロップダウン�
 
 - 先頭の **Initial state** の行は、履歴の始まりです。
 - 操作を 2 つ以上含むステップは展開でき、行われた操作が 1 行ずつ並びます。
-- 行の右には、どこから行った編集かが表示されます (`gui` / `cmd` / `pym` / `chx` / `mcp` / `ai` / `qax`)。
+- 行の右には、どこから行った編集かが表示されます (`gui`: GUI 操作 / `cmd`: Console native モード / `pym`: PyM console / `chx`: ChX console / `mcp`: MCP Server / `ai`: AI Agent / `qax`: アクション再生)。
 - 取り消したステップ (Redo 側) はグレーの斜体で、現在の位置の行は強調色で表示されます。
-- 行はクリックで選び、++shift++ / ++cmd++ / ++ctrl++ + クリックで複数選べます。
+- 行はクリックで選び、++shift++ / ++cmd++ / ++ctrl++ + クリックで複数選択できます。
 - 履歴が 20 ステップを超えると、GUI で同じ対象に同じ編集 (同じプロパティの値の変更など) を
   続けて行ったステップが、古いものから 1 つのステップにまとめられます。まとめられた行は
   `<表示> ×<回数>` と表示され、1 回の Undo でまとめて戻ります。間に別の操作を挟んだステップや、
@@ -41,7 +41,7 @@ Undo / Redo の表示 (ツールバーの Undo / Redo のドロップダウン�
 
 ### パネルの操作
 
-パネル上部のツールバーと、行の右クリックメニューから次の操作を行えます。
+パネル上部のツールバーと、行の右クリックメニューから次の操作を行うことができます。
 
 | 操作 | 内容 |
 |---|---|
@@ -55,8 +55,7 @@ Undo / Redo の表示 (ツールバーの Undo / Redo のドロップダウン�
 
 ステップの行をダブルクリック (または ++enter++) するか、展開した操作の行をクリックすると、
 インスペクタにその内容が**読み取り専用**で表示されます。Undo の表示、編集の出どころ、時刻、
-状態 (Done / Undone)、操作ごとの名前・コマンド・引数を確かめられます。
-表示しても Undo の位置は変わりません。
+状態 (Done / Undone)、操作ごとの名前・コマンド・引数を確認できます。
 
 操作が記録されていない編集のステップは、qax に保存できません。
 
@@ -101,8 +100,8 @@ Undo / Redo の表示 (ツールバーの Undo / Redo のドロップダウン�
 | Electrostatic surface | 静電ポテンシャル (APBS) で着色した分子表面を表示します。APBS と pdb2pqr の設定が必要です (→ [外部ツールの設定](../install/external-tools.md))。 |
 | Ligand contacts | リガンドとそれ以外との接触・水素結合を、ラベル付きの線で表示します。 |
 | Symmetry mates | 単位胞を埋める対称分子と単位胞の枠を表示します。結晶の情報を持つ Object が対象です。 |
-| White background | 背景を白にします (印刷用の図向け) |
-| Black background | 背景を黒にします (スライド向け) |
+| White background | 背景を白にします (印刷用の図向け)。 |
+| Black background | 背景を黒にします (スライド向け)。 |
 | Render image | ビューをシーンのレンダリングサイズでレンダリングし、デスクトップに `cuemol_render.png` として保存します。 |
 | 360 degree spin | ビューを 1 回転させるアニメーションを加えて再生します。 |
 | Front, side and top cameras | 今のビューを `front`、y 軸・x 軸のまわりに 90° 回したビューを `side` / `top` としてカメラに保存します。 |
@@ -132,7 +131,7 @@ qax は、記録された操作を XML で書いたファイルです (拡張子
 - History パネルの **Save as qax** や **Save to Actions** で保存します。
 - [Console](plugins/console/index.md#スクリプトとログ) の native モードでは、`run file.qax` (または
   `@file.qax`) で再生します。記録された操作ごとに 1 回の Undo になります。
-  `list_actions` で履歴を表示し、`export_actions file[, first[, last]]` で qax に書き出せます。
+  `list_actions` で履歴を表示し、`export_actions file[, first[, last]]` で qax に書き出すことができます。
   `open_log` も、それ以降の操作を qax に記録します。
 - ターミナルからは `tritium_cli file.qax` で再生できます
   (→ [tritium_cli](plugins/console/cli.md))。
@@ -140,7 +139,7 @@ qax は、記録された操作を XML で書いたファイルです (拡張子
 
 ## 制限事項
 
-- マクロにできるのは、引数を取らないものと、Object を 1 つだけ取るものです。
+- マクロにできるのは、特定の Object を対象にしない操作 (背景色の変更など) と、Object を 1 つだけ対象にする操作です。
 - History パネルに表示されるのは、アクティブなシーンの履歴だけです。
 
 ## 関連項目

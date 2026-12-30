@@ -46,7 +46,7 @@ MorphMol を選ぶと、**Frames** に保持している構造 (フレーム) �
 
 | ボタン | 内容 |
 |---|---|
-| **Add PDB file...** | PDB ファイル (`.pdb` / `.ent` / `.pdb.gz`) を選んでフレームとして追加します。複数選べます。ファイルはシーンには読み込まれません。 |
+| **Add PDB file...** | PDB ファイル (`.pdb` / `.ent` / `.pdb.gz`) を選んでフレームとして追加します。複数選択できます。ファイルはシーンには読み込まれません。 |
 | **Add mol...** | シーンにある別の分子をフレームとして追加します。**Molecule to add** で分子を選び、**Add as frame** を押します。 |
 | **Delete** | 選んだフレームを削除します。`(this)` は削除できません。 |
 
@@ -73,12 +73,12 @@ MorphMol をあとから編集するときも、同じダイアログで Target 
 ### 大きな構造変化
 
 線形補間では、ドメインレベルの非常に大きな変化を表すのは困難です。ほかのソフトウェアで
-中間構造をいくつか作り、それらをフレームとして並べてつなぐことで、アニメーションを作れます。
+中間構造をいくつか作り、それらをフレームとして並べてつなぐことで、アニメーションを作ることができます。
 
 ## Console から使う
 
 [Console](../plugins/console/index.md) の native モードでは、`convert_to_morph` /
-`list_morph_frames` / `add_morph_frame` / `remove_morph_frame` で同じ操作を行えます
+`list_morph_frames` / `add_morph_frame` / `remove_morph_frame` で同じ操作を行うことができます
 (→ [Console のコマンド一覧](../plugins/console/commands.md))。
 
 ## 関連項目

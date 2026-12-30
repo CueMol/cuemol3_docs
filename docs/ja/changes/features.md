@@ -28,11 +28,11 @@ CueMol2 にあった機能が CueMol3 のどこに移ったか、あるいはな
 | Window &gt; Show/Hide Topbar | CueMol3 の画面構成に対応しないため | ツールバーは常時表示です。 |
 | Window &gt; Clear log contents | 同上 | Output パネルのログはアプリ再起動でクリアされます。 |
 | Window &gt; Restore default panel location | 同上 | パネルの構成はアクティビティバーで切り替えます。 |
-| Window &gt; Panels サブメニュー | 同上。サイドパネルはグループ単位に切り替わるため、パネルごとの表示・非表示に対応する場所がありません。 | 同上 |
+| Window &gt; Panels サブメニュー | 同上。サイドパネルはグループ単位に切り替わるため、パネルごとに表示・非表示を切り替える仕組みがありません。 | 同上 |
 | Tools &gt; MSMS による分子表面生成 | 外部 MSMS バイナリを使う経路は使われていなかったため | **Tools &gt; Mol surface generation...** (内蔵の SES 生成) をお使いください。 |
 | 選択パネルの階層型エディタ (Hierarchical / Terminal / Around-Expand) | 選択式を直接書く方法で大半の用途をカバーできるため | Selection パネルの選択式入力欄、または Mol Struct パネルのツリー選択 |
 | キーバインドのカスタマイズ | UXP 版の実装をそのまま移植しない判断のため | 現時点では変更できません。 |
-| Help &gt; About plugins... / About config... / Addon manager... / Console | Mozilla XULRunner に固有の機能のため | 開発者ツールは **View &gt; Toggle Developer Tools** から開けます。 |
+| Help &gt; About plugins... / About config... / Addon manager... / Console | Mozilla XULRunner に固有の機能のため | 開発者ツールは **View &gt; Toggle Developer Tools** から開くことができます。 |
 
 ## 廃止された機能 (代替なし)
 
@@ -40,14 +40,14 @@ CueMol2 にあった機能が CueMol3 のどこに移ったか、あるいはな
 |---|---|
 | View &gt; Hardware stereo | 移行対象外の判断 |
 | File &gt; Open web page... | アプリ内ブラウザを持たないため。外部リンクは OS の既定ブラウザで開きます。 |
-| Tools &gt; Execute script... | 実装の予定がないため、動かない項目を残さず削除されました。 |
+| Tools &gt; Execute script... | 実装の予定がなく、動かない項目を残さないために削除しました。 |
 | Tools &gt; Performance measure | 同上 |
 | MolClient (SMILES から分子を生成) | 外部の MolServer (XMLRPC) が必要なため |
 | QSL (軽量シーン) 形式への書き出し | CueMol 本体から削除されました。 |
 | LuxRender / LuxCore / Warabi / raw 形式への書き出し | CueMol3 の Export scene には含まれません (CueMol2 では引き続き利用できます)。 |
 | Script による塗り分け (Script coloring) | CueMol2 でも UI から選択・作成できない機能だったため |
 | マウスプリセットの選択 | ポインティングデバイスの設定と役割が重複するため → [マウス・トラックパッド操作](../ui/mouse-input.md) |
-| HiDPI の切り替え / UI 言語の切り替え設定 | CueMol3 側に対応する処理がないため |
+| HiDPI / UI 言語の切り替え設定 | CueMol3 側に対応する処理がないため |
 | 分子重ね合わせの RMSD 情報のファイル出力 | RMSD は Output パネルのログで確認できるため |
 
 ## 現時点で未実装の機能

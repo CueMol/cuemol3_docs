@@ -1,7 +1,7 @@
 # カメラ
 
 **カメラ**は視点の状態 (位置・向き・拡大率・スラブ) を名前を付けて保存したものです。
-サイドパネルの **Explorer &gt; Camera** に一覧表示され、いつでも呼び出して同じ視点に戻せます。
+サイドパネルの **Explorer &gt; Camera** に一覧表示され、いつでも呼び出して同じ視点に戻すことができます。
 
 ## カメラの操作
 
@@ -17,12 +17,12 @@
 | Save from view | Save from view | 選んでいるカメラに現在の視点を上書きします。 |
 | Save from scene (with vis flags) | Save from view with show/hide | 同上。表示フラグも一緒に保存します。 |
 | Apply to view | Apply to view | 保存した視点に戻します。視点は滑らかに移ります (→ [視点の移動のアニメーション](../ui/mouse-input.md#視点の移動のアニメーション))。 |
-| Apply to scene (with vis flags) | Apply to view with show/hide | 同上。表示フラグも復元します。行のダブルクリックでも行えます。 |
-| Delete | Delete | カメラを削除します。++delete++ / ++backspace++ キーでも行えます。 |
-| Rename... | — | 名前を変更します。++f2++ でも行えます。 |
-| Copy / Paste Camera | — | カメラをコピー・貼り付けます。Edit メニューと ++cmd+c++ / ++cmd+v++ でも行えます。 |
-| Camera file &gt; Load... / Reload / Save / Save As... | — | カメラファイル (`.cam`) を読み書きします。**Reload** はファイルから読み込んだカメラでのみ選べます。 |
-| Edit vis flags / Clear vis flags | — | 表示フラグを編集・消去します。**Edit vis flags** はインスペクタの **Visibility** を開きます。**Clear vis flags** はフラグを持つカメラでのみ選べます。 |
+| Apply to scene (with vis flags) | Apply to view with show/hide | 同上。表示フラグも復元します。行のダブルクリックでも行うことができます。 |
+| Delete | Delete | カメラを削除します。++delete++ / ++backspace++ キーでも行うことができます。 |
+| Rename... | — | 名前を変更します。++f2++ でも行うことができます。 |
+| Copy / Paste Camera | — | カメラをコピー・貼り付けます。Edit メニューと ++cmd+c++ / ++cmd+v++ でも行うことができます。 |
+| Camera file &gt; Load... / Reload / Save / Save As... | — | カメラファイル (`.cam`) を読み書きします。**Reload** はファイルから読み込んだカメラでのみ選択できます。 |
+| Edit vis flags / Clear vis flags | — | 表示フラグを編集・消去します。**Edit vis flags** はインスペクタの **Visibility** を開きます。**Clear vis flags** はフラグを持つカメラでのみ選択できます。 |
 | Properties... | Property | カメラを[インスペクタ](../ui/inspector.md)に表示します。 |
 
 一覧の順序は行をドラッグして変更でき、シーンファイルに保存されます。
@@ -37,8 +37,7 @@
 - 削除・名前の変更・上書き・適用・コピーはできません。右クリックメニューの
   **Camera file &gt; Save As...** で `.cam` ファイルに保存することは可能です。
 - 視点だけを持ち、表示フラグは持ちません。
-- Undo の対象ではありません。**File &gt; Save current view...** で保存しても、
-  シーンは変更ありにならず、Redo も消えません。
+- Undo の対象外です。
 
 !!! note "CueMol2 (UXP 版) ではカメラの順序が保たれません"
     順序は CueMol3 で導入されたものです。順序を付けたシーンを CueMol2 で保存し直すと、

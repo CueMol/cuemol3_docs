@@ -23,16 +23,16 @@ tritium_cli <command> [ARGS]
 
     | ファイル | 動作 |
     |---|---|
-    | 構造・マップなどのデータ (`1crn.pdb` / `map.ccp4` など) | アクティブなタブに開きます。形式は **File &gt; Open** と同じように判別します。複数並べられます。 |
+    | 構造・マップなどのデータ (`1crn.pdb` / `map.ccp4` など) | アクティブなタブに開きます。形式は **File &gt; Open** と同じように判別します。複数並べることができます。 |
     | `.qsc` | シーンを新しいタブに開きます。データのファイルや `-c` と組み合わせると、そのシーンに読み込みます。 |
     | `.qax` | 記録された操作を再生します。 |
     | `.pml` / `.cxc` | PyM console / ChX console のスクリプトとして実行します。 |
     | `.txt` | コマンドを書いたテキストとして、いまのモードで実行します。 |
 
-    データのファイルと `-c` は、まとめて 1 回の Undo になります。スクリプトはほかのファイルや `-c` と
-    一緒には渡せません。
+    データのファイルの読み込みと `-c` で渡したコマンドは、まとめて 1 回の Undo になります。スクリプトはほかのファイルや `-c` と
+    一緒には渡すことができません。
 - `--dialect` でモードを選びます (`native` / `pymol` / `chimerax`)。無効にしているプラグインのモードは
-  選べません。
+  選択できません。
 - 終了ステータスは、成功で 0、コマンドの失敗で 1、引数の誤りで 2、中断で 130 です。
 - `--echo` は、実行する各コマンドを出力の前に表示します。
 - 相対パスは、tritium_cli を実行したディレクトリを基準に解決されます。
@@ -43,15 +43,15 @@ tritium_cli <command> [ARGS]
 | コマンド | 動作 |
 |---|---|
 | `tritium_cli status` | CueMol3 が起動しているか、どのポートで何を受け付けているかを表示します。CueMol3 は起動しません。起動していれば終了ステータス 0、していなければ 1 です。 |
-| `tritium_cli version` | tritium_cli と、起動中の CueMol3 のバージョンを表示します (`--version` / `-V` と同じ) |
+| `tritium_cli version` | tritium_cli と、起動中の CueMol3 のバージョンを表示します (`--version` / `-V` と同じ)。 |
 | `tritium_cli help [コマンド]` | 使い方、またはサブコマンドの使い方を表示します。 |
-| `tritium_cli skill` | AI エージェント向けの説明 (skill) を表示します。`skill install` で Claude Code の `~/.claude/skills/cuemol/SKILL.md` に書き込みます (`--dir` で書き込み先を変えられます。内容の違うファイルがあれば、`--force` を付けない限り上書きしません)。 |
+| `tritium_cli skill` | AI エージェント向けの説明 (skill) を表示します。`skill install` で Claude Code の `~/.claude/skills/cuemol/SKILL.md` に書き込みます (`--dir` で書き込み先を変更できます。内容の違うファイルがあれば、`--force` を付けない限り上書きしません)。 |
 | `tritium_cli mcp` | MCP クライアントと標準入出力 (stdio) でつなぎます (→ [MCP Server](../mcp-server.md#tritium_cli-mcp-で登録する))。 |
 
 ## 接続
 
-CueMol3 が起動していなければ、tritium_cli が起動して待ちます (`--no-launch` で抑止)。
-この場合は、その回に限りコマンドラインからの実行が許可されます。
+CueMol3 が起動していない場合は自動で起動し、接続できるまで待ちます (`--no-launch` で自動起動を無効にできます)。
+この場合は、その起動中に限り **Command line access** が OFF でもコマンドラインからの実行が許可されます。
 
 npm でインストールした tritium_cli は、インストール済みの CueMol3 を探して起動します。
 標準のインストール先 (macOS では `/Applications` など、Windows ではインストーラの
@@ -74,10 +74,10 @@ npm でインストールした tritium_cli は、インストール済みの Cu
 
 | OS | 方法 |
 |---|---|
-| macOS | 表示されたパスを PATH 上のディレクトリにリンクします (`ln -s "<パス>" ~/.local/bin/tritium_cli`) |
+| macOS | 表示されたパスを PATH 上のディレクトリにリンクします (`ln -s "<パス>" ~/.local/bin/tritium_cli`)。 |
 | Windows | 表示された `tritium_cli.cmd` のあるディレクトリを PATH に加えます。 |
 | Linux (.deb) | `/usr/bin/tritium_cli` にインストールされます。 |
-| Linux (AppImage) | 使えません。tritium_cli を使う場合は .deb をインストールしてください。 |
+| Linux (AppImage) | 使用できません。tritium_cli を使う場合は .deb をインストールしてください。 |
 
 ## npm でインストールする
 
@@ -88,8 +88,8 @@ Node.js (18 以降) があれば、tritium_cli だけを npm でインストー�
 npm install -g @cuemol/tritium-cli
 ```
 
-npm でインストールした tritium_cli は、CueMol3 とは別に更新されます。CueMol3 との間の
-やり取りの版 (プロトコル) が食い違っていると、対話モードの起動時に古い方を更新するよう警告が表示されます
+npm でインストールした tritium_cli は、CueMol3 とは別に更新されます。プロトコルの
+バージョンが一致していないと、対話モードの起動時に tritium_cli と CueMol3 のうち古い方を更新するよう警告が表示されます
 (一部のコマンドが動かないことがあります)。
 
 !!! note

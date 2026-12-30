@@ -45,7 +45,7 @@ view :BTN :<5
 
 | コマンド | 結果 |
 |---|---|
-| `open 1stp` | 1STP を mmCIF 形式で取得し、model **#1** として開きます。ChimeraX の自動の表示 (auto style) に倣って、cartoon とリガンドの周りの棒で表示されます。 |
+| `open 1stp` | 1STP を mmCIF 形式で取得し、model **#1** として開きます。ChimeraX の自動表示 (auto style) に倣って、cartoon とリガンドの周りのスティックで表示されます。 |
 | `color #1 lightgray target c` | cartoon を明るい灰色にします。 |
 | `transparency #1 60 target c` | cartoon を 60 % 透明にします。ビオチンは β バレルの内側にあるので、cartoon を透かして見えるようにします。 |
 | `show (:BTN :<4) & protein` | ビオチン (残基名 BTN) から 4 Å 以内にあるタンパク質の残基を表示します。 |
@@ -55,7 +55,7 @@ view :BTN :<5
 | `distance :BTN@O3 :43@OH` | ビオチンの O3 と Tyr43 の OH の距離 (2.585 Å) を測り、点線で表示します。 |
 | `view :BTN :<5` | 向きを変えずに、ビオチンの周りが収まるように表示します。 |
 
-ChX console のコマンドは CueMol の操作に翻訳されてから実行されます。ほかの編集と同じく Undo で戻せます
+ChX console のコマンドは CueMol の操作に翻訳されてから実行されます。ほかの編集と同じく Undo で戻すことができます
 (1 回の実行が 1 回の Undo にまとまります)。原子の指定 (`:BTN :<4` など) は CueMol の選択式に翻訳されます
 (→ [ChX console の原子の指定](../../reference/plugins/console/chx_console.md#原子の指定-atom-specification))。
 
@@ -87,11 +87,11 @@ ChX console は ChimeraX のコマンドの一部だけに対応しています�
 書式の誤り (`colr` のような打ち間違いなど) は、エラーを出してそこでスクリプトを止めます。
 対応しているコマンドの一覧は [ChX console](../../reference/plugins/console/chx_console.md#対応コマンド) を参照してください。
 
-水素結合の候補は、5. で GUI の Interaction ツールを使って表示します。
+水素結合の候補は、手順 5 で GUI の Interaction ツールを使って表示します。
 
 ## 4. スクリプトにまとめる
 
-2. と 3. のコマンドを、`binding-site.cxc` という名前のテキストファイルに保存します
+手順 2 と手順 3 のコマンドを、`binding-site.cxc` という名前のテキストファイルに保存します
 (ここではホームディレクトリに置きます)。`#` から行末はコメントです。
 
 ```
@@ -115,7 +115,7 @@ view :BTN :<5
 open ~/binding-site.cxc
 ```
 
-`hbonds` の行で警告が出ますが、残りのコマンドはすべて実行され、2. と同じ図ができます。
+`hbonds` の行で警告が出ますが、残りのコマンドはすべて実行され、手順 2 と同じ図ができます。
 
 ![スクリプトを実行し終えたところ](../../../assets/images/tutorials/scripting/chx-console/4-script.webp){ .on-glb }
 

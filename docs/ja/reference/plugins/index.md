@@ -12,10 +12,10 @@
 | プラグイン | 内容 | 既定 | 有効にすると増えるもの |
 |---|---|---|---|
 | **AI Agent** | 文章で指示するとシーンを組み立てるチャットパネル。OpenAI・Anthropic・Google (Gemini) のモデルを使い、API キーは自分で用意します。 | OFF | アクティビティバーの **AI Agent** ビューと、Settings の **Plugins &gt; AI Agent** ページ (→ [AI Agent](ai-agent.md)) |
-| **MD Tools** | MD シミュレーションのトラジェクトリ (topology + DCD / XTC / TRR) を開いて再生します。 | OFF | **File &gt; Open MD Trajectory...**、下部パネルの **Trajectory** タブ、Console の MD トラジェクトリのコマンド (MCP Server・AI Agent からも使えます。→ [Console のコマンド一覧](console/commands.md#md-トラジェクトリ)) |
+| **MD Tools** | MD シミュレーションのトラジェクトリ (トポロジー + DCD / XTC / TRR) を開いて再生します。 | OFF | **File &gt; Open MD Trajectory...**、下部パネルの **Trajectory** タブ、Console の MD トラジェクトリのコマンド (MCP Server・AI Agent からも使用できます。→ [Console のコマンド一覧](console/commands.md#md-トラジェクトリ)) |
 | **Console** | CueMol の操作をコマンドで実行するコマンドラインです。 | **ON** | 下部パネルの先頭の **Console** タブ、ステータスバーの **CLI**、Settings の **Plugins &gt; Console** ページ (→ [Console](console/index.md)) |
-| **PyM console** | Console に PyMOL 互換の console を加えます。Console が有効なときだけ働きます。 | **ON** | Console の切り替えの **PyMOL** (→ [PyM console](console/pymconsole.md)) |
-| **ChX console** | Console に ChimeraX 互換の console を加えます。Console が有効なときだけ働きます。 | **ON** | Console の切り替えの **ChimeraX** (→ [ChX console](console/chx_console.md)) |
+| **PyM console** | Console に PyMOL 互換の console を加えます。Console が有効なときだけ動作します。 | **ON** | Console の切り替えの **PyMOL** (→ [PyM console](console/pymconsole.md)) |
+| **ChX console** | Console に ChimeraX 互換の console を加えます。Console が有効なときだけ動作します。 | **ON** | Console の切り替えの **ChimeraX** (→ [ChX console](console/chx_console.md)) |
 | **MCP Server** | 同じコンピュータの AI クライアント (Claude Code など) から MCP で CueMol3 を操作できるようにします。 | OFF | ステータスバーの **MCP** と、Settings の **Plugins &gt; MCP Server** ページ (→ [MCP Server](mcp-server.md)) |
 | **Component Catalog** | 画面部品のカタログ。CueMol3 の UI を開発・レビューするための内部ツールです。 | OFF | アクティビティバーの **Component Catalog** ビュー |
 
@@ -26,14 +26,12 @@
     **Get PDB** (File &gt; Get PDB... とツールバーのボタン) と
     **Sequence Panel** (下部パネルの Sequence タブ) も内部的にはプラグインですが、
     切り替えられないため Installed の一覧には並びません。
-    これらは機能を 1 か所にまとめるためにプラグインの形をとっているもので、
-    外せるようにする意図はありません。
 
 ## 設定の保存
 
-切り替えた結果は、**自分で切り替えたものだけ**が記録されます。
+プラグインの有効・無効の設定は、**自分で切り替えたものだけ**が保存されます。
 一度も触っていないプラグインは、そのつど既定に従います。
-このため、あとのバージョンで既定が変わると、設定を触っていない環境にはその変更が届きます。
+このため、あとのバージョンで既定が変わると、設定を触っていない環境には新しい既定値が反映されます。
 
 ## MD トラジェクトリは既定で無効になりました
 

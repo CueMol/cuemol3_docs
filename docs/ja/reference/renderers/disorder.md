@@ -42,14 +42,14 @@ Target が描かない残基 (1〜2 残基だけの短い断片など) を点線
 選択式 (`sel`) を指定して表示部分を制限できます。既定では `*` で分子中の
 ディスオーダー領域すべてが対象ですが、たとえば `A.1:100.*` に変更すると、
 チェイン A の残基番号 1〜100 の範囲内にあるディスオーダー領域のみが対象になります。
-これを使って 1 つの分子に複数の disorder Renderer を付け、点線の形状を変えられます。
-下図は右と左のディスオーダー領域に別々の Renderer を作成し、
+選択式で対象範囲を分けることで、1 つの分子に複数の disorder Renderer を付け、領域ごとに異なる点線の形状を設定できます。
+下図は左右のディスオーダー領域に別々の Renderer を作成し、
 ドットの大きさと間隔を変えた例です。
 
 ![選択式で分けた例](../../../assets/images/reference/renderers/disorder/disorend-sel-1.png){ width="320" .on-glb }
 
-他の Renderer 同様、[エッジライン](edge-lines.md)による輪郭線や、
-[マテリアル](material.md)を nolighting (べた塗り) に変更することもできます。
+他の Renderer 同様、[エッジライン](edge-lines.md)による輪郭線を表示したり、
+[マテリアル](material.md)を nolighting (べた塗り) に変更したりすることもできます。
 
 ![エッジライン + べた塗り](../../../assets/images/reference/renderers/disorder/disorend-edge-1.png){ width="320" .on-glb }
 

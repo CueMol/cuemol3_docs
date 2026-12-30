@@ -15,7 +15,7 @@
 | 項目 | 既定値 | 説明 |
 |---|---|---|
 | 分子 / 選択 | — | 相互作用を抽出する分子と、その中の対象部分。選択が空のときは全原子が対象です。 |
-| **Second molecule** | OFF | ON にすると 2 つ目の分子を選べます。1 つ目の選択と 2 つ目の分子の間の相互作用を抽出します。 |
+| **Second molecule** | OFF | ON にすると 2 つ目の分子を選択できます。1 つ目の選択と 2 つ目の分子の間の相互作用を抽出します。 |
 | **Second selection** | OFF | ON にすると 2 つ目の選択を指定できます。1 つ目の選択と 2 つ目の選択にまたがる相互作用だけを抽出します。 |
 
 2 つ目の選択は、Second molecule が ON なら 2 つ目の分子、OFF なら 1 つ目の分子に対する
@@ -42,14 +42,14 @@
 
 **OK** を押すと、条件に合う原子の組が、1 つ目の分子の atomintr Renderer (Label set name の名前) に
 追加されます。Renderer が無ければ新しく作られ、相互作用が点線と距離のラベルで表示されます。
-追加は 1 回の Undo で元に戻せます。
+追加は 1 回の Undo で元に戻すことができます。
 
 - 該当する相互作用が無かった場合は「No interaction was found」と表示され、ダイアログは閉じません。
 - Max labels を超えた分は追加されません。足りない場合は Undo してから、Max labels を増やして
   実行し直してください。
 
 抽出した相互作用は、ツールパレットの Distance ツールで作った計測と同じものです。表示の設定は
-[atomintr](../renderers/atomintr.md) のプロパティで変えられます。
+[atomintr](../renderers/atomintr.md) のプロパティで変更できます。
 
 ### 例: 2 つの鎖の間の相互作用を抽出する
 
@@ -64,7 +64,7 @@ A 鎖と B 鎖の間の、相互作用の候補が `measure` に追加されま�
 ## Console から使う
 
 [Console](../plugins/console/index.md) の native モードでは `analyze_interactions` で同じ処理を
-行えます (→ [Console のコマンド一覧](../plugins/console/commands.md))。
+行うことができます (→ [Console のコマンド一覧](../plugins/console/commands.md))。
 
 ## 関連項目
 

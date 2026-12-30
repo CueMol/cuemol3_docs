@@ -83,7 +83,7 @@ Mode
     Target に指定したパラメータに応じて太さを変化させます。
 
 Target
-:   太さを変化させる対象。B-factor か Occupancy を選べます。
+:   太さを変化させる対象。B-factor か Occupancy を選択できます。
 
 Low scale
 :   パラメータの最小値における太さのスケーリング値。最小のパラメータを持つ残基の部分で

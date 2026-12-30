@@ -32,14 +32,14 @@
 ## Animation
 
 アニメーションのタイムラインを編集します。1 つのアニメーション要素が 1 本の帯として表示され、
-帯の追加・移動・コピー &amp; ペーストや再生を行えます。詳しくは
+帯の追加・移動・コピー &amp; ペーストや再生を行うことができます。詳しくは
 [Animation パネル](animation.md) を参照してください。
 
 ## Console
 
 CueMol の操作をコマンドで実行するコマンドラインです。ツールバーで PyM console に切り替えると、
-`fetch 1crn` のような PyMOL のコマンドもそのまま打てます。ChX console では、`open 1crn` のような
-ChimeraX のコマンドを打てます。
+`fetch 1crn` のような PyMOL のコマンドもそのまま入力できます。ChX console では、`open 1crn` のような
+ChimeraX のコマンドを入力できます。
 
 このタブは **Console** プラグインの一部で、**既定で有効**です
 (→ [Console](../../reference/plugins/console/index.md))。下部パネルの先頭のタブで、ほかのタブを
